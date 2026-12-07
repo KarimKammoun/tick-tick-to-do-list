@@ -1,0 +1,655 @@
+/* TaskFlow - web preview.
+ *
+ * This is not the application: the application is the Flutter project in the
+ * repository root. This page is a faithful, framework-free rendering of the
+ * same design tokens (Annexe D.2), of the same spacing/radius scale and of the
+ * same responsive shell, so the desktop and the web can be compared side by
+ * side.
+ *
+ * Every colour, radius and size below mirrors a constant of
+ * lib/core/theme/app_colors.dart and lib/core/theme/app_spacing.dart. When a
+ * token changes there, change it here.
+ */
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 300;
+  src: url('fonts/roboto-latin-300-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 400;
+  src: url('fonts/roboto-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 500;
+  src: url('fonts/roboto-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 700;
+  src: url('fonts/roboto-latin-700-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Icons: the Material icon font, used through the `ligature` trick of
+ * Flutter's `Icon` widget. An element with class `mi` and the icon name as its
+ * text renders the icon. */
+@font-face {
+  font-family: 'MaterialIcons';
+  src: url('fonts/MaterialIcons-Regular.woff2') format('woff2');
+  font-display: block;
+}
+.mi {
+  font-family: 'MaterialIcons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-block;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* AppSpacing */
+  --sp-xxs: 2px;
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 12px;
+  --sp-lg: 16px;
+  --sp-xl: 24px;
+  --sp-xxl: 32px;
+
+  /* AppRadius */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+
+  /* AppSizes */
+  --bottom-bar-height: 56px;
+  --rail-width: 64px;
+  --sidebar-width: 248px;
+  --detail-panel-width: 340px;
+  --checkbox-size: 20px;
+  --icon-small: 18px;
+  --icon: 24px;
+  --fab-size: 56px;
+  --sheet-handle-width: 36px;
+  --sheet-handle-height: 4px;
+  --accent-swatch: 40px;
+  --accent-swatch-selected: 24px;
+  --empty-state-icon: 48px;
+
+  /* AppBreakpoints */
+  --breakpoint-mobile: 700px;
+  --breakpoint-desktop: 1000px;
+
+  /* AppColors.accentPalette */
+  --accent-blue: #4772fa;
+  --accent-teal: #3fa796;
+  --accent-violet: #7c5cfc;
+  --accent-green: #2e9e5b;
+  --accent-amber: #f59e0b;
+  --accent-red: #e5484d;
+  --accent-pink: #ec6fa8;
+  --accent-graphite: #6b7280;
+  --accent-default: #4772fa;
+}
+
+/* Light theme: AppColors.light() after `harmonized(defaultAccent)`. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --brightness: light;
+  --background: #f1f3f9;
+  --surface: #ffffff;
+  --surface-sidebar: #f5f6fa;
+  --rail: #1f3fa8;
+  --on-rail: #ffffff;
+  --selected: #edeffb;
+  --input: #f1f3f9;
+  --text-primary: #1a1c1e;
+  /* #6B7280 only reaches 4.36:1 on #F1F3F9, so `harmonized` darkens it. */
+  --text-secondary: #5f6674;
+  --divider: #e5e7eb;
+  --overlay: rgba(0, 0, 0, 0.35);
+  --danger: #d52b24;
+  --success: #2e9e5b;
+  --premium: #f59e0b;
+  --priority-high: #d52b24;
+  --priority-medium: #f2b01e;
+  --priority-low: #4772fa;
+  --priority-none: #b5b8bd;
+  --accent: var(--accent-default);
+  --on-accent: #ffffff;
+  --primary-container: #e6ebfb;
+  --on-primary-container: #1a1c1e;
+
+  /* Elevation: Flutter's M3 cards are flat by default (`elevation: 0`), so the
+   * only shadow of the light theme is the ones below. */
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-fab: 0 2px 6px rgba(16, 24, 40, 0.24);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --brightness: dark;
+  --background: #14171a;
+  --surface: #1d2125;
+  --surface-sidebar: #1f2428;
+  --rail: #1b3a44;
+  --on-rail: #e8eaed;
+  --selected: #2b3136;
+  --input: #272c30;
+  --text-primary: #e8eaed;
+  --text-secondary: #9aa0a6;
+  --divider: #2e3338;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --danger: #e5484d;
+  --success: #3dbe74;
+  --premium: #f59e0b;
+  --priority-high: #e5484d;
+  --priority-medium: #f2b01e;
+  --priority-low: #6a8dff;
+  --priority-none: #6b7280;
+  --on-accent: #ffffff;
+  --primary-container: #2a3340;
+  --on-primary-container: #e8eaed;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-fab: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* A custom accent tints the rail, exactly like `AppColors.harmonized`. */
+[data-accent='teal'] { --accent: var(--accent-teal); --rail: #2f7d70; }
+[data-accent='violet'] { --accent: var(--accent-violet); --rail: #4a3a96; }
+[data-accent='green'] { --accent: var(--accent-green); --rail: #237847; }
+[data-accent='amber'] { --accent: var(--accent-amber); --rail: #8a5b08; }
+[data-accent='red'] { --accent: var(--accent-red); --rail: #a12c30; }
+[data-accent='pink'] { --accent: var(--accent-pink); --rail: #9b3f6b; }
+[data-accent='graphite'] { --accent: var(--accent-graphite); --rail: #3c4149; }
+[data-accent='graphite'] { --priority-none: #b5b8bd; }
+
+/* ------------------------------------------------------------------- reset */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.43;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* The M3 density: `VisualDensity.standard` vs `compact`. Flutter shrinks every
+ * tappable by 4 logical pixels horizontally and vertically in compact mode. */
+[data-density='compact'] { --density-factor: 0.88; font-size: 13px; }
+[data-density='comfortable'] { --density-factor: 1; }
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------------- shell */
+
+.app {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Zone 1 - icon rail (64 px). */
+.rail {
+  flex: 0 0 var(--rail-width);
+  background: var(--rail);
+  color: var(--on-rail);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-md) 0;
+  gap: var(--sp-xs);
+}
+
+.rail__item {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-md);
+  color: color-mix(in srgb, var(--on-rail) 65%, transparent);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.rail__item:hover { background: rgba(255, 255, 255, 0.08); }
+
+.rail__item[aria-current='page'] {
+  color: var(--on-rail);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rail__spacer { flex: 1; }
+
+.rail__settings { color: color-mix(in srgb, var(--on-rail) 80%, transparent); }
+
+/* Zone 2 - sidebar (248 px). */
+.sidebar {
+  flex: 0 0 var(--sidebar-width);
+  background: var(--surface-sidebar);
+  border-inline-end: 0;
+  overflow: hidden auto;
+  padding: var(--sp-sm) 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-md) var(--sp-lg);
+  cursor: pointer;
+}
+
+.profile:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+
+.profile__avatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.profile__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.profile__name { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.profile__plan { font-size: 12px; color: var(--text-secondary); }
+.profile__crown { color: var(--premium); font-size: var(--icon-small); }
+
+.divider {
+  height: 1px;
+  background: var(--divider);
+  margin: var(--sp-sm) 0;
+  flex: 0 0 1px;
+}
+
+.sidebar__section {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  padding: var(--sp-md) var(--sp-lg) var(--sp-xs);
+  font-weight: 500;
+}
+
+/* `_SidebarEntry`: a dense ListTile with a rounded selected state. */
+.entry {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-lg);
+  min-height: 40px;
+  margin: 1px var(--sp-sm);
+  padding: 0 var(--sp-lg);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  width: calc(100% - 2 * var(--sp-sm));
+  text-align: start;
+}
+
+.entry .mi { color: var(--text-secondary); font-size: var(--icon-small); }
+
+.entry:hover { background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+
+.entry[aria-current='page'] {
+  background: var(--selected);
+  color: var(--accent);
+  font-weight: 500;
+}
+.entry[aria-current='page'] .mi { color: var(--accent); }
+
+.entry:disabled,
+.entry[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: default;
+  background: none;
+}
+
+.entry--custom .mi { color: var(--dot-color, var(--text-secondary)); }
+
+.sidebar__message {
+  padding: var(--sp-sm) var(--sp-lg);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Zone 3 - content. */
+.content {
+  flex: 1;
+  min-width: 0;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  height: 56px;
+  flex: 0 0 56px;
+  padding: 0 var(--sp-lg);
+  background: var(--background);
+  border-bottom: 1px solid var(--divider);
+}
+
+.appbar__title {
+  font-size: 20px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.page[hidden] { display: none; }
+
+.empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-md);
+  padding: var(--sp-xl);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty .mi { font-size: var(--empty-state-icon); color: var(--text-secondary); }
+.empty p { margin: 0; max-width: 32ch; }
+
+/* Zone 4 - detail panel (340 px). */
+.detail {
+  flex: 0 0 var(--detail-panel-width);
+  background: var(--surface);
+  border-inline-start: 1px solid var(--divider);
+  padding: var(--sp-lg);
+  overflow: auto;
+}
+
+.detail h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 var(--sp-sm);
+}
+
+.detail p { margin: 0; color: var(--text-secondary); font-size: 12px; }
+
+/* FAB of the task pages. */
+.fab {
+  position: absolute;
+  inset-inline-end: var(--sp-lg);
+  bottom: var(--sp-lg);
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-fab);
+  z-index: 5;
+}
+
+.fab:hover { filter: brightness(1.05); }
+.fab .mi { color: inherit; }
+
+/* ---------------------------------------------------------------- settings */
+
+.settings {
+  padding: var(--sp-md) var(--sp-lg) var(--sp-xl);
+  max-width: 760px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: var(--sp-xs) 0 var(--sp-sm);
+}
+
+/* `AppCard`: surface, 12 px radius, 16 px padding, flat. */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: var(--sp-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.card + .section-title { margin-top: var(--sp-lg); }
+
+/* `SegmentedButton`: one outlined track, a filled selected segment. */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--divider);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.segmented button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 8px calc(var(--sp-lg) * var(--density-factor));
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-inline-end: 1px solid var(--divider);
+}
+
+.segmented button:last-child { border-inline-end: 0; }
+.segmented button .mi { font-size: 18px; color: var(--text-secondary); }
+
+.segmented button[aria-pressed='true'] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.segmented button[aria-pressed='true'] .mi { color: var(--accent); }
+
+.swatches { display: flex; flex-wrap: wrap; gap: var(--sp-md); }
+
+.swatch {
+  width: var(--accent-swatch);
+  height: var(--accent-swatch);
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  padding: 0;
+  transition: transform 120ms ease;
+}
+
+.swatch .mi { font-size: var(--accent-swatch-selected); color: #fff; }
+.swatch:hover { transform: scale(1.06); }
+.swatch[aria-pressed='true'] { border-color: var(--text-primary); }
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--sp-md);
+  border-radius: var(--r-md);
+  text-align: start;
+}
+
+.tile:hover { background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+.tile[aria-selected='true'] { color: var(--accent); font-weight: 500; }
+.tile[aria-selected='true'] .mi { color: var(--accent); margin-inline-start: auto; }
+.tile .mi { color: transparent; }
+
+.stack > * + * { margin-top: var(--sp-xs); }
+
+/* ------------------------------------------------------------ mobile shell */
+
+.bottom-bar {
+  display: none;
+  height: var(--bottom-bar-height);
+  flex: 0 0 var(--bottom-bar-height);
+  border-top: 1px solid var(--divider);
+  background: var(--surface);
+  align-items: stretch;
+}
+
+.bottom-bar button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+.bottom-bar button[aria-current='page'] { color: var(--accent); }
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: none;
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(304px, 84vw);
+  background: var(--surface-sidebar);
+  z-index: 50;
+  transform: translateX(-102%);
+  transition: transform 200ms ease;
+  overflow: auto;
+  padding-top: var(--sp-sm);
+}
+
+[dir='rtl'] .drawer { transform: translateX(102%); }
+
+body.drawer-open .drawer { transform: none; }
+body.drawer-open .scrim { display: block; }
+
+/* The bottom sheet of the "add task" button. */
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: var(--sp-sm) var(--sp-xl) var(--sp-xl);
+  transform: translateY(102%);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  z-index: 60;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+body.sheet-open .sheet { transform: none; }
+body.sheet-open .scrim { display: block; z-index: 55; }
+
+.sheet__handle {
+  width: var(--sheet-handle-width);
+  height: var(--sheet-handle-height);
+  border-radius: var(--r-xs);
+  background: var(--divider);
+  margin: 0 auto var(--sp-sm);
+}
+
+.sheet h2 { font-size: 16px; font-weight: 600; margin: var(--sp-sm) 0; }
+.sheet p { margin: 0; color: var(--text-secondary); font-size: 12px; }
+
+/* -------------------------------------------------------------- responsive */
+
+/* < 700 px: mobile shell (bottom bar + drawer), no rail, no sidebar, no
+ * detail panel - the three zones of `MobileShell`. */
+@media (max-width: 699.98px) {
+  .rail, .sidebar, .detail { display: none; }
+  .app { flex-direction: column; }
+  .bottom-bar { display: flex; }
+  .content { flex: 1; }
+  .fab { inset-inline-end: var(--sp-lg); bottom: var(--sp-lg); }
+  .appbar { height: 52px; flex: 0 0 52px; }
+  .appbar__title { font-size: 18px; }
+}
+
+/* 700 - 999 px: rail + sidebar + content, no detail panel (`hasDetailPanel:
+ * false`). */
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .detail { display: none; }
+}
+
+/* Compact density shrinks the chrome a little, like `VisualDensity.compact`. */
+[data-density='compact'] .appbar { height: 48px; flex: 0 0 48px; }
+[data-density='compact'] .entry { min-height: 34px; }
+[data-density='compact'] .rail__item { width: 32px; height: 32px; }
+[data-density='compact'] .card { padding: var(--sp-md); }
+
+/* The small caption at the top-right, used by the preview only. */
+.hint {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  z-index: 70;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-sm);
+  padding: 4px 8px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .hint::after { content: ' - tablet layout (no detail panel)'; }
+}
