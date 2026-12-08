@@ -2,6 +2,7 @@
 // observed values as `::error::` lines, so that the runner turns them into
 // GitHub check-run annotations (the raw job log is not reachable from here).
 // Delete this file once the failures are understood.
+import 'package:drift/drift.dart' show QueryRow;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/database/app_database.dart';
 import 'package:taskflow/features/tasks/data/task_repository.dart';
