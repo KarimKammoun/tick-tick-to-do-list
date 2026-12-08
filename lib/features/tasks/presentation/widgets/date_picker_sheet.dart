@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/localization/localization_providers.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
@@ -37,7 +38,7 @@ class TaskDueDate {
     return DateTime(day.year, day.month, day.day, at.hour, at.minute);
   }
 
-  /// Reads back what [Task] holds.
+  /// Reads back the value stored on a task.
   static TaskDueDate of(DateTime? dueAt, {bool isAllDay = true}) {
     if (dueAt == null) {
       return const TaskDueDate();
