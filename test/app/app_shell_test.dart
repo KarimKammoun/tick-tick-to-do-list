@@ -75,7 +75,6 @@ void main() {
           ),
           tasksByListProvider.overrideWith(
             (Ref ref, String? listId) =>
-
                 Stream<List<Task>>.value(const <Task>[]),
           ),
           listsProvider.overrideWith(
