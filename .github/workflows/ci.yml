@@ -38,6 +38,9 @@ env:
 jobs:
   analyze-format-test:
     name: Analyze, format check and test
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -124,6 +127,13 @@ jobs:
               | sed -E 's/^[0-9:\. ]+\+[0-9]+ -[0-9]+: //; s/ \[E\]$//' \
               | while IFS= read -r name; do
                   echo "::error title=failing test::$name"
+                done
+          fi
+          if [ "$status" -ne 0 ]; then
+            grep -E 'Error:|\.dart:[0-9]+:[0-9]+' /tmp/test.log \
+              | head -6 \
+              | while IFS= read -r line; do
+                  echo "::error title=compile::$line"
                 done
           fi
           exit "$status"
