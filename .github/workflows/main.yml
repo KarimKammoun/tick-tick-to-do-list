@@ -1,11 +1,5 @@
 # Builds the two deliverables of the project from a clean machine.
 #
-# Kept under docs/ci/ for the same reason as ci.yml: the credentials of this
-# repository's authoring environment are not allowed to push files under
-# `.github/workflows/`. To enable it, copy this file to
-# `.github/workflows/build.yml` from an account whose token has the "workflow"
-# permission; nothing else has to change.
-#
 # The two deliverables are:
 #
 #   * an Android APK, on a Linux runner with the Android SDK;
@@ -16,6 +10,13 @@
 # Actions tab without a local SDK. No secret is required: the release APK is
 # signed with the debug key (see android/app/build.gradle.kts), which is enough
 # to install and test it, not to publish on the Play Store.
+#
+# On a `v*` tag the `release` job goes one step further and attaches both of
+# them to a GitHub release, so they become permanent, direct download links
+# instead of artifacts that need a GitHub account and expire after 30 days:
+#
+#     git tag -a v0.1.1 -m "TaskFlow 0.1.1"
+#     git push origin v0.1.1
 name: Build
 
 on:
