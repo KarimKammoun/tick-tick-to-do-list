@@ -19,6 +19,22 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Pinned: Flutter 3.50 deprecates `package:flutter/material.dart` in favour of
+  # the standalone `material_ui` package. With an unpinned `channel: stable`,
+  # every file importing Material (almost all of them) raises a
+  # `deprecated_member_use` hint, and `flutter analyze` fails on hints (rule 3 of
+  # CLAUDE.md). 3.47.9 is the last stable release before that deprecation; it
+  # also satisfies the >= 3.35 floor of pubspec.yaml (AppBarThemeData /
+  # InputDecorationThemeData). Bump it only together with a migration to
+  # `package:material_ui`, never on its own.
+  #
+  # build.yml keeps pinning Flutter 3.50.1, because android/ and windows/ were
+  # generated from those templates: a deprecation is a hint, not a compile
+  # error, so packaging is unaffected. Analysis and packaging therefore run on
+  # two different SDKs on purpose.
+  FLUTTER_VERSION: 3.47.9
+
 jobs:
   analyze-format-test:
     name: Analyze, format check and test
@@ -31,6 +47,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
 
