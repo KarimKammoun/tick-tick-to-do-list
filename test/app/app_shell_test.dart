@@ -25,14 +25,7 @@ void main() {
   });
 
   tearDown(() async {
-    // The sidebar subscribes to a drift stream while the widget tree is being
-    // written. Tearing the tree down closes the database, and drift cancels the
-    // subscription on a microtask *after* the test has already finished, which
-    // `flutter_test` reports as "a Timer is still pending". Draining the event
-    // queue here gives that cancellation a chance to run.
-    await Future<void>.delayed(Duration.zero);
     await database.close();
-    await Future<void>.delayed(Duration.zero);
   });
 
   /// Pumps the whole application on an in-memory database and resets the
@@ -42,6 +35,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    // Unmounting inside the test is what keeps drift quiet: the page streams
+    // are cancelled while the fake clock still owns the timers, instead of
+    // during the binding's own teardown, where a cancellation scheduled on a
+    // timer surfaces as "a Timer is still pending".
+    addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
 
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final SharedPreferences preferences = await SharedPreferences.getInstance();
