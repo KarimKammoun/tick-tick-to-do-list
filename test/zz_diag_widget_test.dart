@@ -1,7 +1,7 @@
-// TEMPORARY diagnostic file. It mounts the desktop and tablet shells and prints
-// the observed state as `::error::` lines, which the runner turns into GitHub
-// check-run annotations (the raw job log is not reachable from here).
+// TEMPORARY diagnostic file. It captures the exceptions raised while the
+// desktop shell mounts and prints them as `::error::` annotations.
 // Delete this file once the failures are understood.
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,8 +39,15 @@ void main() {
     await database.close();
   });
 
-  Future<void> pumpApp(WidgetTester tester, Size window) async {
-    tester.view.physicalSize = window;
+  testWidgets('diag desktop exceptions', (WidgetTester tester) async {
+    final List<FlutterErrorDetails> caught = <FlutterErrorDetails>[];
+    final FlutterExceptionHandler? previous = FlutterError.onError;
+    FlutterError.onError = (FlutterErrorDetails details) {
+      caught.add(details);
+    };
+    addTearDown(() => FlutterError.onError = previous);
+
+    tester.view.physicalSize = const Size(1400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -62,44 +69,23 @@ void main() {
         child: const TaskFlowApp(),
       ),
     );
-    await tester.pumpAndSettle();
-  }
+    try {
+      await tester.pumpAndSettle();
+    } on Object catch (error) {
+      annotate('PUMP_FAILED', error);
+    }
 
-  testWidgets('diag desktop', (WidgetTester tester) async {
-    await pumpApp(tester, const Size(1400, 900));
-
-    final Object? error = tester.takeException();
-    annotate('DESKTOP_EXCEPTION', error);
-    annotate('DESKTOP_NAVBAR', find.byType(NavigationBar).evaluate().length);
-    annotate('DESKTOP_INBOX', find.text('Inbox').evaluate().length);
-    annotate(
-      'DESKTOP_TASKDETAILS',
-      find.text('Task details').evaluate().length,
-    );
-    // Dump the texts currently on screen to see what actually rendered.
-    final List<String> texts = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((Text t) => t.data ?? '')
-        .where((String s) => s.isNotEmpty)
-        .toList();
-    annotate('DESKTOP_TEXTS', texts.join(' / '));
-  });
-
-  testWidgets('diag tablet', (WidgetTester tester) async {
-    await pumpApp(tester, const Size(800, 900));
-
-    annotate('TABLET_EXCEPTION', tester.takeException());
-    annotate('TABLET_NAVBAR', find.byType(NavigationBar).evaluate().length);
-    annotate('TABLET_INBOX', find.text('Inbox').evaluate().length);
-    annotate(
-      'TABLET_TASKDETAILS',
-      find.text('Task details').evaluate().length,
-    );
-    final List<String> texts = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((Text t) => t.data ?? '')
-        .where((String s) => s.isNotEmpty)
-        .toList();
-    annotate('TABLET_TEXTS', texts.join(' / '));
+    annotate('CAUGHT_COUNT', caught.length);
+    for (int index = 0; index < caught.length; index++) {
+      final FlutterErrorDetails details = caught[index];
+      annotate('EXC_$index', details.exception.toString());
+      final String context = details.context?.toString() ?? '';
+      if (context.isNotEmpty) {
+        annotate('CTX_$index', context);
+      }
+      final String stack = details.stack?.toString() ?? '';
+      // First frames only: enough to see which widget builds the error.
+      annotate('STACK_$index', stack.split('\n').take(9).join(' << '));
+    }
   });
 }
