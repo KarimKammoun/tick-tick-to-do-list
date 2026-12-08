@@ -99,6 +99,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // See app_shell_test: the list page's drift query must have completed
+    // before the test ends, or drift cancels it on a later timer.
+    await tester.pump(Duration.zero);
+    await tester.pumpAndSettle();
     return router;
   }
 

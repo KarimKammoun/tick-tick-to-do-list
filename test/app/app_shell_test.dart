@@ -64,6 +64,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // The task list page opens its own drift query. Its first rows can land
+    // after the first settle, and a query that is still in flight when the next
+    // test replaces the tree leaves a timer behind, which `flutter_test` reports
+    // as "a Timer is still pending". One more turn lets it complete here.
+    await tester.pump(Duration.zero);
+    await tester.pumpAndSettle();
   }
 
   group('Shell', () {
