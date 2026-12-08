@@ -127,3 +127,29 @@ jobs:
                 done
           fi
           exit "$status"
+
+      # Diagnostic channel, used while a feature lands: the analyzer output and
+      # the failing test names are posted as a PR comment. Annotations are
+      # capped at ten per check run, which is not enough to debug a compile
+      # error, and the raw log is not always reachable.
+      - name: Publish the diagnostics
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          report=/tmp/report.md
+          {
+            echo '### CI diagnostics'
+            echo '```'
+            cat build/diagnostics.txt 2>/dev/null || echo 'no analyzer file'
+            echo '```'
+            grep -c . /tmp/test.log >/dev/null 2>&1 && {
+              echo '### Failing tests'
+              echo '```'
+              grep -B2 -A12 '\[E\]' /tmp/test.log | head -80
+              echo '```'
+            }
+          } > "$report"
+          gh pr comment "${{ github.event.number }}" --body-file "$report" \
+            || echo "could not comment"
+
