@@ -72,13 +72,24 @@ jobs:
 
       # Generated sources are formatted by their own generator (drift_dev and
       # gen-l10n), so only the hand-written code is checked here.
+      # `dart format` names every file it would rewrite ("Changed app.dart");
+      # that list is turned into annotations here, because the raw log is not
+      # always reachable. Fails exactly like `--set-exit-if-changed`.
       - name: Check formatting
         run: |
-          dart format --output=none --set-exit-if-changed \
-            $(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
-              | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
+          files=$(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
+            | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
+          if ! dart format --output=none --set-exit-if-changed $files; then
+            dart format --output=none $files 2>&1 \
+              | grep -E 'Changed ' \
+              | while IFS= read -r line; do
+                  echo "::error title=format::$line"
+                done
+            exit 1
+          fi
 
       - name: Analyze
+        if: always()
         run: flutter analyze
 
       # The raw job log is served by an Azure Blob host that is unreachable from
@@ -88,7 +99,7 @@ jobs:
       # `--no-fatal-infos` keeps the exit code identical to `flutter analyze`;
       # it only prints one line per diagnostic that was actually found.
       - name: Analyse diagnostics
-        if: failure() || success()
+        if: always()
         run: |
           dart analyze --no-fatal-infos 2>&1 \
             | grep -E '^\s*(error|warning|info) ' \
@@ -99,4 +110,5 @@ jobs:
           exit 0
 
       - name: Test
+        if: always()
         run: flutter test
