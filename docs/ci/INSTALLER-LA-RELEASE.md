@@ -1,88 +1,87 @@
-# Obtenir les binaires installables (APK + Windows)
+# Installer TaskFlow (Android + Windows)
 
-Les deux binaires sont produits à chaque `Push` (workflow **Build**) sous forme
-d'**artifacts** :
+Les deux binaires sont publiés sur la page **Releases** du dépôt :
 
-- `taskflow-android-apk` (25 Mo) → `taskflow-*.apk`
-- `taskflow-windows-x64` (12 Mo) → `taskflow-windows-x64-*.zip`
+<https://github.com/KarimKammoun/tick-tick-to-do-list/releases/latest>
 
-Ces artifacts ont deux défauts : GitHub les supprime au bout de 30 jours et il
-faut être connecté pour les télécharger. Le job `release` les transforme en
-**release GitHub permanente**, avec un lien direct.
+Téléchargement direct, sans compte GitHub, liens permanents :
 
-Ce job est déjà écrit et validé (il a produit les deux binaires) : il attend
-seulement d'être actif dans `.github/workflows/main.yml`.
+| Fichier | Taille | Plateforme |
+|---|---|---|
+| `taskflow-v0.1.1.apk` | 54,7 Mo | Android |
+| `taskflow-windows-x64-v0.1.1.zip` | 12,7 Mo | Windows 64 bits |
 
 ---
 
-## Étape 1 — activer le job de release (une seule fois)
+## Android
 
-Le job se trouve à la fin de `docs/ci/build.yml`, à partir du commentaire
-`# Without this job the two binaries only exist as workflow artifacts`.
-Il suffit de recopier **tout** `docs/ci/build.yml` dans
-`.github/workflows/main.yml`, puis de pousser sur `main`.
+1. Télécharger `taskflow-v0.1.1.apk` **sur le téléphone** (ou le transférer).
+2. Ouvrir le fichier depuis la notification ou l'app Fichiers.
+3. Android demande d'autoriser l'installation : *Paramètres* → autoriser
+   « Installer des applications inconnues » pour l'app utilisée (Fichiers,
+   Chrome…), puis revenir en arrière et confirmer.
+4. Lancer **TaskFlow**.
 
-Deux options :
+L'APK est signé avec la clé de **debug** de Flutter : c'est suffisant pour
+installer et tester, mais Play Protect peut afficher un avertissement — c'est
+normal, choisir « Installer quand même ». Ce n'est pas une signature de
+publication Play Store.
 
-### Option A — accord de la permission *Workflows* (je fais tout)
+Si l'installation est refusée avec `INSTALL_FAILED_UPDATE_INCOMPATIBLE`,
+désinstaller l'ancienne version d'abord.
 
-1. Ouvrir <https://github.com/settings/installations>
-2. Cliquer sur **Configure** à côté de l'app GitHub utilisée par Arena.
-3. Dans **Repository access**, vérifier que le dépôt `tick-tick-to-do-list` est
-   bien dans la liste.
-4. Dans **Permissions** → **Repository permissions**, passer **Workflows** de
-   *No access* à **Read and write**, puis **Save**.
+## Windows
 
-Dites-le-moi ensuite : je pousse la modification et je crée le tag moi-même,
-sans aucune action de votre part.
+1. Télécharger `taskflow-windows-x64-v0.1.1.zip`.
+2. Clic droit → **Extraire tout** (ou 7-Zip). Ne pas double-cliquer sur le zip
+   pour lancer l'exe depuis l'aperçu : Windows bloquerait les DLL.
+3. Ouvrir le dossier extrait et lancer `taskflow.exe`.
 
-### Option B — copier-coller (sans changer les droits)
+Le dossier contient des DLL (`flutter_windows.dll`, `data/`…) qui sont
+**nécessaires** : ne pas déplacer `taskflow.exe` seul, et garder
+l'arborescence intacte.
+
+Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé
+votre PC » : *Informations complémentaires* → *Exécuter quand même*. L'exe n'est
+pas signé (un certificat de signature de code coûte ~300 €/an), c'est attendu.
+
+Prérequis : Windows 10 ou 11 en 64 bits. Si `taskflow.exe` ne démarre pas,
+installer le [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+
+---
+
+## Comment la release est produite
+
+Rien n'est construit à la main. Un tag `v*` déclenche le workflow **Build**, qui :
+
+1. construit l'APK sur `ubuntu-latest` et le `.zip` sur `windows-latest` ;
+2. attend les deux ;
+3. crée la release et y attache les deux fichiers.
+
+Pour une nouvelle version :
 
 ```bash
-cp docs/ci/build.yml .github/workflows/main.yml
-git add .github/workflows/main.yml
-git commit -m "ci(build): publish the binaries as a GitHub release on tags"
-git push origin main
+git tag -a v0.1.2 -m "TaskFlow 0.1.2"
+git push origin v0.1.2
 ```
 
-> C'est exactement la commande que j'ai tentée ici : elle échoue avec
-> `refusing to allow a GitHub App to create or update workflow ... without
-> workflows permission`. Seule la personne propriétaire du dépôt peut la
-> exécuter (ou l'option A ci-dessus).
+Les noms de fichiers prennent le tag (`taskflow-v0.1.2.apk`), et le SHA court du
+commit pour les builds de branche.
+
+Les deux fichiers restent aussi disponibles en tant qu'**artifacts** dans
+l'onglet Actions pendant 30 jours, mais ceux de la release n'expirent pas.
 
 ---
 
-## Étape 2 — créer le tag qui déclenche la release
+## Notes de version
 
-Une fois l'étape 1 faite, une seule commande suffit :
+### v0.1.1
 
-```bash
-git tag -a v0.1.1 -m "TaskFlow 0.1.1"
-git push origin v0.1.1
-```
+Première version avec binaires installables.
 
-Le workflow **Build** démarre alors sur le tag et enchaîne :
-
-1. `Android APK` → `taskflow-android-apk`
-2. `Windows executable` → `taskflow-windows-x64`
-3. `Publish the installable builds` → crée la release `v0.1.1`
-
-La release apparaît dans <https://github.com/KarimKammoun/tick-tick-to-do-list/releases>
-avec deux fichiers téléchargeables sans compte :
-
-- **`taskflow-0.1.1.apk`** — Android, signé en debug. Sur le téléphone :
-  autoriser « installer depuis une source inconnue », puis ouvrir le fichier.
-- **`taskflow-windows-x64-0.1.1.zip`** — Windows x64. Décompresser **tout** le
-  dossier, puis lancer `taskflow.exe` depuis le dossier extrait (les DLL à côté
-  sont nécessaires, ne pas déplacer l'exe seul).
-
----
-
-## En attendant : télécharger les artifacts existants
-
-Sans créer de release, les binaires du dernier commit vert sont déjà là :
-<https://github.com/KarimKammoun/tick-tick-to-do-list/actions/runs/48074233647>
-
-En bas de la page, section **Artifacts** : `taskflow-android-apk` et
-`taskflow-windows-x64`. Il faut être connecté à GitHub, et ils expirent au bout
-de 30 jours.
+- Interface mobile (barre à 5 icônes + tiroir) et desktop (rail, sidebar,
+  contenu, panneau de détail à partir de 1000 px), tablette entre les deux.
+- Thème clair/sombre, accents, densité compacte.
+- Français, anglais, arabe (RTL).
+- Base SQLite locale (Drift) : listes, dossiers, tâches, sous-tâches,
+  priorités, échéances, rappels.
