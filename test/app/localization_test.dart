@@ -4,6 +4,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/localization/localization_providers.dart';
+// The per-language implementations are not re-exported by
+// `localization_providers.dart`: the assertions below check that the
+// delegate really returns them.
+import 'package:taskflow/l10n/generated/app_localizations_ar.dart';
+import 'package:taskflow/l10n/generated/app_localizations_en.dart';
 
 /// Keys of an ARB file, without the `@@` metadata entries.
 Set<String> _keysOf(String path) {

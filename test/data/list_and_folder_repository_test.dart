@@ -1,4 +1,7 @@
-import 'package:drift/drift.dart';
+// `drift.dart` exports a query-builder `isNull` that collides with the
+// `isNull` matcher of `flutter_test` used below: take the one this file means,
+// from one place only.
+import 'package:drift/drift.dart' show isNull;
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/database/app_database.dart';
@@ -7,6 +10,7 @@ import 'package:taskflow/features/folders/domain/folder.dart';
 import 'package:taskflow/features/lists/data/list_repository.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
 import 'package:taskflow/features/tags/data/tag_repository.dart';
+import 'package:taskflow/features/tags/domain/tag.dart';
 import 'package:taskflow/features/tasks/data/task_repository.dart';
 import 'package:taskflow/features/tasks/domain/task.dart';
 
@@ -101,6 +105,9 @@ void main() {
       await lists.delete(list.id);
 
       final Task? stored = await tasks.findById(task.id);
+      // `isNull` here is the drift query-builder, not the `flutter_test`
+      // matcher (see the import list): these check that the task survived and
+      // was moved to the Inbox, not tombstoned.
       expect(stored!.listId, isNull);
       expect(stored.deletedAt, isNull);
     });

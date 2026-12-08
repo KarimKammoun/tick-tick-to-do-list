@@ -166,7 +166,10 @@ abstract final class TaskReminders {
         .split(',')
         .map((String part) => int.tryParse(part.trim()))
         .whereType<int>()
-        .map(Duration.new)
+        // `Duration.new` is a tear-off of a constructor that takes named
+        // arguments (`minutes:`), see below, so it cannot be mapped over the
+        // offsets: spell the call out.
+        .map((int minutes) => Duration(minutes: minutes))
         .toList(growable: false);
   }
 }
