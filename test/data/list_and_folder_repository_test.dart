@@ -1,7 +1,7 @@
-// `drift.dart` exports a query-builder `isNull` that collides with the
-// `isNull` matcher of `flutter_test` used below: take the one this file means,
-// from one place only.
-import 'package:drift/drift.dart' show isNull;
+// No `package:drift/drift.dart` import on purpose: drift exports a (deprecated)
+// query-builder `isNull` that collides with the `isNull` matcher of
+// `flutter_test` used below. Everything this file needs from drift — the
+// companions — comes in through `app_database.dart`.
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/database/app_database.dart';
