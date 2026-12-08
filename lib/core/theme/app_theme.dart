@@ -238,11 +238,12 @@ abstract final class AppTheme {
         );
   }
 
-  /// Picks the text colour for a filled background with the WCAG ratio of
-  /// Annexe D.2 (at least 4.5:1).
+  /// Text colour for a filled background, guaranteed to reach the 4.5:1 ratio
+  /// of Annexe D.2.
   ///
-  /// The dark colour is [Contrast.darkSurfaceText], the same one
-  /// [Contrast.accessibleAccent] measures against.
+  /// [Contrast.surfaceTextOn] is the same helper [Contrast.accessibleAccent]
+  /// measures with, so the contrast checked while choosing an accent is the one
+  /// the theme really renders.
   static Color _readableOn(Color background) =>
-      Contrast.textOn(background, dark: Contrast.darkSurfaceText);
+      Contrast.surfaceTextOn(background);
 }

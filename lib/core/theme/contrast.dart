@@ -124,6 +124,19 @@ abstract final class Contrast {
     return lightRatio >= darkRatio ? light : dark;
   }
 
+  /// Text colour for a filled [background] (button, FAB, accent surface),
+  /// guaranteed to reach [minRatio].
+  ///
+  /// [textOn] only *picks* the better of two candidates and can return one that
+  /// misses the ratio when neither reaches it - a saturated dark red or a
+  /// mid blue in the dark theme, for instance. This additionally nudges the
+  /// chosen colour until it really passes, so a caller never has to check.
+  static Color surfaceTextOn(
+    Color background, {
+    double minRatio = minTextRatio,
+  }) => readable(textOn(background, dark: darkSurfaceText), background,
+      minRatio: minRatio);
+
   /// Accent colour usable for text and filled surfaces: the raw accent is kept
   /// when it already carries white text *and* reads on the background,
   /// otherwise it is moved away from the background until both hold.
@@ -138,7 +151,7 @@ abstract final class Contrast {
     // default: with a slightly different dark the accent could be accepted
     // here and then miss the 4.5:1 ratio once the theme picks its text colour.
     double score(Color color) {
-      final Color onColor = textOn(color, dark: darkSurfaceText);
+      final Color onColor = surfaceTextOn(color);
       return math.min(ratio(onColor, color), ratio(color, background));
     }
 
