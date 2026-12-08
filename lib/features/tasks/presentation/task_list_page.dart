@@ -94,8 +94,7 @@ class TaskListPage extends ConsumerWidget {
       SmartView.next7Days => context.l10n.pageNext7DaysTitle,
       SmartView.completed => context.l10n.pageCompletedTitle,
       SmartView.inbox => context.l10n.pageInboxTitle,
-      SmartView.all =>
-        _listName(lists) ?? context.l10n.pageTasksTitle,
+      SmartView.all => _listName(lists) ?? context.l10n.pageTasksTitle,
     };
   }
 

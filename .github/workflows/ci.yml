@@ -98,11 +98,13 @@ jobs:
       #   gh api repos/{owner}/{repo}/check-runs/<job_id>/annotations
       # `--no-fatal-infos` keeps the exit code identical to `flutter analyze`;
       # it only prints one line per diagnostic that was actually found.
+      # `dart analyze` prints "path:line:col - kind - message" and exits with
+      # the same code as `flutter analyze`; one annotation per line.
       - name: Analyse diagnostics
         if: always()
         run: |
-          dart analyze --no-fatal-infos 2>&1 \
-            | grep -E '^\s*(error|warning|info) ' \
+          dart analyze 2>&1 \
+            | grep -E ' - (error|warning|info) - ' \
             | head -40 \
             | while IFS= read -r line; do
                 echo "::error title=analyze::$line"

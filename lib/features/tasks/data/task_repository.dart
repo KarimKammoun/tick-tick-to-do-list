@@ -116,17 +116,16 @@ class DriftTaskRepository implements TaskRepository {
     Expression<bool> Function($TasksTable row) predicate, {
     bool includeDone = false,
   }) {
-    final SimpleSelectStatement<$TasksTable, TaskRow> query = _db.select(
-      _db.tasks,
-    )..where(($TasksTable row) {
-        final Expression<bool> scope = includeDone
-            ? const Constant<bool>(true)
-            : row.status.equals(TaskStatus.todo.name);
-        return row.deletedAt.isNull() &
-            row.parentId.isNull() &
-            scope &
-            predicate(row);
-      });
+    final SimpleSelectStatement<$TasksTable, TaskRow> query =
+        _db.select(_db.tasks)..where(($TasksTable row) {
+          final Expression<bool> scope = includeDone
+              ? const Constant<bool>(true)
+              : row.status.equals(TaskStatus.todo.name);
+          return row.deletedAt.isNull() &
+              row.parentId.isNull() &
+              scope &
+              predicate(row);
+        });
     query.orderBy(<OrderClauseGenerator<$TasksTable>>[
       ($TasksTable row) => OrderingTerm.desc(row.isPinned),
       ($TasksTable row) => OrderingTerm.asc(row.sortOrder),

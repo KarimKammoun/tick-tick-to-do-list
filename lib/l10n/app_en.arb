@@ -292,10 +292,6 @@
   "@listNameLabel": {
     "description": "Field of the list creation sheet."
   },
-  "emptyTasksTitle": "Nothing here yet",
-  "@emptyTasksTitle": {
-    "description": "Empty list state, title."
-  },
   "emptyTasksBody": "Add your first task with the + button.",
   "@emptyTasksBody": {
     "description": "Empty list state, body."
@@ -316,14 +312,6 @@
   "@dueDateNone": {
     "description": "Shown when a task has no due date."
   },
-  "dueDateClear": "Remove the date",
-  "@dueDateClear": {
-    "description": "Action of the date selector."
-  },
-  "groupLater": "Later",
-  "@groupLater": {
-    "description": "Group of the tasks without a due date."
-  },
   "detailSubtasks": "Sub-tasks",
   "@detailSubtasks": {
     "description": "Detail page section."
@@ -332,10 +320,6 @@
   "@detailAddSubtask": {
     "description": "Detail page, sub-task input hint."
   },
-  "detailNotesEmpty": "No note",
-  "@detailNotesEmpty": {
-    "description": "Detail page, placeholder when the description is empty."
-  },
   "detailCreatedAt": "Created",
   "@detailCreatedAt": {
     "description": "Detail page, metadata label."
@@ -343,15 +327,6 @@
   "detailUpdatedAt": "Updated",
   "@detailUpdatedAt": {
     "description": "Detail page, metadata label."
-  },
-  "taskCount": "{count, plural, =0{No task} =1{1 task} other{{count} tasks}}",
-  "@taskCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "description": "Number of tasks of a view, shown in the sidebar."
   },
   "completedSection": "Completed",
   "@completedSection": {

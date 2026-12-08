@@ -150,7 +150,9 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
               textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
+                // A visible hint, and a real label for screen readers.
                 hintText: l10n.fieldTitlePlaceholder,
+                labelText: l10n.fieldTitle,
                 errorText: _error,
                 border: InputBorder.none,
                 isDense: true,
