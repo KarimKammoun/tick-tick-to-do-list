@@ -1,10 +1,5 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND.
-//
-// Output of `flutter gen-l10n` for lib/l10n/app_*.arb (see l10n.yaml).
-
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,7 +11,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appTitle => 'TaskFlow';
 
-  @override
   @override
   String get shellTabTasks => 'Tasks';
 
@@ -32,8 +26,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shellTabMore => 'More';
 
-  @override
-  @override
   @override
   String get navInbox => 'Inbox';
 
@@ -52,7 +44,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get navLists => 'Lists';
 
-  @override
   @override
   String get navNoLists => 'No list yet';
 
@@ -171,11 +162,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSoon => 'Coming in a later step';
 
   @override
-  @override
   String get commonAddTask => 'Add task';
 
   @override
-  @override
-  @override
   String get errorGeneric => 'Something went wrong.';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldTitlePlaceholder => 'What needs to be done?';
+
+  @override
+  String get fieldNotes => 'Note';
+
+  @override
+  String get fieldPriority => 'Priority';
+
+  @override
+  String get fieldDueDate => 'Date';
+
+  @override
+  String get fieldList => 'List';
+
+  @override
+  String get fieldTime => 'Time';
+
+  @override
+  String get priorityNone => 'None';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
+  String get actionAddTask => 'Add a task';
+
+  @override
+  String get actionEditTask => 'Edit task';
+
+  @override
+  String get actionCreateList => 'New list';
+
+  @override
+  String get listNameLabel => 'List name';
+
+  @override
+  String get emptyTasksBody => 'Add your first task with the + button.';
+
+  @override
+  String get dateToday => 'Today';
+
+  @override
+  String get dateTomorrow => 'Tomorrow';
+
+  @override
+  String get dateYesterday => 'Yesterday';
+
+  @override
+  String get dueDateNone => 'No date';
+
+  @override
+  String get detailSubtasks => 'Sub-tasks';
+
+  @override
+  String get detailAddSubtask => 'Add a sub-task';
+
+  @override
+  String get detailCreatedAt => 'Created';
+
+  @override
+  String get detailUpdatedAt => 'Updated';
+
+  @override
+  String get completedSection => 'Completed';
+
+  @override
+  String get errorTitleRequired => 'A title is required.';
 }

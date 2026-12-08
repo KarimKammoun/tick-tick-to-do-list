@@ -1,10 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND.
-//
-// Output of `flutter gen-l10n` for lib/l10n/app_*.arb (see l10n.yaml).
-// Committed so that the project analyses and builds without running code
-// generation first; regenerate with `flutter gen-l10n` after editing an ARB
-// file.
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -23,10 +16,55 @@ import 'app_localizations_fr.dart';
 ///
 /// Applications need to include `AppLocalizations.delegate()` in their app's
 /// `localizationDelegates` list, and the locales they support in the app's
-/// `supportedLocales` list.
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -39,13 +77,21 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -371,6 +417,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong.'**
   String get errorGeneric;
+
+  /// Task form, title field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// Task form, title field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs to be done?'**
+  String get fieldTitlePlaceholder;
+
+  /// Task form, description field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fieldNotes;
+
+  /// Task form, priority selector label.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get fieldPriority;
+
+  /// Task form, due date selector label.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fieldDueDate;
+
+  /// Task form, list selector label.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get fieldList;
+
+  /// Task form, time selector label.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get fieldTime;
+
+  /// Priority level 0, no priority.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get priorityNone;
+
+  /// Priority level 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// Priority level 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// Priority level 3.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// Primary action of every form.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// Destructive action of the task detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// Secondary action of dialogs and sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Closes a sheet or a dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Removes the current value, e.g. the due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get commonClear;
+
+  /// Title of the quick-add sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get actionAddTask;
+
+  /// Title of the edit sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get actionEditTask;
+
+  /// Creates a list from the sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get actionCreateList;
+
+  /// Field of the list creation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'List name'**
+  String get listNameLabel;
+
+  /// Empty list state, body.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task with the + button.'**
+  String get emptyTasksBody;
+
+  /// Relative date label.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dateToday;
+
+  /// Relative date label.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dateTomorrow;
+
+  /// Relative date label, used for overdue tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dateYesterday;
+
+  /// Shown when a task has no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get dueDateNone;
+
+  /// Detail page section.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-tasks'**
+  String get detailSubtasks;
+
+  /// Detail page, sub-task input hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sub-task'**
+  String get detailAddSubtask;
+
+  /// Detail page, metadata label.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get detailCreatedAt;
+
+  /// Detail page, metadata label.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get detailUpdatedAt;
+
+  /// Group of the done tasks in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completedSection;
+
+  /// Validation message of the task form.
+  ///
+  /// In en, this message translates to:
+  /// **'A title is required.'**
+  String get errorTitleRequired;
 }
 
 class _AppLocalizationsDelegate
@@ -402,9 +634,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". '
-    'This is likely an issue with the localizations generation tool. Please '
-    'file an issue on GitHub with a reproducible sample app and the gen-l10n '
-    'configuration that was used.',
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
   );
 }

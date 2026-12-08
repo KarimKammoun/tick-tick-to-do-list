@@ -65,12 +65,12 @@ void main() {
         // Fixed list stream: the sidebar must not stay in its loading state,
         // which would keep `pumpAndSettle` waiting forever.
         // The sidebar watches the per-list counters through a second drift
-      // stream. Left open, it schedules a timer when the test tree is disposed
-      // and `flutter test` reports a pending timer, so it is pinned here too.
-      openTaskCountsProvider.overrideWith(
-        (Ref ref) => Stream<Map<String?, int>>.value(const <String?, int>{}),
-      ),
-      listsProvider.overrideWith(
+        // stream. Left open, it schedules a timer when the test tree is disposed
+        // and `flutter test` reports a pending timer, so it is pinned here too.
+        openTaskCountsProvider.overrideWith(
+          (Ref ref) => Stream<Map<String?, int>>.value(const <String?, int>{}),
+        ),
+        listsProvider.overrideWith(
           (Ref ref) => Stream<List<TaskList>>.value(const <TaskList>[]),
         ),
       ],

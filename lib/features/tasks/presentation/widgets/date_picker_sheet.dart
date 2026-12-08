@@ -70,8 +70,7 @@ class DatePickerSheet extends StatefulWidget {
   }) {
     return AppBottomSheet.show<TaskDueDate>(
       context,
-      builder: (BuildContext sheetContext) =>
-          DatePickerSheet(initial: initial),
+      builder: (BuildContext sheetContext) => DatePickerSheet(initial: initial),
     );
   }
 
@@ -117,13 +116,9 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
   }
 
   void _confirm() {
-    Navigator.of(context).pop(
-      TaskDueDate(
-        date: _selected,
-        time: _time,
-        isAllDay: _time == null,
-      ),
-    );
+    Navigator.of(
+      context,
+    ).pop(TaskDueDate(date: _selected, time: _time, isAllDay: _time == null));
   }
 
   @override
@@ -196,9 +191,9 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
               children: <Widget>[
                 Text(
                   _time?.format(context) ?? l10n.priorityNone,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.textSecondary,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
                 ),
                 const Icon(Icons.chevron_right, size: AppSizes.iconSmall),
               ],
@@ -209,10 +204,7 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
         const SizedBox(height: AppSpacing.md),
         TextButton(
           onPressed: _clear,
-          child: Text(
-            l10n.commonClear,
-            style: TextStyle(color: colors.danger),
-          ),
+          child: Text(l10n.commonClear, style: TextStyle(color: colors.danger)),
         ),
         const SizedBox(height: AppSpacing.sm),
       ],

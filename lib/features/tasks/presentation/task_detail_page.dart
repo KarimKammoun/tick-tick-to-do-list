@@ -242,9 +242,9 @@ class _SubTasksSectionState extends ConsumerState<_SubTasksSection> {
       children: <Widget>[
         Text(
           l10n.detailSubtasks,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: context.colors.textSecondary,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: context.colors.textSecondary),
         ),
         const SizedBox(height: AppSpacing.xs),
         for (final Task subTask in subTasks)
@@ -312,9 +312,9 @@ class _PropertyRow extends StatelessWidget {
             width: 96,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.textSecondary,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: colors.textSecondary),
             ),
           ),
           Expanded(

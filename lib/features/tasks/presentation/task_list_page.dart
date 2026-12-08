@@ -49,10 +49,8 @@ class TaskListPage extends ConsumerWidget {
         ),
       ],
       floatingActionButton: AddTaskButton(
-        onPressed: () => TaskFormSheet.show(
-          context,
-          initialListId: _targetListId,
-        ),
+        onPressed: () =>
+            TaskFormSheet.show(context, initialListId: _targetListId),
       ),
       body: asyncTasks.when(
         loading: () => const SizedBox.shrink(),
@@ -212,10 +210,7 @@ class _TaskRow extends ConsumerWidget {
       isOverdue: TaskDates.isOverdue(task.dueAt),
       onToggle: () => ref.read(taskActionsProvider.notifier).toggle(task),
       onTap: () => context.go(AppRoutes.task(task.id)),
-      subtitle: _Meta(
-        task: task,
-        listName: listName,
-      ),
+      subtitle: _Meta(task: task, listName: listName),
     );
   }
 }

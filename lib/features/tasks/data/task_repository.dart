@@ -181,11 +181,10 @@ class DriftTaskRepository implements TaskRepository {
 
   @override
   Stream<Task?> watchById(String id) {
-    return (_db.select(
-      _db.tasks,
-    )..where(($TasksTable row) => row.id.equals(id))).watchSingleOrNull().map(
-      (TaskRow? row) => row == null ? null : Task.fromRow(row),
-    );
+    return (_db.select(_db.tasks)
+          ..where(($TasksTable row) => row.id.equals(id)))
+        .watchSingleOrNull()
+        .map((TaskRow? row) => row == null ? null : Task.fromRow(row));
   }
 
   @override

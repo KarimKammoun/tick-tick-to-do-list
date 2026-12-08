@@ -1,10 +1,5 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND.
-//
-// Output of `flutter gen-l10n` for lib/l10n/app_*.arb (see l10n.yaml).
-
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,7 +11,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get appTitle => 'TaskFlow';
 
-  @override
   @override
   String get shellTabTasks => 'Tâches';
 
@@ -32,8 +26,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get shellTabMore => 'Plus';
 
-  @override
-  @override
   @override
   String get navInbox => 'Boîte de réception';
 
@@ -52,7 +44,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get navLists => 'Listes';
 
-  @override
   @override
   String get navNoLists => 'Aucune liste';
 
@@ -171,11 +162,101 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSoon => 'Disponible dans une étape ultérieure';
 
   @override
-  @override
   String get commonAddTask => 'Ajouter une tâche';
 
   @override
-  @override
-  @override
   String get errorGeneric => 'Une erreur est survenue.';
+
+  @override
+  String get fieldTitle => 'Titre';
+
+  @override
+  String get fieldTitlePlaceholder => 'Que faut-il faire ?';
+
+  @override
+  String get fieldNotes => 'Note';
+
+  @override
+  String get fieldPriority => 'Priorité';
+
+  @override
+  String get fieldDueDate => 'Date';
+
+  @override
+  String get fieldList => 'Liste';
+
+  @override
+  String get fieldTime => 'Heure';
+
+  @override
+  String get priorityNone => 'Aucune';
+
+  @override
+  String get priorityLow => 'Basse';
+
+  @override
+  String get priorityMedium => 'Moyenne';
+
+  @override
+  String get priorityHigh => 'Haute';
+
+  @override
+  String get commonSave => 'Enregistrer';
+
+  @override
+  String get commonDelete => 'Supprimer';
+
+  @override
+  String get commonCancel => 'Annuler';
+
+  @override
+  String get commonClose => 'Fermer';
+
+  @override
+  String get commonClear => 'Effacer';
+
+  @override
+  String get actionAddTask => 'Ajouter une tâche';
+
+  @override
+  String get actionEditTask => 'Modifier la tâche';
+
+  @override
+  String get actionCreateList => 'Nouvelle liste';
+
+  @override
+  String get listNameLabel => 'Nom de la liste';
+
+  @override
+  String get emptyTasksBody => 'Ajoutez votre première tâche avec le bouton +.';
+
+  @override
+  String get dateToday => 'Aujourd\'hui';
+
+  @override
+  String get dateTomorrow => 'Demain';
+
+  @override
+  String get dateYesterday => 'Hier';
+
+  @override
+  String get dueDateNone => 'Aucune date';
+
+  @override
+  String get detailSubtasks => 'Sous-tâches';
+
+  @override
+  String get detailAddSubtask => 'Ajouter une sous-tâche';
+
+  @override
+  String get detailCreatedAt => 'Créée';
+
+  @override
+  String get detailUpdatedAt => 'Modifiée';
+
+  @override
+  String get completedSection => 'Terminées';
+
+  @override
+  String get errorTitleRequired => 'Un titre est obligatoire.';
 }

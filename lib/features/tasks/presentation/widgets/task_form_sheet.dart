@@ -37,10 +37,8 @@ class TaskFormSheet extends ConsumerStatefulWidget {
   }) {
     return AppBottomSheet.show<bool>(
       context,
-      builder: (BuildContext sheetContext) => TaskFormSheet(
-        task: task,
-        initialListId: initialListId,
-      ),
+      builder: (BuildContext sheetContext) =>
+          TaskFormSheet(task: task, initialListId: initialListId),
     );
   }
 
@@ -202,8 +200,7 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
                 _ListSelector(
                   lists: lists,
                   value: _listId,
-                  onChanged: (String? value) =>
-                      setState(() => _listId = value),
+                  onChanged: (String? value) => setState(() => _listId = value),
                 ),
               ],
             ),
