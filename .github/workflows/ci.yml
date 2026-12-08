@@ -111,6 +111,19 @@ jobs:
               done
           exit 0
 
+      # `flutter test` only prints the names of the failures. When it fails,
+      # each failing test is reported as an annotation so the name is readable
+      # without the raw log.
       - name: Test
         if: always()
-        run: flutter test
+        run: |
+          flutter test --reporter expanded 2>&1 | tee /tmp/test.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E '^[0-9:\. ]+\+[0-9]+ -[0-9]+: .*\[E\]' /tmp/test.log \
+              | sed -E 's/^[0-9:\. ]+\+[0-9]+ -[0-9]+: //; s/ \[E\]$//' \
+              | while IFS= read -r name; do
+                  echo "::error title=failing test::$name"
+                done
+          fi
+          exit "$status"
