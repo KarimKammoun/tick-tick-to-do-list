@@ -134,8 +134,10 @@ abstract final class Contrast {
   static Color surfaceTextOn(
     Color background, {
     double minRatio = minTextRatio,
-  }) => readable(textOn(background, dark: darkSurfaceText), background,
-      minRatio: minRatio);
+  }) {
+    final Color picked = textOn(background, dark: darkSurfaceText);
+    return readable(picked, background, minRatio: minRatio);
+  }
 
   /// Accent colour usable for text and filled surfaces: the raw accent is kept
   /// when it already carries white text *and* reads on the background,
