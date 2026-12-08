@@ -15,8 +15,11 @@ void main() {
             || line.contains('No issues'))
         .toList();
     Directory('build').createSync(recursive: true);
-    File('build/diagnostics.txt').writeAsStringSync(
-      'CMD ${commands.join(' ')}\n${lines.join('\n')}\nRAW:\n${output.split('\n').take(40).join('\n')}',
-    );
+    File('build/diagnostics.txt').writeAsStringSync(<String>[
+      'CMD ${commands.join(' ')}',
+      lines.join('\n'),
+      'RAW:',
+      output.split('\n').take(40).join('\n'),
+    ].join('\n'));
   }
 }
