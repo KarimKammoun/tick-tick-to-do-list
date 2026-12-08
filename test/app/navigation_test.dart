@@ -12,6 +12,7 @@ import 'package:taskflow/core/settings/settings_providers.dart';
 import 'package:taskflow/core/settings/settings_repository.dart';
 import 'package:taskflow/features/lists/data/list_providers.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
+import 'package:taskflow/features/tasks/data/task_providers.dart';
 import 'package:taskflow/features/shell/presentation/app_shell.dart';
 
 import '../data/test_database.dart';
@@ -63,7 +64,13 @@ void main() {
         appDatabaseProvider.overrideWithValue(database),
         // Fixed list stream: the sidebar must not stay in its loading state,
         // which would keep `pumpAndSettle` waiting forever.
-        listsProvider.overrideWith(
+        // The sidebar watches the per-list counters through a second drift
+      // stream. Left open, it schedules a timer when the test tree is disposed
+      // and `flutter test` reports a pending timer, so it is pinned here too.
+      openTaskCountsProvider.overrideWith(
+        (Ref ref) => Stream<Map<String?, int>>.value(const <String?, int>{}),
+      ),
+      listsProvider.overrideWith(
           (Ref ref) => Stream<List<TaskList>>.value(const <TaskList>[]),
         ),
       ],

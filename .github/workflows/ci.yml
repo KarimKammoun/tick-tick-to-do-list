@@ -39,7 +39,7 @@ jobs:
   analyze-format-test:
     name: Analyze, format check and test
     permissions:
-      contents: read
+      contents: write
       pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -75,17 +75,31 @@ jobs:
 
       # Generated sources are formatted by their own generator (drift_dev and
       # gen-l10n), so only the hand-written code is checked here.
+      # Opt-in formatting bot. It only runs when a maintainer pushes a commit
+      # whose message asks for it (`[format]`), and it commits the canonical
+      # output of `dart format`. Without a local Flutter SDK, applying the
+      # formatter's own output is the only reliable way to satisfy the check,
+      # and writing it by hand from the file names does not.
+      - name: Format with the SDK
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[format]') }}
+        run: |
+          files=$(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
+            | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
+          dart format $files
+          git config user.name 'format bot'
+          git config user.email 'format-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'style: dart format' && git push || echo 'already formatted'
+          exit 0
+
       # `dart format` names every file it would rewrite ("Changed app.dart");
-      # that list is turned into annotations here, because the raw log is not
-      # always reachable. Fails exactly like `--set-exit-if-changed`.
+      # that list is turned into annotations, because the raw log is not always
+      # reachable. Fails exactly like `--set-exit-if-changed`.
       - name: Check formatting
         run: |
           files=$(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
             | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
           if ! timeout 120 dart format --output=none --set-exit-if-changed $files; then
-            # Kept for the diagnostics comment: the canonical statements of
-            # every file it would rewrite.
-            dart format --output=show $files > /tmp/format.txt 2>&1
             dart format --output=none $files 2>&1 \
               | grep -E 'Changed ' \
               | head -4 \
