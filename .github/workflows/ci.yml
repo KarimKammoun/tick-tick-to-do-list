@@ -83,6 +83,9 @@ jobs:
           files=$(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
             | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
           if ! dart format --output=none --set-exit-if-changed $files; then
+            # Kept for the diagnostics comment: the canonical statements of
+            # every file it would rewrite.
+            dart format --output=show $files > /tmp/format.txt 2>&1
             dart format --output=none $files 2>&1 \
               | grep -E 'Changed ' \
               | while IFS= read -r line; do
@@ -120,8 +123,9 @@ jobs:
       - name: Test
         if: always()
         run: |
-          flutter test --reporter expanded 2>&1 | tee /tmp/test.log
-          status=${PIPESTATUS[0]}
+          timeout 600 flutter test --reporter expanded 2>&1 | tee /tmp/test.log \
+            || status=$?
+          status=${status:-${PIPESTATUS[0]}}
           if [ "$status" -ne 0 ]; then
             grep -E '^[0-9:\. ]+\+[0-9]+ -[0-9]+: .*\[E\]' /tmp/test.log \
               | sed -E 's/^[0-9:\. ]+\+[0-9]+ -[0-9]+: //; s/ \[E\]$//' \
@@ -150,6 +154,15 @@ jobs:
           report=/tmp/report.md
           {
             echo '### CI diagnostics'
+            if [ -s /tmp/format.txt ]; then
+              echo '<details><summary>dart format output</summary>'
+              echo ''
+              echo '```'
+              head -400 /tmp/format.txt
+              echo '```'
+              echo '</details>'
+            fi
+            echo '### Analyzer'
             echo '```'
             cat build/diagnostics.txt 2>/dev/null || echo 'no analyzer file'
             echo '```'

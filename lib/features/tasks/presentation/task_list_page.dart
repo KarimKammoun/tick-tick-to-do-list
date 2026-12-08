@@ -55,7 +55,7 @@ class TaskListPage extends ConsumerWidget {
         ),
       ),
       body: asyncTasks.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SizedBox.shrink(),
         error: (Object error, StackTrace stack) =>
             EmptyStateView(message: context.l10n.errorGeneric),
         data: (List<Task> tasks) {

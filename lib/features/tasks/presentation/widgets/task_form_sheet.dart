@@ -192,9 +192,7 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
                 ),
                 _FieldChip(
                   icon: Icons.calendar_today_outlined,
-                  label: _due.isEmpty
-                      ? l10n.fieldDueDate
-                      : _dueLabel(context),
+                  label: _dueLabel(context),
                   isSet: !_due.isEmpty,
                   onTap: _pickDate,
                   onClear: _due.isEmpty

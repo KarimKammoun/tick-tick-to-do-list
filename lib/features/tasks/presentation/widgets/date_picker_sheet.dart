@@ -195,9 +195,7 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Text(
-                  _time == null
-                      ? l10n.priorityNone
-                      : _time!.format(context),
+                  _time?.format(context) ?? l10n.priorityNone,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: colors.textSecondary,
                   ),
