@@ -81,5 +81,22 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      # The raw job log is served by an Azure Blob host that is unreachable from
+      # some environments. Every `::error` line on the stdout becomes a check-run
+      # annotation instead, which the REST API serves directly:
+      #   gh api repos/{owner}/{repo}/check-runs/<job_id>/annotations
+      # `--no-fatal-infos` keeps the exit code identical to `flutter analyze`;
+      # it only prints one line per diagnostic that was actually found.
+      - name: Analyse diagnostics
+        if: failure() || success()
+        run: |
+          dart analyze --no-fatal-infos 2>&1 \
+            | grep -E '^\s*(error|warning|info) ' \
+            | head -40 \
+            | while IFS= read -r line; do
+                echo "::error title=analyze::$line"
+              done
+          exit 0
+
       - name: Test
         run: flutter test

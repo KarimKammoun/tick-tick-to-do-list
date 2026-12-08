@@ -8,6 +8,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../lists/data/list_providers.dart';
 import '../../../lists/domain/task_list.dart';
+import '../../../lists/presentation/widgets/list_form_sheet.dart';
+import '../../../tasks/data/task_providers.dart';
 import '../../../tasks/domain/smart_view.dart';
 
 /// Side menu content, shared by the mobile drawer and the desktop sidebar
@@ -32,6 +34,8 @@ class SidebarContent extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<List<TaskList>> lists = ref.watch(listsProvider);
+    final Map<String?, int> counts =
+        ref.watch(openTaskCountsProvider).value ?? const <String?, int>{};
     final AppLocalizations l10n = context.l10n;
 
     return ListView(
@@ -42,6 +46,7 @@ class SidebarContent extends ConsumerWidget {
         _SidebarEntry(
           icon: Icons.inbox_outlined,
           label: l10n.navInbox,
+          count: counts[null] ?? 0,
           isSelected: currentLocation == AppRoutes.smartView(SmartView.inbox),
           onTap: () => _go(context, AppRoutes.inbox),
         ),
@@ -108,9 +113,16 @@ class SidebarContent extends ConsumerWidget {
                     icon: Icons.list_alt_outlined,
                     iconColor: list.color,
                     label: list.name,
+                    count: counts[list.id] ?? 0,
                     isSelected: currentLocation == AppRoutes.list(list.id),
                     onTap: () => _go(context, AppRoutes.list(list.id)),
                   ),
+                _SidebarEntry(
+                  icon: Icons.add,
+                  label: l10n.actionCreateList,
+                  isSelected: false,
+                  onTap: () => ListFormSheet.show(context),
+                ),
               ],
             );
           },
@@ -188,6 +200,7 @@ class _SidebarEntry extends StatelessWidget {
     required this.isSelected,
     required this.onTap,
     this.iconColor,
+    this.count = 0,
   });
 
   final IconData icon;
@@ -195,6 +208,9 @@ class _SidebarEntry extends StatelessWidget {
   final bool isSelected;
   final VoidCallback? onTap;
   final Color? iconColor;
+
+  /// Open tasks, shown on the right of the row when not zero (Annexe C.1).
+  final int count;
 
   @override
   Widget build(BuildContext context) {
@@ -227,6 +243,14 @@ class _SidebarEntry extends StatelessWidget {
                 : context.colors.textPrimary,
           ),
         ),
+        trailing: count == 0
+            ? null
+            : Text(
+                '$count',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
       ),
     );
   }
