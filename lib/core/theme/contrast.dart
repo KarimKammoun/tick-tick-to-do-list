@@ -14,6 +14,14 @@ abstract final class Contrast {
   /// Minimum ratio for normal sized text (WCAG AA).
   static const double minTextRatio = 4.5;
 
+  /// Dark text used on filled surfaces (buttons, FABs, accents).
+  ///
+  /// It is the `textPrimary` of the light theme, and it is deliberately not
+  /// pure black: [accessibleAccent] *and* the theme build their filled
+  /// surfaces with this exact colour, so the ratio checked while choosing an
+  /// accent is the ratio the theme really ends up with.
+  static const Color darkSurfaceText = Color(0xFF1A1C1E);
+
   /// Minimum ratio for icons and graphical objects (WCAG AA).
   static const double minGraphicRatio = 3;
 
@@ -103,7 +111,7 @@ abstract final class Contrast {
   static Color textOn(
     Color background, {
     Color light = const Color(0xFFFFFFFF),
-    Color dark = const Color(0xFF14171A),
+    Color dark = darkSurfaceText,
   }) {
     final double lightRatio = ratio(light, background);
     final double darkRatio = ratio(dark, background);
@@ -125,8 +133,12 @@ abstract final class Contrast {
         ? const Color(0xFFFFFFFF)
         : const Color(0xFF000000);
 
+    // Measure with the very colour the theme will use for `onPrimary`
+    // (`textOn(color, dark: darkSurfaceText)`), not with the historical
+    // default: with a slightly different dark the accent could be accepted
+    // here and then miss the 4.5:1 ratio once the theme picks its text colour.
     double score(Color color) {
-      final Color onColor = textOn(color);
+      final Color onColor = textOn(color, dark: darkSurfaceText);
       return math.min(ratio(onColor, color), ratio(color, background));
     }
 
