@@ -11,6 +11,25 @@ abstract interface class TaskRepository {
   /// Tasks of a list (Inbox when [listId] is `null`), pinned first.
   Stream<List<Task>> watchByList(String? listId);
 
+  /// Every open task of the Inbox, of any date.
+  Stream<List<Task>> watchInbox();
+
+  /// Open tasks due before the end of [day] (local time).
+  Stream<List<Task>> watchDueToday(DateTime day);
+
+  /// Open tasks due between the start of [day] and the end of the 7th day that
+  /// follows it, which is what the "Next 7 Days" view shows.
+  Stream<List<Task>> watchNext7Days(DateTime day);
+
+  /// Tasks of a list in any status, done ones last.
+  Stream<List<Task>> watchCompleted();
+
+  /// Watches a single task, so that an open detail page follows an edit.
+  Stream<Task?> watchById(String id);
+
+  /// Number of open tasks per list id, `null` key for the Inbox.
+  Stream<Map<String?, int>> watchOpenCounts();
+
   /// Sub-tasks of a task.
   Stream<List<Task>> watchChildren(String parentId);
 
@@ -88,6 +107,102 @@ class DriftTaskRepository implements TaskRepository {
     return query.watch().map(
       (List<TaskRow> rows) => rows.map(Task.fromRow).toList(growable: false),
     );
+  }
+
+  /// Shared body of the smart views: alive, not a sub-task, and filtered by
+  /// [predicate]. Ordering matches [watchByList] so a task does not jump
+  /// around when it moves from one view to another.
+  Stream<List<Task>> _watch(
+    Expression<bool> Function($TasksTable row) predicate, {
+    bool includeDone = false,
+  }) {
+    final SimpleSelectStatement<$TasksTable, TaskRow> query =
+        _db.select(_db.tasks)..where(($TasksTable row) {
+          final Expression<bool> scope = includeDone
+              ? const Constant<bool>(true)
+              : row.status.equals(TaskStatus.todo.name);
+          return row.deletedAt.isNull() &
+              row.parentId.isNull() &
+              scope &
+              predicate(row);
+        });
+    query.orderBy(<OrderClauseGenerator<$TasksTable>>[
+      ($TasksTable row) => OrderingTerm.desc(row.isPinned),
+      ($TasksTable row) => OrderingTerm.asc(row.sortOrder),
+      ($TasksTable row) => OrderingTerm.asc(row.dueAt),
+      ($TasksTable row) => OrderingTerm.desc(row.updatedAt),
+    ]);
+    return query.watch().map(
+      (List<TaskRow> rows) => rows.map(Task.fromRow).toList(growable: false),
+    );
+  }
+
+  /// Bounds of a local day, converted to UTC because that is how the dates are
+  /// stored.
+  static (DateTime, DateTime) _dayBounds(DateTime day) {
+    final DateTime start = DateTime(day.year, day.month, day.day);
+    final DateTime end = start.add(const Duration(days: 1));
+    return (start.toUtc(), end.toUtc());
+  }
+
+  @override
+  Stream<List<Task>> watchInbox() {
+    return _watch(($TasksTable row) => row.listId.isNull());
+  }
+
+  @override
+  Stream<List<Task>> watchDueToday(DateTime day) {
+    final (DateTime start, DateTime end) = _dayBounds(day);
+    return _watch(
+      ($TasksTable row) =>
+          row.dueAt.isBiggerOrEqualValue(start) &
+          row.dueAt.isSmallerThanValue(end),
+    );
+  }
+
+  @override
+  Stream<List<Task>> watchNext7Days(DateTime day) {
+    final (DateTime start, DateTime _) = _dayBounds(day);
+    final DateTime end = start.add(const Duration(days: 7));
+    return _watch(
+      ($TasksTable row) =>
+          row.dueAt.isBiggerOrEqualValue(start) &
+          row.dueAt.isSmallerThanValue(end),
+    );
+  }
+
+  @override
+  Stream<List<Task>> watchCompleted() {
+    return _watch(
+      ($TasksTable row) => row.status.equals(TaskStatus.done.name),
+      includeDone: true,
+    );
+  }
+
+  @override
+  Stream<Task?> watchById(String id) {
+    return (_db.select(_db.tasks)
+          ..where(($TasksTable row) => row.id.equals(id)))
+        .watchSingleOrNull()
+        .map((TaskRow? row) => row == null ? null : Task.fromRow(row));
+  }
+
+  @override
+  Stream<Map<String?, int>> watchOpenCounts() {
+    final Selectable<TaskRow> query = _db.select(_db.tasks)
+      ..where(
+        ($TasksTable row) =>
+            row.deletedAt.isNull() &
+            row.parentId.isNull() &
+            row.status.equals(TaskStatus.todo.name),
+      );
+    return query.watch().map((List<TaskRow> rows) {
+      final Map<String?, int> counts = <String?, int>{};
+      for (final TaskRow row in rows) {
+        counts[row.listId] = (counts[row.listId] ?? 0) + 1;
+      }
+      return counts;
+    });
   }
 
   @override

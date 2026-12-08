@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../lists/data/list_providers.dart';
 import '../../../lists/domain/task_list.dart';
+import '../../../lists/presentation/widgets/list_form_sheet.dart';
 import '../../../tasks/domain/smart_view.dart';
 
 /// Side menu content, shared by the mobile drawer and the desktop sidebar
@@ -111,6 +112,12 @@ class SidebarContent extends ConsumerWidget {
                     isSelected: currentLocation == AppRoutes.list(list.id),
                     onTap: () => _go(context, AppRoutes.list(list.id)),
                   ),
+                _SidebarEntry(
+                  icon: Icons.add,
+                  label: l10n.actionCreateList,
+                  isSelected: false,
+                  onTap: () => ListFormSheet.show(context),
+                ),
               ],
             );
           },

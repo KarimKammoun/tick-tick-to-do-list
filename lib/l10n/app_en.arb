@@ -211,5 +211,129 @@
   "errorGeneric": "Something went wrong.",
   "@errorGeneric": {
     "description": "Fallback error message."
+  },
+  "fieldTitle": "Title",
+  "@fieldTitle": {
+    "description": "Task form, title field label."
+  },
+  "fieldTitlePlaceholder": "What needs to be done?",
+  "@fieldTitlePlaceholder": {
+    "description": "Task form, title field hint."
+  },
+  "fieldNotes": "Note",
+  "@fieldNotes": {
+    "description": "Task form, description field label."
+  },
+  "fieldPriority": "Priority",
+  "@fieldPriority": {
+    "description": "Task form, priority selector label."
+  },
+  "fieldDueDate": "Date",
+  "@fieldDueDate": {
+    "description": "Task form, due date selector label."
+  },
+  "fieldList": "List",
+  "@fieldList": {
+    "description": "Task form, list selector label."
+  },
+  "fieldTime": "Time",
+  "@fieldTime": {
+    "description": "Task form, time selector label."
+  },
+  "priorityNone": "None",
+  "@priorityNone": {
+    "description": "Priority level 0, no priority."
+  },
+  "priorityLow": "Low",
+  "@priorityLow": {
+    "description": "Priority level 1."
+  },
+  "priorityMedium": "Medium",
+  "@priorityMedium": {
+    "description": "Priority level 2."
+  },
+  "priorityHigh": "High",
+  "@priorityHigh": {
+    "description": "Priority level 3."
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Primary action of every form."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Destructive action of the task detail."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Secondary action of dialogs and sheets."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Closes a sheet or a dialog."
+  },
+  "commonClear": "Clear",
+  "@commonClear": {
+    "description": "Removes the current value, e.g. the due date."
+  },
+  "actionAddTask": "Add a task",
+  "@actionAddTask": {
+    "description": "Title of the quick-add sheet."
+  },
+  "actionEditTask": "Edit task",
+  "@actionEditTask": {
+    "description": "Title of the edit sheet."
+  },
+  "actionCreateList": "New list",
+  "@actionCreateList": {
+    "description": "Creates a list from the sidebar."
+  },
+  "listNameLabel": "List name",
+  "@listNameLabel": {
+    "description": "Field of the list creation sheet."
+  },
+  "emptyTasksBody": "Add your first task with the + button.",
+  "@emptyTasksBody": {
+    "description": "Empty list state, body."
+  },
+  "dateToday": "Today",
+  "@dateToday": {
+    "description": "Relative date label."
+  },
+  "dateTomorrow": "Tomorrow",
+  "@dateTomorrow": {
+    "description": "Relative date label."
+  },
+  "dateYesterday": "Yesterday",
+  "@dateYesterday": {
+    "description": "Relative date label, used for overdue tasks."
+  },
+  "dueDateNone": "No date",
+  "@dueDateNone": {
+    "description": "Shown when a task has no due date."
+  },
+  "detailSubtasks": "Sub-tasks",
+  "@detailSubtasks": {
+    "description": "Detail page section."
+  },
+  "detailAddSubtask": "Add a sub-task",
+  "@detailAddSubtask": {
+    "description": "Detail page, sub-task input hint."
+  },
+  "detailCreatedAt": "Created",
+  "@detailCreatedAt": {
+    "description": "Detail page, metadata label."
+  },
+  "detailUpdatedAt": "Updated",
+  "@detailUpdatedAt": {
+    "description": "Detail page, metadata label."
+  },
+  "completedSection": "Completed",
+  "@completedSection": {
+    "description": "Group of the done tasks in the list."
+  },
+  "errorTitleRequired": "A title is required.",
+  "@errorTitleRequired": {
+    "description": "Validation message of the task form."
   }
 }

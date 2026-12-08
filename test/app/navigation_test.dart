@@ -12,6 +12,8 @@ import 'package:taskflow/core/settings/settings_providers.dart';
 import 'package:taskflow/core/settings/settings_repository.dart';
 import 'package:taskflow/features/lists/data/list_providers.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
+import 'package:taskflow/features/tasks/data/task_providers.dart';
+import 'package:taskflow/features/tasks/domain/task.dart';
 import 'package:taskflow/features/shell/presentation/app_shell.dart';
 
 import '../data/test_database.dart';
@@ -53,6 +55,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    // Unmounting inside the test is what keeps drift quiet: the page streams
+    // are cancelled while the fake clock still owns the timers, instead of
+    // during the binding's own teardown, where a cancellation scheduled on a
+    // timer surfaces as "a Timer is still pending".
+    addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
 
     late GoRouter router;
     final ProviderContainer container = ProviderContainer(
@@ -63,6 +70,26 @@ void main() {
         appDatabaseProvider.overrideWithValue(database),
         // Fixed list stream: the sidebar must not stay in its loading state,
         // which would keep `pumpAndSettle` waiting forever.
+        // The task pages stream their rows from drift. Those queries are
+        // cancelled on a timer when the tree goes away, which the test binding
+        // reports as "a Timer is still pending" once the sub-list page is
+        // mounted at phone width. These tests are about the shell, not about
+        // the data, so every task stream is pinned.
+        inboxTasksProvider.overrideWith(
+          (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
+        todayTasksProvider.overrideWith(
+          (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
+        next7DaysTasksProvider.overrideWith(
+          (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
+        completedTasksProvider.overrideWith(
+          (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
+        tasksByListProvider.overrideWith(
+          (Ref ref, String? listId) => Stream<List<Task>>.value(const <Task>[]),
+        ),
         listsProvider.overrideWith(
           (Ref ref) => Stream<List<TaskList>>.value(const <TaskList>[]),
         ),
@@ -91,6 +118,10 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    // See app_shell_test: the list page's drift query must have completed
+    // before the test ends, or drift cancels it on a later timer.
+    await tester.pump(Duration.zero);
     await tester.pumpAndSettle();
     return router;
   }

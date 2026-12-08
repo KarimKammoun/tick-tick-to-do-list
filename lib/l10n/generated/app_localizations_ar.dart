@@ -1,10 +1,5 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND.
-//
-// Output of `flutter gen-l10n` for lib/l10n/app_*.arb (see l10n.yaml).
-
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -16,7 +11,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get appTitle => 'TaskFlow';
 
-  @override
   @override
   String get shellTabTasks => 'المهام';
 
@@ -32,8 +26,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shellTabMore => 'المزيد';
 
-  @override
-  @override
   @override
   String get navInbox => 'صندوق الوارد';
 
@@ -52,7 +44,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get navLists => 'القوائم';
 
-  @override
   @override
   String get navNoLists => 'لا توجد قائمة';
 
@@ -171,11 +162,101 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsSoon => 'يتوفر في مرحلة لاحقة';
 
   @override
-  @override
   String get commonAddTask => 'إضافة مهمة';
 
   @override
-  @override
-  @override
   String get errorGeneric => 'حدث خطأ ما.';
+
+  @override
+  String get fieldTitle => 'العنوان';
+
+  @override
+  String get fieldTitlePlaceholder => 'ما الذي يجب فعله؟';
+
+  @override
+  String get fieldNotes => 'ملاحظة';
+
+  @override
+  String get fieldPriority => 'الأولوية';
+
+  @override
+  String get fieldDueDate => 'التاريخ';
+
+  @override
+  String get fieldList => 'القائمة';
+
+  @override
+  String get fieldTime => 'الوقت';
+
+  @override
+  String get priorityNone => 'بدون';
+
+  @override
+  String get priorityLow => 'منخفضة';
+
+  @override
+  String get priorityMedium => 'متوسطة';
+
+  @override
+  String get priorityHigh => 'عالية';
+
+  @override
+  String get commonSave => 'حفظ';
+
+  @override
+  String get commonDelete => 'حذف';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonClose => 'إغلاق';
+
+  @override
+  String get commonClear => 'مسح';
+
+  @override
+  String get actionAddTask => 'إضافة مهمة';
+
+  @override
+  String get actionEditTask => 'تعديل المهمة';
+
+  @override
+  String get actionCreateList => 'قائمة جديدة';
+
+  @override
+  String get listNameLabel => 'اسم القائمة';
+
+  @override
+  String get emptyTasksBody => 'أضف مهمتك الأولى بزر +.';
+
+  @override
+  String get dateToday => 'اليوم';
+
+  @override
+  String get dateTomorrow => 'غدًا';
+
+  @override
+  String get dateYesterday => 'أمس';
+
+  @override
+  String get dueDateNone => 'بدون تاريخ';
+
+  @override
+  String get detailSubtasks => 'المهام الفرعية';
+
+  @override
+  String get detailAddSubtask => 'إضافة مهمة فرعية';
+
+  @override
+  String get detailCreatedAt => 'أُنشئت';
+
+  @override
+  String get detailUpdatedAt => 'عُدّلت';
+
+  @override
+  String get completedSection => 'المكتملة';
+
+  @override
+  String get errorTitleRequired => 'العنوان مطلوب.';
 }

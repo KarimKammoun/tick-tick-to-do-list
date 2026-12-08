@@ -1,61 +1,106 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/localization/localization_providers.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_theme_extension.dart';
 import '../../../shared/presentation/widgets/add_task_button.dart';
-import '../../../shared/presentation/widgets/app_bottom_sheet.dart';
 import '../../../shared/presentation/widgets/page_scaffold.dart';
+import '../../../shared/presentation/widgets/task_tile.dart';
 import '../../lists/data/list_providers.dart';
 import '../../lists/domain/task_list.dart';
+import '../data/task_providers.dart';
 import '../domain/smart_view.dart';
+import '../domain/task.dart';
+import '../domain/task_status.dart';
+import 'task_actions.dart';
+import 'task_dates.dart';
+import 'widgets/task_form_sheet.dart';
 
-/// Task list page.
+/// Task list page, both mobile and inside the desktop content column
+/// (Annexes A.5 and C.5).
 ///
-/// Step 0 ships the shell only: the page already resolves the active view and
-/// its title, but creating, editing and completing tasks belongs to step 1, so
-/// the body is a placeholder and the "+" button opens a placeholder sheet.
+/// The list of the current view is resolved first, then split in two groups:
+/// open tasks and completed ones, the latter collapsed under a small header.
 class TaskListPage extends ConsumerWidget {
   const TaskListPage({this.listId, this.smartView = SmartView.all, super.key});
 
   /// Identifier of the displayed list; `null` means the Inbox.
   final String? listId;
 
-  /// Predefined view, used for the page title.
+  /// Predefined view when the page is not opened on a list.
   final SmartView smartView;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AsyncValue<List<Task>> asyncTasks = _watchTasks(ref);
+    final List<TaskList> lists =
+        ref.watch(listsProvider).value ?? const <TaskList>[];
+
     return PageScaffold(
-      title: _title(context, ref),
+      title: _title(context, ref, lists),
+      actions: <Widget>[
+        IconButton(
+          onPressed: () => context.go(AppRoutes.settings),
+          icon: const Icon(Icons.settings_outlined),
+          tooltip: context.l10n.navSettings,
+        ),
+      ],
       floatingActionButton: AddTaskButton(
-        onPressed: () => _showQuickAddSheet(context),
+        onPressed: () =>
+            TaskFormSheet.show(context, initialListId: _targetListId),
       ),
-      body: EmptyStateView(
-        icon: Icons.playlist_add_check,
-        message: context.l10n.placeholderBody,
+      body: asyncTasks.when(
+        loading: () => const SizedBox.shrink(),
+        error: (Object error, StackTrace stack) =>
+            EmptyStateView(message: context.l10n.errorGeneric),
+        data: (List<Task> tasks) {
+          if (tasks.isEmpty) {
+            return EmptyStateView(
+              icon: Icons.playlist_add_check,
+              message: context.l10n.emptyTasksBody,
+            );
+          }
+          return _TaskListBody(tasks: tasks, listNames: _namesById(lists));
+        },
       ),
     );
   }
 
-  String _title(BuildContext context, WidgetRef ref) {
+  /// List the new task goes to: the one being displayed, otherwise the Inbox,
+  /// which is what `null` means.
+  String? get _targetListId => listId;
+
+  AsyncValue<List<Task>> _watchTasks(WidgetRef ref) {
+    if (listId != null) {
+      return ref.watch(tasksByListProvider(listId));
+    }
+    return switch (smartView) {
+      SmartView.today => ref.watch(todayTasksProvider),
+      SmartView.next7Days => ref.watch(next7DaysTasksProvider),
+      SmartView.completed => ref.watch(completedTasksProvider),
+      SmartView.inbox => ref.watch(inboxTasksProvider),
+      SmartView.all => ref.watch(tasksByListProvider(null)),
+    };
+  }
+
+  String _title(BuildContext context, WidgetRef ref, List<TaskList> lists) {
     return switch (smartView) {
       SmartView.today => context.l10n.pageTodayTitle,
       SmartView.next7Days => context.l10n.pageNext7DaysTitle,
       SmartView.completed => context.l10n.pageCompletedTitle,
       SmartView.inbox => context.l10n.pageInboxTitle,
-      SmartView.all => _listName(ref) ?? context.l10n.pageTasksTitle,
+      SmartView.all => _listName(lists) ?? context.l10n.pageTasksTitle,
     };
   }
 
-  /// Name of the list opened through `/list/:listId`.
-  String? _listName(WidgetRef ref) {
+  String? _listName(List<TaskList> lists) {
     final String? wanted = listId;
     if (wanted == null) {
       return null;
     }
-    final List<TaskList> lists =
-        ref.watch(listsProvider).value ?? const <TaskList>[];
     for (final TaskList list in lists) {
       if (list.id == wanted) {
         return list.name;
@@ -64,35 +109,131 @@ class TaskListPage extends ConsumerWidget {
     return null;
   }
 
-  /// Placeholder of the quick-add sheet. Step 0 only needs the rounded sheet
-  /// component to exist; the real form is built in step 2.
-  ///
-  /// Goes through [AppBottomSheet] rather than calling `showModalBottomSheet`
-  /// directly: the rounded shape and the scrim colour live there, because
-  /// `BottomSheetThemeData` has no barrier colour to read back.
-  void _showQuickAddSheet(BuildContext context) {
-    AppBottomSheet.show<void>(
-      context,
-      builder: (BuildContext sheetContext) {
-        return Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                sheetContext.l10n.commonAddTask,
-                style: Theme.of(sheetContext).textTheme.titleMedium,
+  static Map<String, String> _namesById(List<TaskList> lists) {
+    return <String, String>{
+      for (final TaskList list in lists) list.id: list.name,
+    };
+  }
+}
+
+class _TaskListBody extends ConsumerWidget {
+  const _TaskListBody({required this.tasks, required this.listNames});
+
+  final List<Task> tasks;
+
+  /// Used by the meta line to show which list a task belongs to, as on the
+  /// "Today" mock-up where the list name sits next to the date.
+  final Map<String, String> listNames;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<Task> open = <Task>[];
+    final List<Task> done = <Task>[];
+    for (final Task task in tasks) {
+      (task.status == TaskStatus.done ? done : open).add(task);
+    }
+
+    return ListView(
+      padding: AppSpacing.screenPadding,
+      children: <Widget>[
+        if (open.isEmpty && done.isEmpty)
+          EmptyStateView(message: context.l10n.emptyTasksBody)
+        else if (open.isNotEmpty)
+          // One card per group of rows, as on the Android mock-up where the
+          // tasks of a list share a single white card.
+          _TaskGroup(tasks: open, listNames: listNames),
+        if (done.isNotEmpty) ...<Widget>[
+          const SizedBox(height: AppSpacing.lg),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppSpacing.sm,
+              bottom: AppSpacing.sm,
+            ),
+            child: Text(
+              context.l10n.completedSection,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: context.colors.textSecondary,
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                sheetContext.l10n.placeholderBody,
-                style: Theme.of(sheetContext).textTheme.bodySmall,
-              ),
-            ],
+            ),
           ),
-        );
-      },
+          _TaskGroup(tasks: done, listNames: listNames),
+        ],
+      ],
     );
+  }
+}
+
+/// Rounded card holding a run of task rows separated by thin dividers.
+class _TaskGroup extends ConsumerWidget {
+  const _TaskGroup({required this.tasks, required this.listNames});
+
+  final List<Task> tasks;
+  final Map<String, String> listNames;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Material(
+      color: context.colors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.card),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: <Widget>[
+          for (int index = 0; index < tasks.length; index++) ...<Widget>[
+            if (index > 0)
+              Divider(
+                height: 1,
+                indent: AppSpacing.xl + AppSpacing.md,
+                color: context.colors.divider,
+              ),
+            _TaskRow(task: tasks[index], listNames: listNames),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TaskRow extends ConsumerWidget {
+  const _TaskRow({required this.task, required this.listNames});
+
+  final Task task;
+  final Map<String, String> listNames;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String? listName = task.listId == null
+        ? null
+        : listNames[task.listId];
+
+    return TaskTile(
+      task: task,
+      isOverdue: TaskDates.isOverdue(task.dueAt),
+      onToggle: () => ref.read(taskActionsProvider.notifier).toggle(task),
+      onTap: () => context.go(AppRoutes.task(task.id)),
+      subtitle: _Meta(task: task, listName: listName),
+    );
+  }
+}
+
+/// Meta line under the title: "25 Nov. · daily · 18:00", built from the theme
+/// colours only, in the order the mock-ups use (date, list, time).
+class _Meta extends StatelessWidget {
+  const _Meta({required this.task, this.listName});
+
+  final Task task;
+  final String? listName;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<String> parts = <String>[
+      if (task.dueAt != null) TaskDates.label(context, task.dueAt!),
+      if (listName != null) listName!,
+      if (task.dueAt != null && !task.isAllDay)
+        TaskDates.time(context, task.dueAt!, task.isAllDay) ?? '',
+    ];
+    if (parts.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Text(parts.join(' · '));
   }
 }
