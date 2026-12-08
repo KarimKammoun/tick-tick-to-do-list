@@ -129,8 +129,9 @@ class Task {
       dueAt: clearDueAt ? null : (dueAt ?? this.dueAt),
       isAllDay: isAllDay ?? this.isAllDay,
       timeZone: timeZone,
-      recurrenceRule:
-          clearRecurrence ? null : (recurrenceRule ?? this.recurrenceRule),
+      recurrenceRule: clearRecurrence
+          ? null
+          : (recurrenceRule ?? this.recurrenceRule),
       reminders: reminders ?? this.reminders,
       sortOrder: sortOrder ?? this.sortOrder,
       estimatedMinutes: estimatedMinutes,
@@ -165,7 +166,10 @@ abstract final class TaskReminders {
         .split(',')
         .map((String part) => int.tryParse(part.trim()))
         .whereType<int>()
-        .map(Duration.new)
+        // `Duration.new` is a tear-off of a constructor that takes named
+        // arguments (`minutes:`), see below, so it cannot be mapped over the
+        // offsets: spell the call out.
+        .map((int minutes) => Duration(minutes: minutes))
         .toList(growable: false);
   }
 }

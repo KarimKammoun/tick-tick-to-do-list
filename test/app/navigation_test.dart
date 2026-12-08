@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taskflow/app/router.dart';
 import 'package:taskflow/core/database/app_database.dart';
@@ -56,8 +57,9 @@ void main() {
     late GoRouter router;
     final ProviderContainer container = ProviderContainer(
       overrides: <Override>[
-        settingsRepositoryProvider
-            .overrideWithValue(_MemorySettingsRepository()),
+        settingsRepositoryProvider.overrideWithValue(
+          _MemorySettingsRepository(),
+        ),
         appDatabaseProvider.overrideWithValue(database),
         // Fixed list stream: the sidebar must not stay in its loading state,
         // which would keep `pumpAndSettle` waiting forever.

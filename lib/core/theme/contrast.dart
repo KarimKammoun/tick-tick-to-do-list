@@ -14,6 +14,14 @@ abstract final class Contrast {
   /// Minimum ratio for normal sized text (WCAG AA).
   static const double minTextRatio = 4.5;
 
+  /// Dark text used on filled surfaces (buttons, FABs, accents).
+  ///
+  /// It is the `textPrimary` of the light theme, and it is deliberately not
+  /// pure black: [accessibleAccent] *and* the theme build their filled
+  /// surfaces with this exact colour, so the ratio checked while choosing an
+  /// accent is the ratio the theme really ends up with.
+  static const Color darkSurfaceText = Color(0xFF1A1C1E);
+
   /// Minimum ratio for icons and graphical objects (WCAG AA).
   static const double minGraphicRatio = 3;
 
@@ -48,15 +56,18 @@ abstract final class Contrast {
     double minRatio = minTextRatio,
   }) {
     final bool lighten = relativeLuminance(background) < 0.5;
-    final Color target =
-        lighten ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
+    final Color target = lighten
+        ? const Color(0xFFFFFFFF)
+        : const Color(0xFF000000);
 
     if (ratio(foreground, background) >= minRatio) {
       return foreground;
     }
     for (int step = 1; step <= 100; step++) {
-      final Color candidate =
-          Color.alphaBlend(target.withValues(alpha: step / 100), foreground);
+      final Color candidate = Color.alphaBlend(
+        target.withValues(alpha: step / 100),
+        foreground,
+      );
       if (ratio(candidate, background) >= minRatio) {
         return candidate;
       }
@@ -84,8 +95,10 @@ abstract final class Contrast {
         ? const Color(0xFFFFFFFF)
         : const Color(0xFF000000);
     for (int step = 1; step <= 100; step++) {
-      final Color candidate =
-          Color.alphaBlend(target.withValues(alpha: step / 100), background);
+      final Color candidate = Color.alphaBlend(
+        target.withValues(alpha: step / 100),
+        background,
+      );
       if (ratio(text, candidate) >= minRatio) {
         return candidate;
       }
@@ -98,7 +111,7 @@ abstract final class Contrast {
   static Color textOn(
     Color background, {
     Color light = const Color(0xFFFFFFFF),
-    Color dark = const Color(0xFF14171A),
+    Color dark = darkSurfaceText,
   }) {
     final double lightRatio = ratio(light, background);
     final double darkRatio = ratio(dark, background);
@@ -111,16 +124,36 @@ abstract final class Contrast {
     return lightRatio >= darkRatio ? light : dark;
   }
 
+  /// Text colour for a filled [background] (button, FAB, accent surface),
+  /// guaranteed to reach [minRatio].
+  ///
+  /// [textOn] only *picks* the better of two candidates and can return one that
+  /// misses the ratio when neither reaches it - a saturated dark red or a
+  /// mid blue in the dark theme, for instance. This additionally nudges the
+  /// chosen colour until it really passes, so a caller never has to check.
+  static Color surfaceTextOn(
+    Color background, {
+    double minRatio = minTextRatio,
+  }) {
+    final Color picked = textOn(background, dark: darkSurfaceText);
+    return readable(picked, background, minRatio: minRatio);
+  }
+
   /// Accent colour usable for text and filled surfaces: the raw accent is kept
   /// when it already carries white text *and* reads on the background,
   /// otherwise it is moved away from the background until both hold.
   static Color accessibleAccent(Color accent, Color background) {
     final bool isDarkBackground = relativeLuminance(background) < 0.5;
-    final Color edge =
-        isDarkBackground ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
+    final Color edge = isDarkBackground
+        ? const Color(0xFFFFFFFF)
+        : const Color(0xFF000000);
 
+    // Measure with the very colour the theme will use for `onPrimary`
+    // (`textOn(color, dark: darkSurfaceText)`), not with the historical
+    // default: with a slightly different dark the accent could be accepted
+    // here and then miss the 4.5:1 ratio once the theme picks its text colour.
     double score(Color color) {
-      final Color onColor = textOn(color);
+      final Color onColor = surfaceTextOn(color);
       return math.min(ratio(onColor, color), ratio(color, background));
     }
 
@@ -128,8 +161,10 @@ abstract final class Contrast {
       return accent;
     }
     for (int step = 1; step <= 100; step++) {
-      final Color candidate =
-          Color.alphaBlend(edge.withValues(alpha: step / 100), accent);
+      final Color candidate = Color.alphaBlend(
+        edge.withValues(alpha: step / 100),
+        accent,
+      );
       if (score(candidate) >= minTextRatio) {
         return candidate;
       }

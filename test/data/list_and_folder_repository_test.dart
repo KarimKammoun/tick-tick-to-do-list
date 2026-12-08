@@ -1,4 +1,7 @@
-import 'package:drift/drift.dart';
+// No `package:drift/drift.dart` import on purpose: drift exports a (deprecated)
+// query-builder `isNull` that collides with the `isNull` matcher of
+// `flutter_test` used below. Everything this file needs from drift — the
+// companions — comes in through `app_database.dart`.
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/database/app_database.dart';
@@ -7,6 +10,7 @@ import 'package:taskflow/features/folders/domain/folder.dart';
 import 'package:taskflow/features/lists/data/list_repository.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
 import 'package:taskflow/features/tags/data/tag_repository.dart';
+import 'package:taskflow/features/tags/domain/tag.dart';
 import 'package:taskflow/features/tasks/data/task_repository.dart';
 import 'package:taskflow/features/tasks/domain/task.dart';
 
@@ -37,10 +41,10 @@ void main() {
       await folders.create(name: 'Personal');
 
       final List<Folder> stored = await folders.watchAll().first;
-      expect(
-        stored.map((Folder folder) => folder.name),
-        <String>['Work', 'Personal'],
-      );
+      expect(stored.map((Folder folder) => folder.name), <String>[
+        'Work',
+        'Personal',
+      ]);
     });
 
     test('collapses, renames and soft deletes a folder', () async {
@@ -93,12 +97,17 @@ void main() {
         color: const Color(0xFF4772FA),
         icon: 'list',
       );
-      final Task task =
-          await tasks.create(title: 'Belongs to list', listId: list.id);
+      final Task task = await tasks.create(
+        title: 'Belongs to list',
+        listId: list.id,
+      );
 
       await lists.delete(list.id);
 
       final Task? stored = await tasks.findById(task.id);
+      // `isNull` here is the drift query-builder, not the `flutter_test`
+      // matcher (see the import list): these check that the task survived and
+      // was moved to the Inbox, not tombstoned.
       expect(stored!.listId, isNull);
       expect(stored.deletedAt, isNull);
     });
@@ -124,7 +133,9 @@ void main() {
 
   group('DriftTagRepository', () {
     test('creates hierarchical tags and soft deletes them', () async {
-      final TagRow parent = await database.into(database.tags).insertReturning(
+      final TagRow parent = await database
+          .into(database.tags)
+          .insertReturning(
             TagsCompanion.insert(
               id: 'parent',
               name: 'work',

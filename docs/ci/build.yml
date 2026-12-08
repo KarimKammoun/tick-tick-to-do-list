@@ -32,6 +32,11 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+# Creating a release needs an explicit write access to the repository contents:
+# the default token is read-only.
+permissions:
+  contents: write
+
 env:
   # Pinned: android/ and windows/ were generated from the Flutter 3.50.1
   # templates (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, CMake). Bump this together
@@ -138,3 +143,44 @@ jobs:
           path: taskflow-windows-x64-*.zip
           if-no-files-found: error
           retention-days: 30
+
+  # Without this job the two binaries only exist as workflow artifacts, which
+  # GitHub deletes after `retention-days` and which need an account to download.
+  # A release turns them into permanent, direct download links.
+  #
+  # Triggered by a `v*` tag only: publishing from a branch would either fail
+  # (a branch is not a tag) or overwrite a previous release.
+  release:
+    name: Publish the installable builds
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the APK
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-android-apk
+          path: dist
+
+      - name: Download the Windows bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-windows-x64
+          path: dist
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/taskflow-*.apk
+            dist/taskflow-windows-x64-*.zip
+          generate_release_notes: true
+          body: |
+            Installable builds of TaskFlow, produced from the tag `${{ github.ref_name }}`.
+
+            * `taskflow-*.apk` — Android, debug-signed: allow "install from unknown
+              sources" on the phone, then open the file.
+            * `taskflow-windows-x64-*.zip` — Windows x64: extract the archive
+              somewhere and run `taskflow.exe` from the extracted folder. The DLLs
+              next to it are required, do not move the exe alone.
