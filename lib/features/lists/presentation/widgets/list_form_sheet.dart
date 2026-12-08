@@ -7,7 +7,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
 import '../../data/list_providers.dart';
-import '../../data/list_repository.dart';
 
 /// Creates a list (Annexe A.4: the sidebar ends with a "new list" entry).
 ///

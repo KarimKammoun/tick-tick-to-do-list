@@ -74,7 +74,8 @@ jobs:
           dart run build_runner build --delete-conflicting-outputs
 
       # Generated sources are formatted by their own generator (drift_dev and
-      # gen-l10n), so only the hand-written code is checked here.
+      # gen-l10n), so only the hand-written code is checked, below.
+      #
       # Opt-in formatting bot. It only runs when a maintainer pushes a commit
       # whose message asks for it (`[format]`), and it commits the canonical
       # output of `dart format`. Without a local Flutter SDK, applying the
@@ -113,14 +114,11 @@ jobs:
         if: always()
         run: timeout 300 flutter analyze
 
-      # The raw job log is served by an Azure Blob host that is unreachable from
-      # some environments. Every `::error` line on the stdout becomes a check-run
-      # annotation instead, which the REST API serves directly:
-      #   gh api repos/{owner}/{repo}/check-runs/<job_id>/annotations
-      # `--no-fatal-infos` keeps the exit code identical to `flutter analyze`;
-      # it only prints one line per diagnostic that was actually found.
-      # `dart analyze` prints "path:line:col - kind - message" and exits with
-      # the same code as `flutter analyze`; one annotation per line.
+      # `flutter analyze` prints its diagnostics in a block that the runner does
+      # not turn into annotations. `dart analyze` prints one line per diagnostic
+      # ("path:line:col - error - message") and fails on an error, exactly like
+      # `flutter analyze`, so its output becomes annotations: one per line, for
+      # a log that is not always reachable.
       - name: Analyse diagnostics
         if: always()
         run: |
@@ -132,23 +130,6 @@ jobs:
               done
           exit 0
 
-      # One verdict per test file, each bounded: a widget that never settles
-      # would otherwise hide the verdict of every file behind it.
-      - name: Test per file
-        if: always()
-        run: |
-          for file in $(ls test/app/*_test.dart test/data/*_test.dart); do
-            timeout 90 flutter test "$file" > "/tmp/$(basename "$file").log" 2>&1
-            code=$?
-            if [ "$code" -eq 0 ]; then verdict=pass; else verdict=FAIL; fi
-            if [ "$code" -eq 124 ]; then verdict=HANG; fi
-            echo "::error title=verdict::$file -> $verdict ($code)"
-          done
-          exit 0
-
-      # `flutter test` only prints the names of the failures. When it fails,
-      # each failing test is reported as an annotation so the name is readable
-      # without the raw log.
       - name: Test
         if: always()
         run: |
@@ -162,46 +143,9 @@ jobs:
                   echo "::error title=failing test::$name"
                 done
           fi
-          if [ "$status" -ne 0 ]; then
-            grep -E 'Error:|\.dart:[0-9]+:[0-9]+' /tmp/test.log \
-              | head -6 \
-              | while IFS= read -r line; do
-                  echo "::error title=compile::$line"
-                done
-          fi
           exit "$status"
 
       # Diagnostic channel, used while a feature lands: the analyzer output and
       # the failing test names are posted as a PR comment. Annotations are
       # capped at ten per check run, which is not enough to debug a compile
       # error, and the raw log is not always reachable.
-      - name: Publish the diagnostics
-        if: always() && github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          report=/tmp/report.md
-          {
-            echo '### CI diagnostics'
-            if [ -s /tmp/format.txt ]; then
-              echo '<details><summary>dart format output</summary>'
-              echo ''
-              echo '```'
-              head -400 /tmp/format.txt
-              echo '```'
-              echo '</details>'
-            fi
-            echo '### Analyzer'
-            echo '```'
-            cat build/diagnostics.txt 2>/dev/null || echo 'no analyzer file'
-            echo '```'
-            grep -c . /tmp/test.log >/dev/null 2>&1 && {
-              echo '### Failing tests'
-              echo '```'
-              grep -B2 -A12 '\[E\]' /tmp/test.log | head -80
-              echo '```'
-            }
-          } > "$report"
-          gh pr comment "${{ github.event.number }}" --body-file "$report" \
-            || echo "could not comment"
-
