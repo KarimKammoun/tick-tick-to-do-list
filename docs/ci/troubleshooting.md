@@ -68,3 +68,62 @@ again:
 - **The `Check formatting` step runs before `Analyze`.** Editing a tracked file
   without running `dart format` fails that step and skips `Analyze`, so a
   formatting mistake looks like an analysis result.
+
+## Les 8 échecs de test de la série `21b0136` (résolu)
+
+Deux causes indépendantes, aucune n'était visible depuis les noms de tests.
+
+### 1. `ListTile` sans ancêtre `Material` (6 tests, tous en ≥ 800 px)
+
+Tous les tests montant le shell **desktop** ou **tablette** échouaient, alors
+que tous ceux en 400/500 px passaient. La raison :
+
+```
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color.
+```
+
+`SidebarContent` est fait de `ListTile`s, qui peignent leur fond et leurs
+éclaboussures sur le `Material` le plus proche. En mobile la sidebar est dans un
+`Drawer` (qui en fournit un) ; `DesktopShell` l'enveloppait dans un simple
+`ColoredBox`, donc chaque tuile levait l'assertion de debug et faisait tomber
+tout le shell. Correctif : `Material(color: ...)` au lieu de `ColoredBox` pour
+la sidebar **et** le panneau de détail (`lib/features/shell/presentation/widgets/desktop_shell.dart`).
+
+### 2. Dates tronquées à la seconde et relues en heure locale (2 tests de données)
+
+`task_repository_test` échouait sur deux assertions `DateTime` :
+
+| | écrit | relu (avant correctif) |
+|---|---|---|
+| `due_at` | `2026-03-01 09:00:00.000Z` (`isUtc=true`) | `2026-03-01 09:00:00.000` (`isUtc=false`) |
+| `updated_at` | `…13:37:56.866088Z` | `…13:37:56.000` |
+
+L'encodage entier par défaut de drift (`millisecondsSinceEpoch ~/ 1000`) perd
+les millisecondes **et** le drapeau UTC. Correctif :
+
+```dart
+@override
+DriftDatabaseOptions get options =>
+    const DriftDatabaseOptions(storeDateTimeAsText: true);
+```
+
+dans `lib/core/database/app_database.dart` : les dates sont stockées en
+ISO-8601, la précision et le fuseau sont conservés, et l'ordre
+lexicographique reste l'ordre chronologique.
+
+### Comment les messages d'erreur ont été obtenus
+
+Le log brut d'Actions est servi par un hôte Azure Blob inaccessible depuis
+l'environnement de travail. En revanche les **annotations de check-run** sont
+servies par `api.github.com`. Le runner GitHub transforme toute ligne
+`::error title=…::message` écrite sur la sortie standard d'une étape en
+annotation lisible via :
+
+```bash
+gh api repos/{owner}/{repo}/check-runs/<job_id>/annotations
+```
+
+C'est un moyen commode de faire remonter un diagnostic depuis la CI sans avoir
+le SDK en local. Les deux fichiers de diagnostic temporaires
+(`test/zz_diag_*_test.dart`) ont été supprimés une fois les causes trouvées.
