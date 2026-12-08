@@ -39,7 +39,13 @@ class DesktopShell extends StatelessWidget {
       currentIndex: navigationShell.currentIndex,
       onSelect: onSelectDestination,
     );
-    final Widget sidebar = ColoredBox(
+    // A `Material` and not a `ColoredBox`: `SidebarContent` is built out of
+    // `ListTile`s, which paint their background and their ink splashes on the
+    // nearest `Material` ancestor. Inside a plain `ColoredBox` every tile
+    // trips the debug assertion "ListTile background color or ink splashes may
+    // be invisible", which fails the desktop and tablet tests. The mobile
+    // drawer already provides this `Material`.
+    final Widget sidebar = Material(
       color: context.colors.surfaceSidebar,
       child: SidebarContent(currentLocation: location),
     );
@@ -47,7 +53,7 @@ class DesktopShell extends StatelessWidget {
       color: context.colors.background,
       child: navigationShell,
     );
-    final Widget detail = ColoredBox(
+    final Widget detail = Material(
       color: context.colors.surface,
       child: _DetailPanel(),
     );

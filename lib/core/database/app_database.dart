@@ -21,6 +21,18 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(AppDatabaseConnection connection) : super(connection.open());
 
+  /// Stores every [DateTime] as an ISO-8601 string instead of a UNIX
+  /// timestamp.
+  ///
+  /// The default integer encoding truncates to the second and loses the
+  /// `isUtc` flag: `2026-03-01T09:00:00Z` comes back as
+  /// `2026-03-01T09:00:00.000` in the local time zone, so a value never equals
+  /// the one that was written. The ISO encoding keeps both, which is what the
+  /// sync columns (`updated_at`, `deleted_at`) and the due dates need.
+  @override
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
+
   @override
   int get schemaVersion => 1;
 
