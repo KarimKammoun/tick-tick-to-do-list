@@ -1,11 +1,5 @@
 # Builds the two deliverables of the project from a clean machine.
 #
-# Kept under docs/ci/ for the same reason as ci.yml: the credentials of this
-# repository's authoring environment are not allowed to push files under
-# `.github/workflows/`. To enable it, copy this file to
-# `.github/workflows/build.yml` from an account whose token has the "workflow"
-# permission; nothing else has to change.
-#
 # The two deliverables are:
 #
 #   * an Android APK, on a Linux runner with the Android SDK;
@@ -16,6 +10,13 @@
 # Actions tab without a local SDK. No secret is required: the release APK is
 # signed with the debug key (see android/app/build.gradle.kts), which is enough
 # to install and test it, not to publish on the Play Store.
+#
+# On a `v*` tag the `release` job goes one step further and attaches both of
+# them to a GitHub release, so they become permanent, direct download links
+# instead of artifacts that need a GitHub account and expire after 30 days:
+#
+#     git tag -a v0.1.1 -m "TaskFlow 0.1.1"
+#     git push origin v0.1.1
 name: Build
 
 on:
@@ -38,6 +39,10 @@ permissions:
   contents: write
 
 env:
+  # Version shown in the file names: the tag on a tagged build, otherwise the
+  # abbreviated commit, so that two downloads never overwrite each other.
+  TASKFLOW_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+
   # Pinned: android/ and windows/ were generated from the Flutter 3.50.1
   # templates (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, CMake). Bump this together
   # with those files, never on its own.
@@ -86,7 +91,7 @@ jobs:
       - name: Rename the APK
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk \
-            "taskflow-${{ github.sha }}.apk"
+            "taskflow-${{ env.TASKFLOW_VERSION }}.apk"
 
       - name: Upload the APK
         uses: actions/upload-artifact@v4
@@ -134,7 +139,7 @@ jobs:
         run: |
           Compress-Archive `
             -Path build/windows/x64/runner/Release/* `
-            -DestinationPath "taskflow-windows-x64-${{ github.sha }}.zip"
+            -DestinationPath "taskflow-windows-x64-${{ env.TASKFLOW_VERSION }}.zip"
 
       - name: Upload the Windows bundle
         uses: actions/upload-artifact@v4

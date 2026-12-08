@@ -39,6 +39,10 @@ permissions:
   contents: write
 
 env:
+  # Version shown in the file names: the tag on a tagged build, otherwise the
+  # abbreviated commit, so that two downloads never overwrite each other.
+  TASKFLOW_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+
   # Pinned: android/ and windows/ were generated from the Flutter 3.50.1
   # templates (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, CMake). Bump this together
   # with those files, never on its own.
@@ -87,7 +91,7 @@ jobs:
       - name: Rename the APK
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk \
-            "taskflow-${{ github.sha }}.apk"
+            "taskflow-${{ env.TASKFLOW_VERSION }}.apk"
 
       - name: Upload the APK
         uses: actions/upload-artifact@v4
@@ -135,7 +139,7 @@ jobs:
         run: |
           Compress-Archive `
             -Path build/windows/x64/runner/Release/* `
-            -DestinationPath "taskflow-windows-x64-${{ github.sha }}.zip"
+            -DestinationPath "taskflow-windows-x64-${{ env.TASKFLOW_VERSION }}.zip"
 
       - name: Upload the Windows bundle
         uses: actions/upload-artifact@v4
