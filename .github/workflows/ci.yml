@@ -82,12 +82,13 @@ jobs:
         run: |
           files=$(git ls-files 'lib/**/*.dart' 'test/**/*.dart' \
             | grep -v -e '^lib/l10n/generated/' -e '\.g\.dart$')
-          if ! dart format --output=none --set-exit-if-changed $files; then
+          if ! timeout 120 dart format --output=none --set-exit-if-changed $files; then
             # Kept for the diagnostics comment: the canonical statements of
             # every file it would rewrite.
             dart format --output=show $files > /tmp/format.txt 2>&1
             dart format --output=none $files 2>&1 \
               | grep -E 'Changed ' \
+              | head -4 \
               | while IFS= read -r line; do
                   echo "::error title=format::$line"
                 done
@@ -96,7 +97,7 @@ jobs:
 
       - name: Analyze
         if: always()
-        run: flutter analyze
+        run: timeout 300 flutter analyze
 
       # The raw job log is served by an Azure Blob host that is unreachable from
       # some environments. Every `::error` line on the stdout becomes a check-run
@@ -115,6 +116,20 @@ jobs:
             | while IFS= read -r line; do
                 echo "::error title=analyze::$line"
               done
+          exit 0
+
+      # One verdict per test file, each bounded: a widget that never settles
+      # would otherwise hide the verdict of every file behind it.
+      - name: Test per file
+        if: always()
+        run: |
+          for file in $(ls test/app/*_test.dart test/data/*_test.dart); do
+            timeout 90 flutter test "$file" > "/tmp/$(basename "$file").log" 2>&1
+            code=$?
+            if [ "$code" -eq 0 ]; then verdict=pass; else verdict=FAIL; fi
+            if [ "$code" -eq 124 ]; then verdict=HANG; fi
+            echo "::error title=verdict::$file -> $verdict ($code)"
+          done
           exit 0
 
       # `flutter test` only prints the names of the failures. When it fails,
