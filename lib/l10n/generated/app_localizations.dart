@@ -724,6 +724,12 @@ abstract class AppLocalizations {
   /// **'{count} min'**
   String focusMinutes(int count);
 
+  /// Focus screen, message shown when the timer reaches zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Session finished'**
+  String get focusCompleted;
+
   /// Default Kanban column, the one tasks without a section fall into.
   ///
   /// In en, this message translates to:
@@ -795,12 +801,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Board'**
   String get viewBoard;
-
-  /// Focus screen, message shown when the timer reaches zero.
-  ///
-  /// In en, this message translates to:
-  /// **'Session finished'**
-  String get focusCompleted;
 }
 
 class _AppLocalizationsDelegate

@@ -98,8 +98,7 @@ class BoardView extends ConsumerWidget {
               canEdit: listId != null && !column.isCompleted,
               canAdd: allowAdding,
             ),
-          if (allowAdding && listId != null)
-            _AddColumnButton(listId: listId!),
+          if (allowAdding && listId != null) _AddColumnButton(listId: listId!),
         ],
       ),
     );
@@ -143,10 +142,9 @@ class _Column extends ConsumerWidget {
                   (DragTargetDetails<BoardDragData> data) =>
                       data.data.sourceColumnId != column.id,
               onAcceptWithDetails: (DragTargetDetails<BoardDragData> data) {
-                ref.read(taskActionsProvider.notifier).moveToSection(
-                  data.data.task,
-                  column.sectionId,
-                );
+                ref
+                    .read(taskActionsProvider.notifier)
+                    .moveToSection(data.data.task, column.sectionId);
               },
               builder:
                   (
@@ -206,10 +204,8 @@ class _Column extends ConsumerWidget {
             Padding(
               padding: const EdgeInsetsDirectional.only(top: AppSpacing.xs),
               child: TextButton.icon(
-                onPressed: () => TaskFormSheet.show(
-                  context,
-                  initialListId: listId,
-                ),
+                onPressed: () =>
+                    TaskFormSheet.show(context, initialListId: listId),
                 icon: const Icon(Icons.add, size: AppSizes.iconSmall),
                 label: Text(context.l10n.commonAddTask),
                 style: TextButton.styleFrom(
@@ -240,8 +236,7 @@ class _DropSlot extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return DragTarget<BoardDragData>(
       onWillAcceptWithDetails: (DragTargetDetails<BoardDragData> data) =>
-          !(data.data.sourceColumnId == column.id &&
-              data.data.index == index),
+          !(data.data.sourceColumnId == column.id && data.data.index == index),
       onAcceptWithDetails: (DragTargetDetails<BoardDragData> data) {
         final TaskActions actions = ref.read(taskActionsProvider.notifier);
         final BoardDragData moved = data.data;
@@ -387,11 +382,7 @@ class _Card extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Draggable<BoardDragData>(
-        data: BoardDragData(
-          task: task,
-          sourceColumnId: columnId,
-          index: index,
-        ),
+        data: BoardDragData(task: task, sourceColumnId: columnId, index: index),
         feedback: Material(
           color: Colors.transparent,
           child: SizedBox(

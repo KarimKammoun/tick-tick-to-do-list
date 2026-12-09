@@ -75,14 +75,14 @@ class DriftSectionRepository implements SectionRepository {
 
   @override
   Future<void> rename(String id, String name) {
-    return (_db.update(_db.sections)
-          ..where(($SectionsTable row) => row.id.equals(id)))
-        .write(
-          SectionsCompanion(
-            name: Value<String>(name),
-            updatedAt: Value<DateTime>(DateTime.now().toUtc()),
-          ),
-        );
+    return (_db.update(
+      _db.sections,
+    )..where(($SectionsTable row) => row.id.equals(id))).write(
+      SectionsCompanion(
+        name: Value<String>(name),
+        updatedAt: Value<DateTime>(DateTime.now().toUtc()),
+      ),
+    );
   }
 
   @override
@@ -93,17 +93,18 @@ class DriftSectionRepository implements SectionRepository {
     if (row == null) {
       return;
     }
-    final List<SectionRow> siblings = await (_db.select(_db.sections)
-          ..where(
-            ($SectionsTable sibling) =>
-                sibling.listId.equals(row.listId) &
-                sibling.deletedAt.isNull(),
-          )
-          ..orderBy(<OrderClauseGenerator<$SectionsTable>>[
-            ($SectionsTable sibling) => OrderingTerm.asc(sibling.sortOrder),
-            ($SectionsTable sibling) => OrderingTerm.asc(sibling.name),
-          ]))
-        .get();
+    final List<SectionRow> siblings =
+        await (_db.select(_db.sections)
+              ..where(
+                ($SectionsTable sibling) =>
+                    sibling.listId.equals(row.listId) &
+                    sibling.deletedAt.isNull(),
+              )
+              ..orderBy(<OrderClauseGenerator<$SectionsTable>>[
+                ($SectionsTable sibling) => OrderingTerm.asc(sibling.sortOrder),
+                ($SectionsTable sibling) => OrderingTerm.asc(sibling.name),
+              ]))
+            .get();
     final int index = siblings.indexWhere(
       (SectionRow sibling) => sibling.id == id,
     );
@@ -113,22 +114,22 @@ class DriftSectionRepository implements SectionRepository {
     }
     final SectionRow swapped = siblings[target];
     final DateTime now = DateTime.now().toUtc();
-    await (_db.update(_db.sections)
-          ..where(($SectionsTable section) => section.id.equals(id)))
-        .write(
-          SectionsCompanion(
-            sortOrder: Value<int>(swapped.sortOrder),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
-    await (_db.update(_db.sections)
-          ..where(($SectionsTable section) => section.id.equals(swapped.id)))
-        .write(
-          SectionsCompanion(
-            sortOrder: Value<int>(row.sortOrder),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
+    await (_db.update(
+      _db.sections,
+    )..where(($SectionsTable section) => section.id.equals(id))).write(
+      SectionsCompanion(
+        sortOrder: Value<int>(swapped.sortOrder),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
+    await (_db.update(
+      _db.sections,
+    )..where(($SectionsTable section) => section.id.equals(swapped.id))).write(
+      SectionsCompanion(
+        sortOrder: Value<int>(row.sortOrder),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
   }
 
   @override
@@ -140,23 +141,23 @@ class DriftSectionRepository implements SectionRepository {
     await (_db.update(_db.tasks)
           ..where(($TasksTable row) => row.sectionId.equals(id)))
         .write(const TasksCompanion(sectionId: Value<String?>(null)));
-    await (_db.update(_db.sections)
-          ..where(($SectionsTable row) => row.id.equals(id)))
-        .write(
-          SectionsCompanion(
-            deletedAt: Value<DateTime>(now),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
+    await (_db.update(
+      _db.sections,
+    )..where(($SectionsTable row) => row.id.equals(id))).write(
+      SectionsCompanion(
+        deletedAt: Value<DateTime>(now),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
   }
 
   Future<int> _lastOrder(String listId) async {
-    final List<SectionRow> rows = await (_db.select(_db.sections)
-          ..where(
-            ($SectionsTable row) =>
-                row.listId.equals(listId) & row.deletedAt.isNull(),
-          ))
-        .get();
+    final List<SectionRow> rows =
+        await (_db.select(_db.sections)..where(
+              ($SectionsTable row) =>
+                  row.listId.equals(listId) & row.deletedAt.isNull(),
+            ))
+            .get();
     int highest = -1;
     for (final SectionRow row in rows) {
       if (row.sortOrder > highest) {

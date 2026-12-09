@@ -324,8 +324,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get focusCompleted => 'انتهت الجلسة';
+
   @override
   String get boardDefaultColumn => 'قائمة الانتظار';
+
   @override
   String get boardCompleted => 'مكتمل';
 
@@ -351,7 +353,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get boardDeleteSectionBody => 'تعود مهام هذا العمود إلى العمود الأول.';
 
   @override
-
   String get boardEmpty => 'لا مهام في هذه اللوحة';
 
   @override

@@ -124,9 +124,7 @@ void main() {
   ) async {
     await pumpBoard(
       tester,
-      tasks: <Task>[
-        task('done', title: 'Shipped', status: TaskStatus.done),
-      ],
+      tasks: <Task>[task('done', title: 'Shipped', status: TaskStatus.done)],
     );
 
     final double completedX = tester.getTopLeft(find.text('Completed')).dx;

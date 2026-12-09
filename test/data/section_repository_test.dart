@@ -40,10 +40,10 @@ void main() {
       await sections.create(listId: listId, name: 'Review');
 
       final List<TaskSection> stored = await sections.watchByList(listId).first;
-      expect(
-        stored.map((TaskSection section) => section.name),
-        <String>['Doing', 'Review'],
-      );
+      expect(stored.map((TaskSection section) => section.name), <String>[
+        'Doing',
+        'Review',
+      ]);
     });
 
     test('renames a column', () async {
@@ -66,24 +66,21 @@ void main() {
 
       await sections.move(first.id, up: false);
       List<TaskSection> stored = await sections.watchByList(listId).first;
-      expect(
-        stored.map((TaskSection section) => section.name),
-        <String>['B', 'A'],
-      );
+      expect(stored.map((TaskSection section) => section.name), <String>[
+        'B',
+        'A',
+      ]);
 
       await sections.move(first.id, up: true);
       stored = await sections.watchByList(listId).first;
-      expect(
-        stored.map((TaskSection section) => section.name),
-        <String>['A', 'B'],
-      );
+      expect(stored.map((TaskSection section) => section.name), <String>[
+        'A',
+        'B',
+      ]);
     });
 
     test('moving past the end is a no-op', () async {
-      final TaskSection only = await sections.create(
-        listId: listId,
-        name: 'A',
-      );
+      final TaskSection only = await sections.create(listId: listId, name: 'A');
       await sections.move(only.id, up: true);
 
       final List<TaskSection> stored = await sections.watchByList(listId).first;

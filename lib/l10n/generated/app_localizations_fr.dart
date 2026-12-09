@@ -324,8 +324,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get focusCompleted => 'Session terminée';
+
   @override
   String get boardDefaultColumn => 'À faire';
+
   @override
   String get boardCompleted => 'Terminé';
 
@@ -348,10 +350,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boardDeleteSection => 'Supprimer la colonne';
 
   @override
-  String get boardDeleteSectionBody => 'Les tâches de cette colonne reviennent dans la première.';
+  String get boardDeleteSectionBody =>
+      'Les tâches de cette colonne reviennent dans la première.';
 
   @override
-
   String get boardEmpty => 'Aucune tâche dans ce tableau';
 
   @override

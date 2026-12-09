@@ -136,11 +136,7 @@ int _compareTasks(Task a, Task b) {
 /// position, or just below it, must not compute a gap against itself. The card
 /// then lands between its two new neighbours, so only one row is written
 /// instead of the whole column being renumbered.
-int insertionOrder(
-  List<Task> columnTasks,
-  Task moved,
-  int slotIndex,
-) {
+int insertionOrder(List<Task> columnTasks, Task moved, int slotIndex) {
   final List<Task> without = <Task>[
     for (final Task task in columnTasks)
       if (task.id != moved.id) task,

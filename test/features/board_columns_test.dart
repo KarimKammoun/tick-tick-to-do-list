@@ -97,10 +97,12 @@ void main() {
         ],
       );
 
-      expect(
-        columns.map((BoardColumn column) => column.title),
-        <String>['To do', 'Doing', 'Review', 'Completed'],
-      );
+      expect(columns.map((BoardColumn column) => column.title), <String>[
+        'To do',
+        'Doing',
+        'Review',
+        'Completed',
+      ]);
       expect(columns.first.isDefault, isTrue);
       expect(columns.last.isCompleted, isTrue);
       // Only a stored section can be renamed or moved.
@@ -130,18 +132,17 @@ void main() {
         ],
       );
 
-      expect(
-        columns.first.tasks.map((Task value) => value.id),
-        <String>['first', 'second', 'third'],
-      );
+      expect(columns.first.tasks.map((Task value) => value.id), <String>[
+        'first',
+        'second',
+        'third',
+      ]);
     });
 
     test('sends the done tasks to the completed column', () {
       final List<BoardColumn> columns = build(
         open: <Task>[task('open')],
-        done: <Task>[
-          task('done', status: TaskStatus.done, sortOrder: 1),
-        ],
+        done: <Task>[task('done', status: TaskStatus.done, sortOrder: 1)],
       );
 
       expect(columns.first.tasks.single.id, 'open');
@@ -159,10 +160,10 @@ void main() {
         ],
       );
 
-      expect(
-        columns.first.tasks.map((Task value) => value.id),
-        <String>['plain', 'orphan'],
-      );
+      expect(columns.first.tasks.map((Task value) => value.id), <String>[
+        'plain',
+        'orphan',
+      ]);
     });
   });
 }
