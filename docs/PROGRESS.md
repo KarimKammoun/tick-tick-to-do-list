@@ -104,3 +104,9 @@ Les trois écrans qui n'étaient qu'un `EmptyStateView` de 18 lignes.
 - Kanban (glisser-déposer entre colonnes de statut).
 - Enregistrement des sessions de concentration et écran de statistiques.
 - Habitudes (étape 6 du cahier des charges).
+
+## Où en est le dépôt (25 novembre)
+
+- `main` porte la fusion de la PR #8 ; la release **v0.3.0** publie `taskflow-v0.3.0.apk` (57,8 Mo) et `taskflow-windows-x64-v0.3.0.zip` (13,3 Mo).
+- CI verte sur `main` (`1cde627`) et sur le tag ; le premier passage du tag a échoué sur le téléchargement Gradle du job Android et a réussi à la relance.
+- Écrans encore en placeholder : **Kanban**, et l'onglet « Plus » (dont le contenu exact reste une question ouverte du cahier des charges).
