@@ -334,7 +334,7 @@ class _FocusPageState extends ConsumerState<FocusPage> {
                 backgroundColor: colors.accentedColor,
                 foregroundColor: colors.onRail,
               ),
-              child: Text(_buttonLabel(l10n, shown)),
+              child: Text(_buttonLabel(l10n)),
             ),
             const SizedBox(height: AppSpacing.xl),
           ],
@@ -344,20 +344,18 @@ class _FocusPageState extends ConsumerState<FocusPage> {
   }
 
   /// Whether the session in progress already moved away from its starting
-  /// point, which is what makes the Reset button worth showing.
+  /// point, which is what makes the Reset button worth showing. A finished
+  /// Pomodoro is back at rest, so it neither shows Reset nor says "Resume".
   bool get _hasProgress =>
       _isPomodoro ? _remaining != _pomodoroLength : _elapsed > Duration.zero;
 
   /// "Start" before the first run, "Resume" once the session has been started
   /// and paused, "Pause" while it runs.
-  String _buttonLabel(AppLocalizations l10n, Duration shown) {
+  String _buttonLabel(AppLocalizations l10n) {
     if (_isRunning) {
       return l10n.focusPause;
     }
-    final bool started = _isPomodoro
-        ? shown != _pomodoroLength
-        : shown > Duration.zero;
-    return started ? l10n.focusResume : l10n.focusStart;
+    return _hasProgress ? l10n.focusResume : l10n.focusStart;
   }
 
   /// Name of the selected task, or the "stay focused" invitation when none is
