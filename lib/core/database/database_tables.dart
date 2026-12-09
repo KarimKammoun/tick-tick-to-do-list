@@ -171,9 +171,8 @@ class TaskTags extends Table {
 /// A habit the user wants to keep (spec 5.10: name, icon, colour, frequency,
 /// daily goal, reminder).
 ///
-/// The frequency is stored as a bit set of weekdays in [recurrenceRule] — the
-/// same "which days does this repeat on" question the tasks ask — so a habit due
-/// every day and one due twice a week go through the same code.
+/// The frequency is a bit set of weekdays in the `weekdays` column, so a habit
+/// due every day and one due twice a week go through the same code.
 @DataClassName('HabitRow')
 class Habits extends Table with SyncColumns {
   TextColumn get userId => text().nullable()();
@@ -201,9 +200,9 @@ class Habits extends Table with SyncColumns {
 /// One day of one habit (`habit_logs`): how many times it was ticked, and
 /// whether that met the goal.
 ///
-/// The day is stored as a plain ISO date (`yyyy-mm-dd`) rather than a timestamp:
-/// a habit is ticked per calendar day, and storing the day as a date keeps the
-/// local day from moving when the time zone changes.
+/// The day is a plain ISO date (`yyyy-mm-dd`) rather than a timestamp: a habit
+/// is ticked per calendar day, so the local day must not move when the time
+/// zone changes.
 @DataClassName('HabitLogRow')
 class HabitLogs extends Table with SyncColumns {
   TextColumn get habitId =>
@@ -214,6 +213,34 @@ class HabitLogs extends Table with SyncColumns {
 
   /// How many times the habit was ticked that day.
   IntColumn get count => integer().withDefault(const Constant<int>(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// One focus session, Pomodoro or stopwatch (Annexe C.10, "Focus Record").
+///
+/// The duration is stored rather than derived from the two timestamps: the
+/// timer pauses, so the wall-clock span of a session and the time actually
+/// focused are two different things, and it is the focused time that the
+/// statistics count.
+@DataClassName('FocusSessionRow')
+class FocusSessions extends Table with SyncColumns {
+  TextColumn get userId => text().nullable()();
+
+  /// `pomodoro` or `stopwatch` (see `FocusMode`).
+  TextColumn get kind =>
+      text().withDefault(const Constant<String>('pomodoro'))();
+
+  /// Task the session was attached to, if any.
+  TextColumn get taskId =>
+      text().nullable().references(Tasks, #id, onDelete: KeyAction.setNull)();
+
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime()();
+
+  /// Focused seconds, pauses excluded.
+  IntColumn get seconds => integer()();
 
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};

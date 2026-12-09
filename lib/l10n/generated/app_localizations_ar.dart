@@ -418,4 +418,49 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get focusStats => 'إحصاءات';
+
+  @override
+  String get focusTodayPomos => 'بومودورو اليوم';
+
+  @override
+  String get focusTodayDuration => 'مدة التركيز اليوم';
+
+  @override
+  String get focusTotalPomos => 'إجمالي البومودورو';
+
+  @override
+  String get focusTotalDuration => 'إجمالي مدة التركيز';
+
+  @override
+  String get focusRecord => 'سجل التركيز';
+
+  @override
+  String get focusRecordEmpty => 'لا جلسات مسجلة بعد. سيظهر أول بومودورو هنا.';
+
+  @override
+  String get focusLast7Days => 'آخر 7 أيام';
+
+  @override
+  String focusPomoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بومودورو',
+      one: 'بومودورو واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String focusDurationShort(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String focusDurationHours(int minutes, int hours) {
+    return '$hours س $minutes د';
+  }
 }

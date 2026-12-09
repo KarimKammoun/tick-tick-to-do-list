@@ -538,5 +538,67 @@
       }
     },
     "description": "Best streak of a habit."
+  },
+  "focusStats": "Statistics",
+  "@focusStats": {
+    "description": "Title of the focus statistics screen."
+  },
+  "focusTodayPomos": "Today's Pomos",
+  "@focusTodayPomos": {
+    "description": "Overview card of Annexe C.10."
+  },
+  "focusTodayDuration": "Today's focus duration",
+  "@focusTodayDuration": {
+    "description": "Overview card of Annexe C.10."
+  },
+  "focusTotalPomos": "Total Pomos",
+  "@focusTotalPomos": {
+    "description": "Overview card of Annexe C.10."
+  },
+  "focusTotalDuration": "Total focus duration",
+  "@focusTotalDuration": {
+    "description": "Overview card of Annexe C.10."
+  },
+  "focusRecord": "Focus record",
+  "@focusRecord": {
+    "description": "Section listing the past sessions, grouped by date."
+  },
+  "focusRecordEmpty": "No session recorded yet. Your first Pomodoro will show up here.",
+  "@focusRecordEmpty": {
+    "description": "Empty state of the focus record."
+  },
+  "focusLast7Days": "Last 7 days",
+  "@focusLast7Days": {
+    "description": "Title of the bar chart."
+  },
+  "focusPomoCount": "{count, plural, =1{1 Pomodoro} other{{count} Pomodoros}}",
+  "@focusPomoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Number of Pomodoro sessions, used in the statistics card."
+  },
+  "focusDurationShort": "{minutes} min",
+  "@focusDurationShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    },
+    "description": "A duration under an hour, in the statistics cards."
+  },
+  "focusDurationHours": "{hours} h {minutes} min",
+  "@focusDurationHours": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    },
+    "description": "A duration of an hour or more, in the statistics cards."
   }
 }

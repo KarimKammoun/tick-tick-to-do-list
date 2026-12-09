@@ -130,5 +130,16 @@
   "habitsPresetWeekend": "عطلة الأسبوع",
   "habitsDailyGoal": "الهدف اليومي",
   "habitsStreakDays": "{count, plural, =1{يوم واحد متتابع} other{{count} أيام متتابعة}}",
-  "habitsBestDays": "{count, plural, =1{أفضل يوم واحد} other{أفضل {count} أيام}}"
+  "habitsBestDays": "{count, plural, =1{أفضل يوم واحد} other{أفضل {count} أيام}}",
+  "focusStats": "إحصاءات",
+  "focusTodayPomos": "بومودورو اليوم",
+  "focusTodayDuration": "مدة التركيز اليوم",
+  "focusTotalPomos": "إجمالي البومودورو",
+  "focusTotalDuration": "إجمالي مدة التركيز",
+  "focusRecord": "سجل التركيز",
+  "focusRecordEmpty": "لا جلسات مسجلة بعد. سيظهر أول بومودورو هنا.",
+  "focusLast7Days": "آخر 7 أيام",
+  "focusPomoCount": "{count, plural, =1{بومودورو واحد} other{{count} بومودورو}}",
+  "focusDurationShort": "{minutes} د",
+  "focusDurationHours": "{hours} س {minutes} د"
 }

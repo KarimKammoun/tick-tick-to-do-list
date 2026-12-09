@@ -10,6 +10,8 @@ import 'package:taskflow/core/localization/localization_providers.dart';
 import 'package:taskflow/core/settings/app_settings.dart';
 import 'package:taskflow/core/settings/settings_providers.dart';
 import 'package:taskflow/core/settings/settings_repository.dart';
+import 'package:taskflow/features/focus/data/focus_providers.dart';
+import 'package:taskflow/features/focus/domain/focus_session.dart';
 import 'package:taskflow/features/habits/data/habit_providers.dart';
 import 'package:taskflow/features/habits/domain/habit.dart';
 import 'package:taskflow/features/lists/data/list_providers.dart';
@@ -97,6 +99,9 @@ void main() {
         allTasksProvider.overrideWith(
           (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
         ),
+        focusSessionsProvider.overrideWith(
+          (Ref ref) => Stream<List<FocusSession>>.value(const <FocusSession>[]),
+        ),
         habitsProvider.overrideWith(
           (Ref ref) => Stream<List<Habit>>.value(const <Habit>[]),
         ),
@@ -163,6 +168,7 @@ void main() {
         AppRoutes.matrix,
         AppRoutes.habits,
         AppRoutes.focus,
+        AppRoutes.focusStats,
         AppRoutes.more,
         AppRoutes.settings,
         AppRoutes.inbox,

@@ -419,4 +419,50 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get focusStats => 'Statistiques';
+
+  @override
+  String get focusTodayPomos => 'Pomos du jour';
+
+  @override
+  String get focusTodayDuration => 'Durée de concentration du jour';
+
+  @override
+  String get focusTotalPomos => 'Pomos au total';
+
+  @override
+  String get focusTotalDuration => 'Durée totale de concentration';
+
+  @override
+  String get focusRecord => 'Historique';
+
+  @override
+  String get focusRecordEmpty =>
+      'Aucune session enregistrée. Votre premier Pomodoro apparaîtra ici.';
+
+  @override
+  String get focusLast7Days => '7 derniers jours';
+
+  @override
+  String focusPomoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pomodoros',
+      one: '1 pomodoro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String focusDurationShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String focusDurationHours(int minutes, int hours) {
+    return '$hours h $minutes min';
+  }
 }
