@@ -360,4 +360,62 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewBoard => 'لوحة';
+
+  @override
+  String get habitsTitle => 'العادات';
+
+  @override
+  String get habitsAdd => 'إضافة عادة';
+
+  @override
+  String get habitsEdit => 'تعديل العادة';
+
+  @override
+  String get habitsFreeDay => 'لديك يوم راحة';
+
+  @override
+  String get habitsFreeDaySubtitle => 'كل جهد صغير يُحتسب';
+
+  @override
+  String get habitsNameLabel => 'اسم العادة';
+
+  @override
+  String get habitsNameRequired => 'الاسم مطلوب.';
+
+  @override
+  String get habitsFrequency => 'التكرار في';
+
+  @override
+  String get habitsPresetEveryDay => 'كل يوم';
+
+  @override
+  String get habitsPresetWeekdays => 'أيام العمل';
+
+  @override
+  String get habitsPresetWeekend => 'عطلة الأسبوع';
+
+  @override
+  String get habitsDailyGoal => 'الهدف اليومي';
+
+  @override
+  String habitsStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أيام متتابعة',
+      one: 'يوم واحد متتابع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsBestDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أفضل $count أيام',
+      one: 'أفضل يوم واحد',
+    );
+    return '$_temp0';
+  }
 }

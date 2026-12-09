@@ -116,5 +116,19 @@
   "boardDeleteSectionBody": "Les tâches de cette colonne reviennent dans la première.",
   "boardEmpty": "Aucune tâche dans ce tableau",
   "viewList": "Liste",
-  "viewBoard": "Tableau"
+  "viewBoard": "Tableau",
+  "habitsTitle": "Habitudes",
+  "habitsAdd": "Ajouter une habitude",
+  "habitsEdit": "Modifier l'habitude",
+  "habitsFreeDay": "Vous avez une journée libre",
+  "habitsFreeDaySubtitle": "Chaque petit effort compte",
+  "habitsNameLabel": "Nom de l'habitude",
+  "habitsNameRequired": "Un nom est requis.",
+  "habitsFrequency": "Répéter les",
+  "habitsPresetEveryDay": "Tous les jours",
+  "habitsPresetWeekdays": "En semaine",
+  "habitsPresetWeekend": "Le week-end",
+  "habitsDailyGoal": "Objectif quotidien",
+  "habitsStreakDays": "{count, plural, =1{1 jour d’affilée} other{{count} jours d’affilée}}",
+  "habitsBestDays": "{count, plural, =1{record 1 jour} other{record {count} jours}}"
 }

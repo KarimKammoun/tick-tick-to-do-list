@@ -7,17 +7,28 @@ part 'app_database.g.dart';
 
 /// Local SQLite database of the application.
 ///
-/// Step 0 only declares the schema of spec section 4 (`folders`, `lists`,
-/// `tasks` with `parent_id`, `tags`, `task_tags`, `sections`) together with the
-/// shared synchronisation columns (UUID, `updated_at`, `deleted_at`). Queries
-/// and repositories are added by the following steps.
+/// Declares the schema of spec section 4 (`folders`, `lists`, `tasks` with
+/// `parent_id`, `tags`, `task_tags`, `sections`) plus the habit tables of step 6,
+/// together with the shared synchronisation columns (UUID, `updated_at`,
+/// `deleted_at`). Queries live in the repositories of each feature.
 ///
 /// `app_database.g.dart` is the output of `dart run build_runner build`
 /// (drift_dev) and is **not** committed: the workflows regenerate it before
 /// analysing, testing and compiling, so it always matches this file and the
 /// version of drift actually resolved. Never write it by hand - a hand-written
 /// copy drifted from drift_dev and broke the Android and Windows builds.
-@DriftDatabase(tables: <Type>[Folders, Lists, Sections, Tasks, Tags, TaskTags])
+@DriftDatabase(
+  tables: <Type>[
+    Folders,
+    Lists,
+    Sections,
+    Tasks,
+    Tags,
+    TaskTags,
+    Habits,
+    HabitLogs,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(AppDatabaseConnection connection) : super(connection.open());
 
@@ -33,12 +44,21 @@ class AppDatabase extends _$AppDatabase {
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 
+  /// Version 2 adds [Habits] and [HabitLogs] (step 6).
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator migrator) => migrator.createAll(),
+    onUpgrade: (Migrator migrator, int from, int to) async {
+      // Step 5 shipped version 1: only the habit tables are new, so the upgrade
+      // creates them and leaves the existing rows untouched.
+      if (from < 2) {
+        await migrator.createTable(habits);
+        await migrator.createTable(habitLogs);
+      }
+    },
     beforeOpen: (OpeningDetails details) async {
       // Foreign keys are off by default in SQLite and must be enabled per
       // connection for `onDelete` actions to run.

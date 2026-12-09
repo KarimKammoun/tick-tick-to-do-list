@@ -10,6 +10,8 @@ import 'package:taskflow/core/localization/localization_providers.dart';
 import 'package:taskflow/core/settings/app_settings.dart';
 import 'package:taskflow/core/settings/settings_providers.dart';
 import 'package:taskflow/core/settings/settings_repository.dart';
+import 'package:taskflow/features/habits/data/habit_providers.dart';
+import 'package:taskflow/features/habits/domain/habit.dart';
 import 'package:taskflow/features/lists/data/list_providers.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
 import 'package:taskflow/features/sections/data/section_providers.dart';
@@ -95,6 +97,14 @@ void main() {
         allTasksProvider.overrideWith(
           (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
         ),
+        habitsProvider.overrideWith(
+          (Ref ref) => Stream<List<Habit>>.value(const <Habit>[]),
+        ),
+        habitCountsProvider.overrideWith(
+          (Ref ref) => Stream<Map<String, Map<String, int>>>.value(
+            const <String, Map<String, int>>{},
+          ),
+        ),
         sectionsProvider.overrideWith(
           (Ref ref, String listId) =>
               Stream<List<TaskSection>>.value(const <TaskSection>[]),
@@ -151,6 +161,7 @@ void main() {
       for (final String location in <String>[
         AppRoutes.calendar,
         AppRoutes.matrix,
+        AppRoutes.habits,
         AppRoutes.focus,
         AppRoutes.more,
         AppRoutes.settings,

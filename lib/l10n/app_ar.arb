@@ -116,5 +116,19 @@
   "boardDeleteSectionBody": "تعود مهام هذا العمود إلى العمود الأول.",
   "boardEmpty": "لا مهام في هذه اللوحة",
   "viewList": "قائمة",
-  "viewBoard": "لوحة"
+  "viewBoard": "لوحة",
+  "habitsTitle": "العادات",
+  "habitsAdd": "إضافة عادة",
+  "habitsEdit": "تعديل العادة",
+  "habitsFreeDay": "لديك يوم راحة",
+  "habitsFreeDaySubtitle": "كل جهد صغير يُحتسب",
+  "habitsNameLabel": "اسم العادة",
+  "habitsNameRequired": "الاسم مطلوب.",
+  "habitsFrequency": "التكرار في",
+  "habitsPresetEveryDay": "كل يوم",
+  "habitsPresetWeekdays": "أيام العمل",
+  "habitsPresetWeekend": "عطلة الأسبوع",
+  "habitsDailyGoal": "الهدف اليومي",
+  "habitsStreakDays": "{count, plural, =1{يوم واحد متتابع} other{{count} أيام متتابعة}}",
+  "habitsBestDays": "{count, plural, =1{أفضل يوم واحد} other{أفضل {count} أيام}}"
 }
