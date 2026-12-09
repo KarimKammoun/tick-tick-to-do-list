@@ -21,10 +21,7 @@ void main() {
 
   group('DriftHabitRepository', () {
     test('creates a habit due every day by default', () async {
-      final Habit created = await habits.create(
-        name: 'Read',
-        color: 0xFF4772FA,
-      );
+      await habits.create(name: 'Read', color: 0xFF4772FA);
 
       final List<Habit> stored = await habits.watchAll().first;
       expect(stored.single.name, 'Read');

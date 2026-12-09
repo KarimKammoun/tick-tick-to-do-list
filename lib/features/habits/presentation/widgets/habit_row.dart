@@ -73,7 +73,7 @@ class HabitRow extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.xxs),
                     Text(
-                      _meta(context, streak, count),
+                      _meta(context, streak),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.textSecondary,
                       ),
@@ -95,8 +95,9 @@ class HabitRow extends ConsumerWidget {
     );
   }
 
-  /// "16 days · best 24" for a single-goal habit, "3/5 · best 12" otherwise.
-  String _meta(BuildContext context, HabitStreak streak, int count) {
+  /// "16 days in a row · best 24", or just the current streak when it is
+  /// also the best one.
+  String _meta(BuildContext context, HabitStreak streak) {
     final AppLocalizations l10n = context.l10n;
     final String current = l10n.habitsStreakDays(streak.current);
     if (streak.best <= streak.current) {
@@ -109,6 +110,7 @@ class HabitRow extends ConsumerWidget {
   /// states, so a mistaken tap can always be undone the same way it was made.
   Future<void> _tick(WidgetRef ref) {
     final HabitRepository repository = ref.read(habitRepositoryProvider);
+    final int count = counts[habitDayKey(day)] ?? 0;
     final bool isMet = count >= habit.dailyGoal;
     return repository.tick(
       habit.id,
