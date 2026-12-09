@@ -104,5 +104,17 @@
   "focusNoTask": "Aucune tâche choisie",
   "focusDuration": "Durée de la session",
   "focusMinutes": "{count} min",
-  "focusCompleted": "Session terminée"
+  "focusCompleted": "Session terminée",
+  "boardDefaultColumn": "À faire",
+  "boardCompleted": "Terminé",
+  "boardAddSection": "Ajouter une colonne",
+  "boardSectionName": "Nom de la colonne",
+  "boardRenameSection": "Renommer",
+  "boardMoveLeft": "Déplacer à gauche",
+  "boardMoveRight": "Déplacer à droite",
+  "boardDeleteSection": "Supprimer la colonne",
+  "boardDeleteSectionBody": "Les tâches de cette colonne reviennent dans la première.",
+  "boardEmpty": "Aucune tâche dans ce tableau",
+  "viewList": "Liste",
+  "viewBoard": "Tableau"
 }

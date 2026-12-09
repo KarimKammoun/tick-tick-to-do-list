@@ -729,6 +729,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session finished'**
   String get focusCompleted;
+
+  /// Default Kanban column, the one tasks without a section fall into.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get boardDefaultColumn;
+
+  /// Kanban column listing the done tasks; it cannot be renamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get boardCompleted;
+
+  /// Kanban action that creates a column.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a column'**
+  String get boardAddSection;
+
+  /// Field of the new column sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Column name'**
+  String get boardSectionName;
+
+  /// Kanban column menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get boardRenameSection;
+
+  /// Kanban column menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get boardMoveLeft;
+
+  /// Kanban column menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get boardMoveRight;
+
+  /// Kanban column menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete column'**
+  String get boardDeleteSection;
+
+  /// Confirmation body of the column deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks of this column move back to the first one.'**
+  String get boardDeleteSectionBody;
+
+  /// Kanban empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No task on this board'**
+  String get boardEmpty;
+
+  /// View switcher, list mode.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewList;
+
+  /// View switcher, Kanban mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get viewBoard;
 }
 
 class _AppLocalizationsDelegate

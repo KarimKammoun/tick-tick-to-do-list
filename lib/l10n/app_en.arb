@@ -424,5 +424,53 @@
   "focusCompleted": "Session finished",
   "@focusCompleted": {
     "description": "Focus screen, message shown when the timer reaches zero."
+  },
+  "boardDefaultColumn": "To do",
+  "@boardDefaultColumn": {
+    "description": "Default Kanban column, the one tasks without a section fall into."
+  },
+  "boardCompleted": "Completed",
+  "@boardCompleted": {
+    "description": "Kanban column listing the done tasks; it cannot be renamed."
+  },
+  "boardAddSection": "Add a column",
+  "@boardAddSection": {
+    "description": "Kanban action that creates a column."
+  },
+  "boardSectionName": "Column name",
+  "@boardSectionName": {
+    "description": "Field of the new column sheet."
+  },
+  "boardRenameSection": "Rename",
+  "@boardRenameSection": {
+    "description": "Kanban column menu entry."
+  },
+  "boardMoveLeft": "Move left",
+  "@boardMoveLeft": {
+    "description": "Kanban column menu entry."
+  },
+  "boardMoveRight": "Move right",
+  "@boardMoveRight": {
+    "description": "Kanban column menu entry."
+  },
+  "boardDeleteSection": "Delete column",
+  "@boardDeleteSection": {
+    "description": "Kanban column menu entry."
+  },
+  "boardDeleteSectionBody": "The tasks of this column move back to the first one.",
+  "@boardDeleteSectionBody": {
+    "description": "Confirmation body of the column deletion."
+  },
+  "boardEmpty": "No task on this board",
+  "@boardEmpty": {
+    "description": "Kanban empty state."
+  },
+  "viewList": "List",
+  "@viewList": {
+    "description": "View switcher, list mode."
+  },
+  "viewBoard": "Board",
+  "@viewBoard": {
+    "description": "View switcher, Kanban mode."
   }
 }

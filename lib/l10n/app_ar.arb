@@ -104,5 +104,17 @@
   "focusNoTask": "لم يتم اختيار مهمة",
   "focusDuration": "مدة الجلسة",
   "focusMinutes": "{count} دقيقة",
-  "focusCompleted": "انتهت الجلسة"
+  "focusCompleted": "انتهت الجلسة",
+  "boardDefaultColumn": "قائمة الانتظار",
+  "boardCompleted": "مكتمل",
+  "boardAddSection": "إضافة عمود",
+  "boardSectionName": "اسم العمود",
+  "boardRenameSection": "إعادة تسمية",
+  "boardMoveLeft": "نقل إلى اليسار",
+  "boardMoveRight": "نقل إلى اليمين",
+  "boardDeleteSection": "حذف العمود",
+  "boardDeleteSectionBody": "تعود مهام هذا العمود إلى العمود الأول.",
+  "boardEmpty": "لا مهام في هذه اللوحة",
+  "viewList": "قائمة",
+  "viewBoard": "لوحة"
 }

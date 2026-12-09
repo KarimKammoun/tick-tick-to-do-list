@@ -77,6 +77,13 @@ abstract interface class TaskRepository {
   /// Moves a task between statuses and keeps `completed_at` consistent.
   Future<void> setStatus(String id, TaskStatus status);
 
+  /// Puts the task in a Kanban column; `null` sends it back to the default
+  /// column. `updated_at` follows so the board reflects the move.
+  Future<void> moveToSection(String id, String? sectionId);
+
+  /// Writes an explicit display order, used when a card is dropped.
+  Future<void> setSortOrder(String id, int sortOrder);
+
   /// Soft delete of a task and, in cascade, of its sub-tasks.
   Future<void> delete(String id);
 
@@ -381,6 +388,31 @@ class DriftTaskRepository implements TaskRepository {
             ? Value<DateTime?>(now)
             : const Value<DateTime?>(null),
         updatedAt: Value<DateTime>(now),
+      ),
+    );
+  }
+
+  @override
+  Future<void> moveToSection(String id, String? sectionId) async {
+    final DateTime now = DateTime.now().toUtc();
+    await (_db.update(
+      _db.tasks,
+    )..where(($TasksTable row) => row.id.equals(id))).write(
+      TasksCompanion(
+        sectionId: Value<String?>(sectionId),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
+  }
+
+  @override
+  Future<void> setSortOrder(String id, int sortOrder) async {
+    await (_db.update(
+      _db.tasks,
+    )..where(($TasksTable row) => row.id.equals(id))).write(
+      TasksCompanion(
+        sortOrder: Value<int>(sortOrder),
+        updatedAt: Value<DateTime>(DateTime.now().toUtc()),
       ),
     );
   }

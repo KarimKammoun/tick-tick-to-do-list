@@ -12,6 +12,8 @@ import 'package:taskflow/core/settings/settings_providers.dart';
 import 'package:taskflow/core/settings/settings_repository.dart';
 import 'package:taskflow/features/lists/data/list_providers.dart';
 import 'package:taskflow/features/lists/domain/task_list.dart';
+import 'package:taskflow/features/sections/data/section_providers.dart';
+import 'package:taskflow/features/sections/domain/task_section.dart';
 import 'package:taskflow/features/tasks/data/task_providers.dart';
 import 'package:taskflow/features/tasks/domain/task.dart';
 import 'package:taskflow/features/shell/presentation/app_shell.dart';
@@ -92,6 +94,10 @@ void main() {
         ),
         allTasksProvider.overrideWith(
           (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
+        sectionsProvider.overrideWith(
+          (Ref ref, String listId) =>
+              Stream<List<TaskSection>>.value(const <TaskSection>[]),
         ),
         listsProvider.overrideWith(
           (Ref ref) => Stream<List<TaskList>>.value(const <TaskList>[]),

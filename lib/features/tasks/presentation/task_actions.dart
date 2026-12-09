@@ -72,6 +72,22 @@ class TaskActions extends Notifier<void> {
 
   Future<void> delete(String id) => _repository.delete(id);
 
+  /// Drops a card into another Kanban column.
+  Future<void> moveToSection(Task task, String? sectionId) {
+    if (task.sectionId == sectionId) {
+      return Future<void>.value();
+    }
+    return _repository.moveToSection(task.id, sectionId);
+  }
+
+  /// Persists the order chosen when a card is dropped between two others.
+  Future<void> reorder(Task task, int sortOrder) {
+    if (task.sortOrder == sortOrder) {
+      return Future<void>.value();
+    }
+    return _repository.setSortOrder(task.id, sortOrder);
+  }
+
   Future<void> setPinned(String id, bool isPinned) {
     return _repository.update(id, isPinned: isPinned);
   }
