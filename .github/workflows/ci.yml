@@ -116,15 +116,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flutter test --reporter expanded > /tmp/t.log 2>&1 || true
+          flutter test test/features/focus_page_test.dart \
+            --reporter expanded > /tmp/t.log 2>&1 || true
           {
-            grep -n '\[E\]' /tmp/t.log | head -5
-            awk '/The following|Expected:|Actual:|Which:|test\/.*_test\.dart/{print NR": "$0}' /tmp/t.log | head -80
+            echo '### window'
+            grep -n 'Expected:\|Which:\|Actual:\|The following\|test/features' \
+              /tmp/t.log | head -20
+            echo '### tail'
+            tail -45 /tmp/t.log
           } > /tmp/probe.txt 2>&1 || true
           head -c 60000 /tmp/probe.txt > /tmp/probe-trunc.txt
           gh api -X POST repos/${{ github.repository }}/issues/1/comments \
             -f body="$(cat /tmp/probe-trunc.txt)" || true
-          cat /tmp/probe.txt | head -100
 
       - name: Analyze
         if: always()
