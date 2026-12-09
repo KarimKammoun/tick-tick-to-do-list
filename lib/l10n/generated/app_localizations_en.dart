@@ -419,6 +419,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
   @override
   String get focusStats => 'Statistics';
 
@@ -438,7 +439,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusRecord => 'Focus record';
 
   @override
-  String get focusRecordEmpty => 'No session recorded yet. Your first Pomodoro will show up here.';
+  String get focusRecordEmpty =>
+      'No session recorded yet. Your first Pomodoro will show up here.';
 
   @override
   String get focusLast7Days => 'Last 7 days';
@@ -448,10 +450,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': '1 Pomodoro',
-        'other': '$count Pomodoros',
-      },
+      other: '$count Pomodoros',
+      one: '1 Pomodoro',
     );
     return '$_temp0';
   }
@@ -462,8 +462,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String focusDurationHours(int hours, int minutes) {
+  String focusDurationHours(int minutes, int hours) {
     return '$hours h $minutes min';
   }
-
 }

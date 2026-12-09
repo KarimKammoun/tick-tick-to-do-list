@@ -336,9 +336,9 @@ class _SessionRow extends StatelessWidget {
               children: <Widget>[
                 Text(
                   range,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.textSecondary,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.textSecondary),
                 ),
                 if (session.taskTitle != null)
                   Text(

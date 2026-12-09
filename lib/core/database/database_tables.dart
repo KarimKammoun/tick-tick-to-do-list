@@ -233,9 +233,8 @@ class FocusSessions extends Table with SyncColumns {
       text().withDefault(const Constant<String>('pomodoro'))();
 
   /// Task the session was attached to, if any.
-  TextColumn get taskId => text()
-      .nullable()
-      .references(Tasks, #id, onDelete: KeyAction.setNull)();
+  TextColumn get taskId =>
+      text().nullable().references(Tasks, #id, onDelete: KeyAction.setNull)();
 
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get endedAt => dateTime()();

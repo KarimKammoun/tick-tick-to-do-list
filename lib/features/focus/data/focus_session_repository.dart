@@ -32,8 +32,9 @@ class DriftFocusSessionRepository implements FocusSessionRepository {
 
   @override
   Stream<List<FocusSession>> watchAll() {
-    final JoinedSelectStatement<HasResultSet, dynamic> query =
-        _db.select(_db.focusSessions).join(<Join<HasResultSet, dynamic>>[
+    final JoinedSelectStatement<HasResultSet, dynamic> query = _db
+        .select(_db.focusSessions)
+        .join(<Join<HasResultSet, dynamic>>[
           leftOuterJoin(
             _db.tasks,
             _db.tasks.id.equalsExp(_db.focusSessions.taskId),

@@ -418,6 +418,7 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
   @override
   String get focusStats => 'إحصاءات';
 
@@ -447,10 +448,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': 'بومودورو واحد',
-        'other': '$count بومودورو',
-      },
+      other: '$count بومودورو',
+      one: 'بومودورو واحد',
     );
     return '$_temp0';
   }
@@ -461,8 +460,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String focusDurationHours(int hours, int minutes) {
+  String focusDurationHours(int minutes, int hours) {
     return '$hours س $minutes د';
   }
-
 }

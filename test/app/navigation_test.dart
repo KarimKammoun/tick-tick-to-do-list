@@ -100,8 +100,7 @@ void main() {
           (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
         ),
         focusSessionsProvider.overrideWith(
-          (Ref ref) =>
-              Stream<List<FocusSession>>.value(const <FocusSession>[]),
+          (Ref ref) => Stream<List<FocusSession>>.value(const <FocusSession>[]),
         ),
         habitsProvider.overrideWith(
           (Ref ref) => Stream<List<Habit>>.value(const <Habit>[]),

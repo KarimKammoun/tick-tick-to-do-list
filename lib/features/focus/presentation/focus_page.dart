@@ -317,10 +317,7 @@ class _FocusPageState extends ConsumerState<FocusPage> {
                 // length stays adjustable before every Pomodoro, the default
                 // one included.
                 if (!_isRunning && _hasProgress)
-                  TextButton(
-                    onPressed: _reset,
-                    child: Text(l10n.focusReset),
-                  ),
+                  TextButton(onPressed: _reset, child: Text(l10n.focusReset)),
                 if (_isPomodoro && !_isRunning)
                   TextButton(
                     onPressed: _pickDuration,
@@ -348,9 +345,8 @@ class _FocusPageState extends ConsumerState<FocusPage> {
 
   /// Whether the session in progress already moved away from its starting
   /// point, which is what makes the Reset button worth showing.
-  bool get _hasProgress => _isPomodoro
-      ? _remaining != _pomodoroLength
-      : _elapsed > Duration.zero;
+  bool get _hasProgress =>
+      _isPomodoro ? _remaining != _pomodoroLength : _elapsed > Duration.zero;
 
   /// "Start" before the first run, "Resume" once the session has been started
   /// and paused, "Pause" while it runs.

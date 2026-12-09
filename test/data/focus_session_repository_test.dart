@@ -54,10 +54,10 @@ void main() {
       await record(startedAt: DateTime(2026, 11, 25, 9));
 
       final List<FocusSession> stored = await sessions.watchAll().first;
-      expect(
-        stored.map((FocusSession value) => value.startedAt.day),
-        <int>[25, 24],
-      );
+      expect(stored.map((FocusSession value) => value.startedAt.day), <int>[
+        25,
+        24,
+      ]);
     });
 
     test('resolves the title of the task it was attached to', () async {

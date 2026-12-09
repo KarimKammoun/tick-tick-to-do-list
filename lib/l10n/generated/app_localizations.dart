@@ -724,72 +724,6 @@ abstract class AppLocalizations {
   /// **'{count} min'**
   String focusMinutes(int count);
 
-  /// Title of the focus statistics screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Statistics'**
-  String get focusStats;
-
-  /// Overview card of Annexe C.10.
-  ///
-  /// In en, this message translates to:
-  /// **'Today's Pomos'**
-  String get focusTodayPomos;
-
-  /// Overview card of Annexe C.10.
-  ///
-  /// In en, this message translates to:
-  /// **'Today's focus duration'**
-  String get focusTodayDuration;
-
-  /// Overview card of Annexe C.10.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Pomos'**
-  String get focusTotalPomos;
-
-  /// Overview card of Annexe C.10.
-  ///
-  /// In en, this message translates to:
-  /// **'Total focus duration'**
-  String get focusTotalDuration;
-
-  /// Section listing the past sessions, grouped by date.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus record'**
-  String get focusRecord;
-
-  /// Empty state of the focus record.
-  ///
-  /// In en, this message translates to:
-  /// **'No session recorded yet. Your first Pomodoro will show up here.'**
-  String get focusRecordEmpty;
-
-  /// Title of the bar chart.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 7 days'**
-  String get focusLast7Days;
-
-  /// Number of Pomodoro sessions, used in the statistics card.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 Pomodoro} other{{count} Pomodoros}}'**
-  String focusPomoCount(int count);
-
-  /// A duration under an hour, in the statistics cards.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes} min'**
-  String focusDurationShort(int minutes);
-
-  /// A duration of an hour or more, in the statistics cards.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours} h {minutes} min'**
-  String focusDurationHours(int minutes, int hours);
-
   /// Focus screen, message shown when the timer reaches zero.
   ///
   /// In en, this message translates to:
@@ -951,6 +885,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{best 1 day} other{best {count} days}}'**
   String habitsBestDays(int count);
+
+  /// Title of the focus statistics screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get focusStats;
+
+  /// Overview card of Annexe C.10.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Pomos'**
+  String get focusTodayPomos;
+
+  /// Overview card of Annexe C.10.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s focus duration'**
+  String get focusTodayDuration;
+
+  /// Overview card of Annexe C.10.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Pomos'**
+  String get focusTotalPomos;
+
+  /// Overview card of Annexe C.10.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus duration'**
+  String get focusTotalDuration;
+
+  /// Section listing the past sessions, grouped by date.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus record'**
+  String get focusRecord;
+
+  /// Empty state of the focus record.
+  ///
+  /// In en, this message translates to:
+  /// **'No session recorded yet. Your first Pomodoro will show up here.'**
+  String get focusRecordEmpty;
+
+  /// Title of the bar chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get focusLast7Days;
+
+  /// Number of Pomodoro sessions, used in the statistics card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Pomodoro} other{{count} Pomodoros}}'**
+  String focusPomoCount(int count);
+
+  /// A duration under an hour, in the statistics cards.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String focusDurationShort(int minutes);
+
+  /// A duration of an hour or more, in the statistics cards.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String focusDurationHours(int minutes, int hours);
 }
 
 class _AppLocalizationsDelegate

@@ -28,13 +28,10 @@ void main() {
 
   group('FocusStatistics.overview', () {
     test('counts today apart from the totals', () {
-      final FocusStats stats = FocusStatistics.overview(
-        <FocusSession>[
-          session(id: 'a', start: today, minutes: 25),
-          session(id: 'b', start: yesterday, minutes: 30),
-        ],
-        today: today,
-      );
+      final FocusStats stats = FocusStatistics.overview(<FocusSession>[
+        session(id: 'a', start: today, minutes: 25),
+        session(id: 'b', start: yesterday, minutes: 30),
+      ], today: today);
 
       expect(stats.todayPomos, 1);
       expect(stats.todaySeconds, 25 * 60);
@@ -43,12 +40,9 @@ void main() {
     });
 
     test('a stopwatch session adds to the time but not to the Pomos', () {
-      final FocusStats stats = FocusStatistics.overview(
-        <FocusSession>[
-          session(id: 'a', kind: 'stopwatch', start: today, minutes: 40),
-        ],
-        today: today,
-      );
+      final FocusStats stats = FocusStatistics.overview(<FocusSession>[
+        session(id: 'a', kind: 'stopwatch', start: today, minutes: 40),
+      ], today: today);
 
       expect(stats.todayPomos, 0);
       expect(stats.todaySeconds, 40 * 60);
@@ -92,13 +86,10 @@ void main() {
 
   group('FocusStatistics.dailySeconds', () {
     test('puts each session on its own day, oldest first', () {
-      final List<int> seconds = FocusStatistics.dailySeconds(
-        <FocusSession>[
-          session(id: 'a', start: today, minutes: 25),
-          session(id: 'b', start: yesterday, minutes: 10),
-        ],
-        today: today,
-      );
+      final List<int> seconds = FocusStatistics.dailySeconds(<FocusSession>[
+        session(id: 'a', start: today, minutes: 25),
+        session(id: 'b', start: yesterday, minutes: 10),
+      ], today: today);
 
       expect(seconds, hasLength(7));
       expect(seconds.last, 25 * 60);
@@ -106,12 +97,9 @@ void main() {
     });
 
     test('ignores a session older than the window', () {
-      final List<int> seconds = FocusStatistics.dailySeconds(
-        <FocusSession>[
-          session(id: 'old', start: DateTime(2026, 10, 1), minutes: 30),
-        ],
-        today: today,
-      );
+      final List<int> seconds = FocusStatistics.dailySeconds(<FocusSession>[
+        session(id: 'old', start: DateTime(2026, 10, 1), minutes: 30),
+      ], today: today);
 
       expect(seconds.every((int value) => value == 0), isTrue);
     });
