@@ -103,7 +103,10 @@ class HabitDayStrip extends StatelessWidget {
         continue;
       }
       due++;
-      if (HabitStreaks.isDoneToday(habit, counts[habit.id]!, today: day)) {
+      // A habit that was never ticked has no entry at all in the map: it must
+      // read as an empty day, not crash the strip.
+      final Map<String, int> days = counts[habit.id] ?? const <String, int>{};
+      if (HabitStreaks.isDoneToday(habit, days, today: day)) {
         met++;
       }
     }

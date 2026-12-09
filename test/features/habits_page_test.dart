@@ -83,6 +83,28 @@ void main() {
     expect(find.text('You have a day off'), findsNothing);
   });
 
+  testWidgets('draws the strip for a habit that was never ticked', (
+    WidgetTester tester,
+  ) async {
+    // The counts map has no entry for a new habit: the strip of the day has to
+    // read it as an empty day instead of indexing a missing key.
+    await pumpHabits(
+      tester,
+      habits: const <Habit>[
+        Habit(
+          id: 'h1',
+          name: 'Read',
+          color: 0xFF4772FA,
+          weekdays: HabitSchedule.all,
+        ),
+      ],
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Read'), findsOneWidget);
+    expect(find.text('You have a day off'), findsNothing);
+  });
+
   testWidgets('hides a habit that is not due on the selected day', (
     WidgetTester tester,
   ) async {
