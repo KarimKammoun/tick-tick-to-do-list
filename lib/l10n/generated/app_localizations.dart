@@ -202,12 +202,6 @@ abstract class AppLocalizations {
   /// **'Tasks'**
   String get pageTasksTitle;
 
-  /// Title of the calendar page placeholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar'**
-  String get pageCalendarTitle;
-
   /// Title of the Eisenhower matrix page placeholder.
   ///
   /// In en, this message translates to:
@@ -603,6 +597,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A title is required.'**
   String get errorTitleRequired;
+
+  /// Card title of the calendar when the selected day is today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// Accessibility label of the week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get calendarThisWeek;
+
+  /// Arrow of the week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get calendarPreviousWeek;
+
+  /// Arrow of the week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get calendarNextWeek;
+
+  /// Empty state of the calendar day card.
+  ///
+  /// In en, this message translates to:
+  /// **'No task this day'**
+  String get calendarNoTasks;
+
+  /// Eisenhower quadrant I.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent and important'**
+  String get matrixUrgentImportant;
+
+  /// Eisenhower quadrant II.
+  ///
+  /// In en, this message translates to:
+  /// **'Not urgent but important'**
+  String get matrixNotUrgentImportant;
+
+  /// Eisenhower quadrant III.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent but not important'**
+  String get matrixUrgentNotImportant;
+
+  /// Eisenhower quadrant IV.
+  ///
+  /// In en, this message translates to:
+  /// **'Not urgent and not important'**
+  String get matrixNotUrgentNotImportant;
+
+  /// Expands a quadrant that holds more tasks than fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get matrixShowMore;
+
+  /// Focus screen, Pomodoro tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomo'**
+  String get focusPomodoro;
+
+  /// Focus screen, stopwatch tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopwatch'**
+  String get focusStopwatch;
+
+  /// Focus screen, link that picks the task of the session.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay focused'**
+  String get focusStayFocused;
+
+  /// Focus screen, main button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get focusStart;
+
+  /// Focus screen, main button while the timer runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// Focus screen, main button when paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// Focus screen, secondary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get focusReset;
+
+  /// Focus screen, sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a task'**
+  String get focusPickTask;
+
+  /// Focus screen, when the session has no task.
+  ///
+  /// In en, this message translates to:
+  /// **'No task selected'**
+  String get focusNoTask;
+
+  /// Focus screen, duration selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Session length'**
+  String get focusDuration;
+
+  /// Focus screen, a session length.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String focusMinutes(int count);
+
+  /// Focus screen, message shown when the timer reaches zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Session finished'**
+  String get focusCompleted;
 }
 
 class _AppLocalizationsDelegate

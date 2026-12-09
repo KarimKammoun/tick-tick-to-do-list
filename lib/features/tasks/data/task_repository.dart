@@ -24,6 +24,12 @@ abstract interface class TaskRepository {
   /// Tasks of a list in any status, done ones last.
   Stream<List<Task>> watchCompleted();
 
+  /// Every task that is not a sub-task and not deleted, open and done.
+  ///
+  /// Feeds the screens that classify globally rather than per list: the
+  /// calendar dots, the Eisenhower quadrants and the focus picker.
+  Stream<List<Task>> watchAllWithStatus();
+
   /// Watches a single task, so that an open detail page follows an edit.
   Stream<Task?> watchById(String id);
 
@@ -175,6 +181,14 @@ class DriftTaskRepository implements TaskRepository {
   Stream<List<Task>> watchCompleted() {
     return _watch(
       ($TasksTable row) => row.status.equals(TaskStatus.done.name),
+      includeDone: true,
+    );
+  }
+
+  @override
+  Stream<List<Task>> watchAllWithStatus() {
+    return _watch(
+      ($TasksTable row) => const Constant<bool>(true),
       includeDone: true,
     );
   }

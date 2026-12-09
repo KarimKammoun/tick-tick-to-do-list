@@ -68,10 +68,6 @@
   "@pageTasksTitle": {
     "description": "Title of the task page placeholder."
   },
-  "pageCalendarTitle": "Calendar",
-  "@pageCalendarTitle": {
-    "description": "Title of the calendar page placeholder."
-  },
   "pageMatrixTitle": "Matrix",
   "@pageMatrixTitle": {
     "description": "Title of the Eisenhower matrix page placeholder."
@@ -335,5 +331,98 @@
   "errorTitleRequired": "A title is required.",
   "@errorTitleRequired": {
     "description": "Validation message of the task form."
+  },
+  "calendarToday": "Today",
+  "@calendarToday": {
+    "description": "Card title of the calendar when the selected day is today."
+  },
+  "calendarThisWeek": "This week",
+  "@calendarThisWeek": {
+    "description": "Accessibility label of the week strip."
+  },
+  "calendarPreviousWeek": "Previous week",
+  "@calendarPreviousWeek": {
+    "description": "Arrow of the week strip."
+  },
+  "calendarNextWeek": "Next week",
+  "@calendarNextWeek": {
+    "description": "Arrow of the week strip."
+  },
+  "calendarNoTasks": "No task this day",
+  "@calendarNoTasks": {
+    "description": "Empty state of the calendar day card."
+  },
+  "matrixUrgentImportant": "Urgent and important",
+  "@matrixUrgentImportant": {
+    "description": "Eisenhower quadrant I."
+  },
+  "matrixNotUrgentImportant": "Not urgent but important",
+  "@matrixNotUrgentImportant": {
+    "description": "Eisenhower quadrant II."
+  },
+  "matrixUrgentNotImportant": "Urgent but not important",
+  "@matrixUrgentNotImportant": {
+    "description": "Eisenhower quadrant III."
+  },
+  "matrixNotUrgentNotImportant": "Not urgent and not important",
+  "@matrixNotUrgentNotImportant": {
+    "description": "Eisenhower quadrant IV."
+  },
+  "matrixShowMore": "Show more",
+  "@matrixShowMore": {
+    "description": "Expands a quadrant that holds more tasks than fit."
+  },
+  "focusPomodoro": "Pomo",
+  "@focusPomodoro": {
+    "description": "Focus screen, Pomodoro tab."
+  },
+  "focusStopwatch": "Stopwatch",
+  "@focusStopwatch": {
+    "description": "Focus screen, stopwatch tab."
+  },
+  "focusStayFocused": "Stay focused",
+  "@focusStayFocused": {
+    "description": "Focus screen, link that picks the task of the session."
+  },
+  "focusStart": "Start",
+  "@focusStart": {
+    "description": "Focus screen, main button."
+  },
+  "focusPause": "Pause",
+  "@focusPause": {
+    "description": "Focus screen, main button while the timer runs."
+  },
+  "focusResume": "Resume",
+  "@focusResume": {
+    "description": "Focus screen, main button when paused."
+  },
+  "focusReset": "Reset",
+  "@focusReset": {
+    "description": "Focus screen, secondary button."
+  },
+  "focusPickTask": "Pick a task",
+  "@focusPickTask": {
+    "description": "Focus screen, sheet title."
+  },
+  "focusNoTask": "No task selected",
+  "@focusNoTask": {
+    "description": "Focus screen, when the session has no task."
+  },
+  "focusDuration": "Session length",
+  "@focusDuration": {
+    "description": "Focus screen, duration selector."
+  },
+  "focusMinutes": "{count} min",
+  "@focusMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Focus screen, a session length."
+  },
+  "focusCompleted": "Session finished",
+  "@focusCompleted": {
+    "description": "Focus screen, message shown when the timer reaches zero."
   }
 }

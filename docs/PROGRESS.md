@@ -7,8 +7,8 @@
 | Étape | Contenu | Statut |
 |---|---|---|
 | 0 | Initialisation : projet Flutter, architecture, thèmes clair/sombre, coque responsive, base Drift, i18n fr/en/ar, CI | **Fait** (vérification manuelle Android/Windows en attente) |
-| 1 | Tâches (créer, modifier, cocher, supprimer), listes, dossiers, priorité, date | À faire |
-| 2 | Sous-tâches, tags, vues Today / Next 7 Days / Inbox, ajout rapide, sélecteur de date | À faire |
+| 1 | Tâches (créer, modifier, cocher, supprimer), listes, priorité, date | **Fait** (dossiers : écran à venir) |
+| 2 | Sous-tâches, tags, vues Today / Next 7 Days / Inbox, ajout rapide, sélecteur de date | **Partiel** : sous-tâches, vues, ajout rapide et sélecteur faits ; tags et ajout en langage naturel à faire |
 | 3 | Rappels, notifications locales, récurrence | À faire |
 | 4 | Compte Supabase et synchronisation | À faire |
 | 5 | Calendrier, Kanban, Matrice d'Eisenhower | À faire |
@@ -68,3 +68,22 @@
 - Dernière icône du rail PC (carré avec étoile).
 - Raccourci « lune » du sélecteur de date PC (ce soir ?).
 - Contenu exact de l'onglet « Plus » (⋯) sur Android.
+
+## Étape 1 (faite) — les écrans de tâches
+
+- **Formulaire** `TaskFormSheet` : titre, note, priorité, date + heure, liste ; création et édition partagent le même widget et la même validation.
+- **Sélecteur de date** `DatePickerSheet` (annexe B.3) : grille du mois (lundi → dimanche), jour choisi en pastille, ligne « Heure », action « Effacer ». L'onglet « Durée » et les lignes Rappel / Récurrence de la maquette sont *volontairement absents* : ils relèvent de l'étape 3 et seraient des contrôles morts.
+- **Liste** : tâches ouvertes et terminées en deux groupes, une carte par groupe, séparateurs, méta « date · liste · heure », retard en couleur d'alerte, états vides.
+- **Détail** : coche, priorité / date / liste, note, sous-tâches cochables avec ajout en ligne, dates de création et de modification, suppression.
+- **Barre latérale** : création de liste (`ListFormSheet`, nom + couleur parmi les 8 accents) et entrée « Nouvelle liste ».
+- **Données** : `watchInbox`, `watchDueToday`, `watchNext7Days`, `watchCompleted`, `watchById`, `watchOpenCounts`, toutes construites sur un helper unique pour que l'ordre des vues ne diverge pas.
+- **i18n** : 84 clés par langue, parité vérifiée par les tests, aucune clé morte.
+
+### Deux pièges rencontrés (et corrigés)
+
+1. **`AppColors` sans import** : quatre fichiers déclaraient `final AppColors colors = context.colors` sans importer `app_colors.dart`. Le code ne compilait pas et *deux fichiers de test ne se chargeaient plus* — d'où des messages « loading … [E] » qui ressemblent à des échecs de test alors que c'est une erreur de compilation.
+2. **Timer drift en attente** : la page de liste ouvre sa propre requête drift ; annulée au démontage de l'arbre, elle programme un timer que `flutter_test` signale après la fin du test. Les tests de coque épinglent désormais *tous* les flux de tâches : ils testent la coque, pas les données.
+
+### Workflow
+
+La CI remonte désormais format, analyse et tests en **annotations de check-run**, et un **bot de formatage** optionnel (`[format]` dans le message de commit) applique `dart format` avec le SDK du runner et pousse le résultat. C'était le seul moyen fiable de satisfaire `Check formatting` sans SDK local.

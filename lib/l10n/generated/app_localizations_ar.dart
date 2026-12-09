@@ -60,9 +60,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pageTasksTitle => 'المهام';
 
   @override
-  String get pageCalendarTitle => 'التقويم';
-
-  @override
   String get pageMatrixTitle => 'المصفوفة';
 
   @override
@@ -259,4 +256,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorTitleRequired => 'العنوان مطلوب.';
+
+  @override
+  String get calendarToday => 'اليوم';
+
+  @override
+  String get calendarThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get calendarPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get calendarNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get calendarNoTasks => 'لا مهام في هذا اليوم';
+
+  @override
+  String get matrixUrgentImportant => 'عاجل ومهم';
+
+  @override
+  String get matrixNotUrgentImportant => 'غير عاجل لكن مهم';
+
+  @override
+  String get matrixUrgentNotImportant => 'عاجل لكن غير مهم';
+
+  @override
+  String get matrixNotUrgentNotImportant => 'غير عاجل وغير مهم';
+
+  @override
+  String get matrixShowMore => 'عرض المزيد';
+
+  @override
+  String get focusPomodoro => 'بومودورو';
+
+  @override
+  String get focusStopwatch => 'ساعة إيقاف';
+
+  @override
+  String get focusStayFocused => 'ابق مركزًا';
+
+  @override
+  String get focusStart => 'بدء';
+
+  @override
+  String get focusPause => 'إيقاف مؤقت';
+
+  @override
+  String get focusResume => 'استئناف';
+
+  @override
+  String get focusReset => 'إعادة';
+
+  @override
+  String get focusPickTask => 'اختر مهمة';
+
+  @override
+  String get focusNoTask => 'لم يتم اختيار مهمة';
+
+  @override
+  String get focusDuration => 'مدة الجلسة';
+
+  @override
+  String focusMinutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get focusCompleted => 'انتهت الجلسة';
 }
