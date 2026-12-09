@@ -12,7 +12,7 @@
 | 3 | Rappels, notifications locales, récurrence | À faire |
 | 4 | Compte Supabase et synchronisation | À faire |
 | 5 | Calendrier, Kanban, Matrice d'Eisenhower | **Fait** sauf Timeline (phase 4) et drag-and-drop calendrier |
-| 6 | Pomodoro, habitudes, statistiques | **Partiel** : minuteur et chronomètre faits ; sessions enregistrées, habitudes et statistiques à faire |
+| 6 | Pomodoro, habitudes, statistiques | **Partiel** : minuteur, chronomètre et habitudes faits ; sessions enregistrées et statistiques à faire |
 | 7 | Widgets Android, Premium, finitions, publication | À faire |
 
 ## Étape 0 — ce qui est fait
@@ -102,7 +102,9 @@ Les trois écrans qui n'étaient qu'un `EmptyStateView` de 18 lignes.
 ### Reste à faire pour clore les étapes 5 et 6
 
 - Enregistrement des sessions de concentration et écran de statistiques.
-- Habitudes (étape 6 du cahier des charges).
+- Vue mensuelle colorée des habitudes (spec 5.10) : elle demande l'écran de
+  statistiques, aujourd'hui absent.
+- Rappels/notifications (étape 3), Supabase (étape 4), Kanban livré.
 - Timeline, glisser une tâche sur un jour du calendrier, vues semaine/année Premium.
 
 ## Où en est le dépôt (25 novembre)
@@ -123,3 +125,15 @@ Les trois écrans qui n'étaient qu'un `EmptyStateView` de 18 lignes.
   - les getters de `lib/l10n/generated/` sont édités à la main faute de SDK ; `flutter gen-l10n` en CI les écrase de toute façon, donc c'est sans risque mais il faut garder l'ordre et les commentaires.
   - un `IconButton` qui ouvre un menu popup puis une feuille doit passer par une **feuille** pour le menu : le contexte du popup est démonté dès sa fermeture.
   - `_Column` avait été converti en `StatelessWidget` alors qu'il lisait `ref` : erreur de compilation trouvée par l'analyseur, pas à la lecture.
+
+## Étape 6 (partie habitudes) — l'écran Habitude
+
+- **Base** : deux tables, `habits` et `habit_logs`, et une migration **1 → 2** qui les crée sans toucher aux lignes existantes. La fréquence est un **ensemble de bits de jours de semaine** dans `habits.weekdays` (bit 0 = lundi), donc une habitude quotidienne et une habitude bihebdomadaire passent par le même code. Un jour pointé est stocké en **date ISO** (`yyyy-mm-dd`), pas en horodatage : une habitude se pointe par jour calendaire, et un horodatage ferait glisser le jour au changement de fuseau.
+- **Séries** (`lib/features/habits/domain/habit_streak.dart`, aucune dépendance UI) : seuls les jours **dus** comptent (une habitude lundi/mercredi/vendredi garde sa série sur une semaine qui saute mardi), un jour encore ouvert ne casse pas la série du matin, le record survit à une interruption ultérieure, et un objectif quotidien supérieur à 1 exige ce nombre de pointages.
+- **Écran** (annexe B.4) : bande des **7 derniers jours finissant aujourd'hui** (aujourd'hui à droite), un anneau sous chaque jour indiquant la part du jour tenue, la bande étant un **pager** — glisser vers la gauche remonte le temps pour pointer un jour oublié. Une ligne par habitude due le jour choisi : couleur, nom, série, record quand il diffère, et une case qui se remplit jusqu'à l'objectif. État vide avec le réveil, « Vous avez une journée libre » et « Chaque petit effort compte ».
+- **Accès** : entrée « Habitudes » dans l'onglet Plus (comme l'annexe B.4), et **branche de coque** à part pour que la barre du bas suive.
+- **Pièges rencontrés** :
+  - `watchCounts` ne renvoie que les habitudes qui ont au moins un pointage : la bande indexait `counts[habit.id]!` et **plantait sur une habitude neuve**. Trouvé par un test d'écran, corrigé avec un test dédié.
+  - les **pluriels** ARB demandent la forme anglaise complète (`{count, plural, =1{…} other{…}}`) ; sinon `gen-l10n` ne génère qu'une méthode à un argument et la forme française casse.
+  - un `CircularProgressIndicator` **sans `value`** (indéterminé) anime sans fin et bloque `pumpAndSettle` : l'anneau des jours est piloté par une valeur 0..1.
+  - quatre clés ARB n'avaient aucun lecteur (`habitsHabit`, `habitsEmptyBody`, `commonDecrease`, `commonIncrease`) et ont été supprimées plutôt que livrées mortes.
