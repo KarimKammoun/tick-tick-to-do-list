@@ -226,12 +226,10 @@ class _WeekStrip extends StatelessWidget {
       ],
     );
   }
-
 }
 
 /// Local midnight of [value].
-DateTime _dayOf(DateTime value) =>
-    DateTime(value.year, value.month, value.day);
+DateTime _dayOf(DateTime value) => DateTime(value.year, value.month, value.day);
 
 /// True when the two values fall on the same calendar day.
 bool _sameDay(DateTime a, DateTime b) =>
@@ -287,9 +285,9 @@ class _DayCard extends StatelessWidget {
               ),
               child: Text(
                 context.l10n.calendarNoTasks,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colors.textSecondary,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.textSecondary),
               ),
             )
           else
@@ -336,9 +334,8 @@ class _CalendarRow extends ConsumerWidget {
                     TaskCheckbox(
                       isChecked: done,
                       priority: task.priority,
-                      onChanged: (_) => ref
-                          .read(taskActionsProvider.notifier)
-                          .toggle(task),
+                      onChanged: (_) =>
+                          ref.read(taskActionsProvider.notifier).toggle(task),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
@@ -350,9 +347,7 @@ class _CalendarRow extends ConsumerWidget {
                           color: done
                               ? colors.textSecondary
                               : colors.textPrimary,
-                          decoration: done
-                              ? TextDecoration.lineThrough
-                              : null,
+                          decoration: done ? TextDecoration.lineThrough : null,
                         ),
                       ),
                     ),

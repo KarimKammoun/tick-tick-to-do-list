@@ -89,9 +89,9 @@ class _FocusPageState extends ConsumerState<FocusPage> {
   }
 
   void _announceEnd() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.focusCompleted)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.focusCompleted)));
   }
 
   void _selectMode(FocusMode mode) {
@@ -148,8 +148,7 @@ class _FocusPageState extends ConsumerState<FocusPage> {
   }
 
   Future<void> _pickTask() async {
-    final List<Task> tasks =
-        ref.read(allTasksProvider).value ?? const <Task>[];
+    final List<Task> tasks = ref.read(allTasksProvider).value ?? const <Task>[];
     final String? picked = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: context.colors.surface,
@@ -400,9 +399,7 @@ class _Ring extends StatelessWidget {
             style: Theme.of(context).textTheme.displayMedium?.copyWith(
               fontWeight: FontWeight.w300,
               color: colors.textPrimary,
-              fontFeatures: const <FontFeature>[
-                FontFeature.tabularFigures(),
-              ],
+              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             ),
           ),
         ],

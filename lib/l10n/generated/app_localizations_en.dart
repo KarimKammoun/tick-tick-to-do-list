@@ -60,9 +60,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageTasksTitle => 'Tasks';
 
   @override
-  String get pageCalendarTitle => 'Calendar';
-
-  @override
   String get pageMatrixTitle => 'Matrix';
 
   @override
@@ -259,4 +256,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorTitleRequired => 'A title is required.';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarThisWeek => 'This week';
+
+  @override
+  String get calendarPreviousWeek => 'Previous week';
+
+  @override
+  String get calendarNextWeek => 'Next week';
+
+  @override
+  String get calendarNoTasks => 'No task this day';
+
+  @override
+  String get matrixUrgentImportant => 'Urgent and important';
+
+  @override
+  String get matrixNotUrgentImportant => 'Not urgent but important';
+
+  @override
+  String get matrixUrgentNotImportant => 'Urgent but not important';
+
+  @override
+  String get matrixNotUrgentNotImportant => 'Not urgent and not important';
+
+  @override
+  String get matrixShowMore => 'Show more';
+
+  @override
+  String get focusPomodoro => 'Pomo';
+
+  @override
+  String get focusStopwatch => 'Stopwatch';
+
+  @override
+  String get focusStayFocused => 'Stay focused';
+
+  @override
+  String get focusStart => 'Start';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusReset => 'Reset';
+
+  @override
+  String get focusPickTask => 'Pick a task';
+
+  @override
+  String get focusNoTask => 'No task selected';
+
+  @override
+  String get focusDuration => 'Session length';
+
+  @override
+  String focusMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get focusCompleted => 'Session finished';
 }
