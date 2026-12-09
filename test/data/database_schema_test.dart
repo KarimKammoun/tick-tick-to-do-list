@@ -51,6 +51,22 @@ void main() {
       );
     });
 
+    test('creates the focus session table of step 6', () async {
+      final List<String> tables = await tableNames(database);
+
+      expect(tables, contains('focus_sessions'));
+      expect(
+        await columnsOf(database, 'focus_sessions'),
+        containsAll(<String>[
+          'kind',
+          'task_id',
+          'started_at',
+          'ended_at',
+          'seconds',
+        ]),
+      );
+    });
+
     test('keeps the synchronisation columns on every table', () async {
       for (final String table in <String>[
         'folders',
@@ -60,6 +76,7 @@ void main() {
         'tags',
         'habits',
         'habit_logs',
+        'focus_sessions',
       ]) {
         final List<String> columns = await columnsOf(database, table);
         expect(columns, contains('id'), reason: '$table.id');

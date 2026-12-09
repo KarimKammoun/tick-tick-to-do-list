@@ -130,5 +130,16 @@
   "habitsPresetWeekend": "Le week-end",
   "habitsDailyGoal": "Objectif quotidien",
   "habitsStreakDays": "{count, plural, =1{1 jour d’affilée} other{{count} jours d’affilée}}",
-  "habitsBestDays": "{count, plural, =1{record 1 jour} other{record {count} jours}}"
+  "habitsBestDays": "{count, plural, =1{record 1 jour} other{record {count} jours}}",
+  "focusStats": "Statistiques",
+  "focusTodayPomos": "Pomos du jour",
+  "focusTodayDuration": "Durée de concentration du jour",
+  "focusTotalPomos": "Pomos au total",
+  "focusTotalDuration": "Durée totale de concentration",
+  "focusRecord": "Historique",
+  "focusRecordEmpty": "Aucune session enregistrée. Votre premier Pomodoro apparaîtra ici.",
+  "focusLast7Days": "7 derniers jours",
+  "focusPomoCount": "{count, plural, =1{1 pomodoro} other{{count} pomodoros}}",
+  "focusDurationShort": "{minutes} min",
+  "focusDurationHours": "{hours} h {minutes} min"
 }

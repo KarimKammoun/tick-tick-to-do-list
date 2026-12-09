@@ -27,6 +27,7 @@ part 'app_database.g.dart';
     TaskTags,
     Habits,
     HabitLogs,
+    FocusSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -44,9 +45,9 @@ class AppDatabase extends _$AppDatabase {
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 
-  /// Version 2 adds [Habits] and [HabitLogs] (step 6).
+  /// Version 2 adds [Habits] and [HabitLogs], version 3 [FocusSessions].
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -57,6 +58,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await migrator.createTable(habits);
         await migrator.createTable(habitLogs);
+      }
+      // Version 3 adds the focus sessions (step 6, statistics).
+      if (from < 3) {
+        await migrator.createTable(focusSessions);
       }
     },
     beforeOpen: (OpeningDetails details) async {

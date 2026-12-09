@@ -12,7 +12,7 @@
 | 3 | Rappels, notifications locales, récurrence | À faire |
 | 4 | Compte Supabase et synchronisation | À faire |
 | 5 | Calendrier, Kanban, Matrice d'Eisenhower | **Fait** sauf Timeline (phase 4) et drag-and-drop calendrier |
-| 6 | Pomodoro, habitudes, statistiques | **Partiel** : minuteur, chronomètre et habitudes faits ; sessions enregistrées et statistiques à faire |
+| 6 | Pomodoro, habitudes, statistiques | **Fait** : minuteur, chronomètre, sessions enregistrées, écran de statistiques, habitudes |
 | 7 | Widgets Android, Premium, finitions, publication | À faire |
 
 ## Étape 0 — ce qui est fait
@@ -137,3 +137,18 @@ Les trois écrans qui n'étaient qu'un `EmptyStateView` de 18 lignes.
   - les **pluriels** ARB demandent la forme anglaise complète (`{count, plural, =1{…} other{…}}`) ; sinon `gen-l10n` ne génère qu'une méthode à un argument et la forme française casse.
   - un `CircularProgressIndicator` **sans `value`** (indéterminé) anime sans fin et bloque `pumpAndSettle` : l'anneau des jours est piloté par une valeur 0..1.
   - quatre clés ARB n'avaient aucun lecteur (`habitsHabit`, `habitsEmptyBody`, `commonDecrease`, `commonIncrease`) et ont été supprimées plutôt que livrées mortes.
+
+## Étape 6 (partie statistiques) — sessions enregistrées et écran de statistiques
+
+- **Base** : table `focus_sessions` (`kind` = `pomodoro` | `stopwatch`, `task_id` en `onDelete: setNull`, `started_at`, `ended_at`, `seconds`), migration **2 → 3**, `schemaVersion => 3`. Les colonnes de synchronisation sont les mêmes que partout (`SyncColumns`), donc l'étape 4 n'aura rien à ajouter.
+- **Enregistrement** : le minuteur écrit une ligne quand une session **se termine** — Pomodoro arrivé à zéro, chronomètre mis en pause, minuteur remis à zéro, longueur changée, ou écran quitté en pleine session (`dispose`). Une session de moins d'une minute est ignorée : c'est un clic de trop, pas une session.
+- **Pomodoro interrompu ≠ Pomodoro** : seule une session **arrivée au bout** compte comme `pomodoro` et alimente le compteur de pomodoros ; un Pomodoro arrêté en route est enregistré en `stopwatch`, donc il ajoute du temps de concentration sans gonfler le nombre de pomodoros. Cette règle n'est pas dans la maquette, elle est déduite du sens des cartes (« Today's Pomos » = pomodoros terminés).
+- **Écran** (annexe C.10) : quatre cartes (pomodoros du jour, durée du jour, pomodoros au total, durée totale), un histogramme des **7 derniers jours** (aujourd'hui en couleur d'accent, les autres en gris) puis l'**historique groupé par date** avec, par session, sa plage horaire, le titre de la tâche et sa durée. Deux colonnes au-delà de 1000 px, empilé en dessous ; état vide quand rien n'a encore été enregistré.
+- **Accès** : bouton dans la barre d'onglets de l'écran Concentration (`Icons.donut_large`), route `/focus/stats` **imbriquée** sous `/focus` pour que la barre du bas garde l'onglet Concentration actif.
+- **Écart assumé avec la maquette** : le `+` de C.10 crée une session **manuelle**. Il n'est pas implémenté : une session est une mesure, l'inventer à la main fausserait les statistiques, et le cahier des charges ne décrit pas de formulaire de session. À décider si l'utilisateur le veut.
+- **Titres de tâche** : l'historique fait une jointure externe sur `tasks` pour afficher le titre courant ; une session dont la tâche est supprimée reste affichée, sans titre (`onDelete: setNull`).
+- **Pièges rencontrés** :
+  - la jointure Drift ne permet pas de filtrer `deleted_at` dans le `where` du `JoinedSelectStatement` de la même façon qu'un `select` simple : le filtre des lignes supprimées se fait donc à la lecture (`deletedAt == null`), ce qui laisse la ligne en base pour la synchronisation de l'étape 4.
+  - `ref.read` est **interdit** dans `dispose` : le dépôt est lu une fois dans `initState`.
+  - le bouton « Reset » n'apparaissait qu'avec une longueur différente de 25 min : il apparaît maintenant dès que la session a bougé, et la longueur est toujours réglable avant un Pomodoro.
+  - après un Pomodoro terminé, l'anneau restait à zéro et un nouvel appui sur « Start » aurait terminé une session d'une seconde : la longueur est restaurée au démarrage.

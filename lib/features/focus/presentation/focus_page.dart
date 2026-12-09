@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/localization/localization_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -11,6 +13,8 @@ import '../../../shared/presentation/widgets/page_scaffold.dart';
 import '../../tasks/data/task_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/presentation/widgets/task_form_sheet.dart';
+import '../data/focus_providers.dart';
+import '../data/focus_session_repository.dart';
 
 /// The two modes of Annexe A.8.
 enum FocusMode { pomodoro, stopwatch }
@@ -19,13 +23,20 @@ enum FocusMode { pomodoro, stopwatch }
 /// time in large light digits and a pill button; a stopwatch tab.
 ///
 /// The session runs on a one-second periodic timer, which is cancelled when the
-/// screen is left, so nothing keeps running in the background. Persisting the
-/// sessions and the statistics screen are step 6 in the specification.
+/// screen is left, so nothing keeps running in the background.
+///
+/// Every session that lasted at least a minute is written to `focus_sessions`
+/// when it ends: after a finished Pomodoro, when the stopwatch is stopped, and
+/// when the screen is left with the timer running. Those rows feed the
+/// statistics screen of Annexe C.10.
 class FocusPage extends ConsumerStatefulWidget {
   const FocusPage({super.key});
 
   /// Default Pomodoro length, 25 minutes like the specification says.
   static const Duration defaultPomodoro = Duration(minutes: 25);
+
+  /// A shorter run is not recorded: it is a misclick, not a session.
+  static const int _minimumSessionSeconds = 60;
 
   @override
   ConsumerState<FocusPage> createState() => _FocusPageState();
@@ -40,51 +51,110 @@ class _FocusPageState extends ConsumerState<FocusPage> {
   bool _isRunning = false;
   String? _taskId;
 
+  /// Start of the run in progress, and the seconds already focused before the
+  /// current run when the timer was paused and resumed.
+  DateTime? _runStartedAt;
+  int _focusedSeconds = 0;
+
+  /// Read once: `dispose` writes the last session, and reading a provider from
+  /// a disposing widget is not allowed.
+  FocusSessionRepository? _sessions;
+
   bool get _isPomodoro => _mode == FocusMode.pomodoro;
+
+  @override
+  void initState() {
+    super.initState();
+    _sessions = ref.read(focusSessionRepositoryProvider);
+  }
 
   @override
   void dispose() {
     _ticker?.cancel();
+    // A session cut short by leaving the screen is still a session: it is
+    // written before the repository provider goes away.
+    _finishSession();
     super.dispose();
   }
 
   void _start() {
     _ticker?.cancel();
+    // A finished Pomodoro left the ring at zero: starting again means a fresh
+    // one, not a session that would end on its first second.
+    if (_isPomodoro && _remaining == Duration.zero) {
+      setState(() => _remaining = _pomodoroLength);
+    }
+    _runStartedAt ??= DateTime.now();
     setState(() => _isRunning = true);
     _ticker = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
       if (!mounted) {
         timer.cancel();
         return;
       }
+      final bool finished = _isPomodoro && _remaining.inSeconds <= 1;
       setState(() {
-        if (_isPomodoro) {
-          if (_remaining.inSeconds <= 1) {
-            _remaining = Duration.zero;
-            _isRunning = false;
-            timer.cancel();
-            _announceEnd();
-          } else {
-            _remaining -= const Duration(seconds: 1);
-          }
-        } else {
+        _focusedSeconds += 1;
+        if (!_isPomodoro) {
           _elapsed += const Duration(seconds: 1);
+        } else if (finished) {
+          _remaining = Duration.zero;
+          _isRunning = false;
+        } else {
+          _remaining -= const Duration(seconds: 1);
         }
       });
+      if (finished) {
+        timer.cancel();
+        _finishSession();
+        _announceEnd();
+      }
     });
   }
 
+  /// Stops the stopwatch: its run is a session of its own, so it is recorded
+  /// right away instead of waiting for the screen to be left.
   void _pause() {
     _ticker?.cancel();
+    if (!_isPomodoro) {
+      _finishSession();
+    }
     setState(() => _isRunning = false);
   }
 
   void _reset() {
     _ticker?.cancel();
+    _finishSession();
     setState(() {
       _isRunning = false;
       _remaining = _pomodoroLength;
       _elapsed = Duration.zero;
     });
+  }
+
+  /// Writes the run that just ended to `focus_sessions`, if it was long enough
+  /// to mean anything.
+  ///
+  /// Only a Pomodoro that reached its end is recorded as a `pomodoro`; one that
+  /// was stopped early — reset, mode change, screen left — still counts as
+  /// focused time but must not add to the Pomodoro count of the statistics.
+  void _finishSession() {
+    final DateTime? startedAt = _runStartedAt;
+    final int seconds = _focusedSeconds;
+    final bool completed = _isPomodoro && _remaining == Duration.zero;
+    _runStartedAt = null;
+    _focusedSeconds = 0;
+    if (startedAt == null || seconds < _minimumSessionSeconds) {
+      return;
+    }
+    unawaited(
+      _sessions?.add(
+        kind: completed ? 'pomodoro' : 'stopwatch',
+        startedAt: startedAt,
+        endedAt: DateTime.now(),
+        seconds: seconds,
+        taskId: _taskId,
+      ),
+    );
   }
 
   void _announceEnd() {
@@ -138,12 +208,15 @@ class _FocusPageState extends ConsumerState<FocusPage> {
     if (minutes == null || !mounted) {
       return;
     }
+    _ticker?.cancel();
+    // A shorter length replaces the session in progress, so what was focused
+    // so far is recorded first.
+    _finishSession();
     setState(() {
       _pomodoroLength = Duration(minutes: minutes);
       _remaining = _pomodoroLength;
       _isRunning = false;
     });
-    _ticker?.cancel();
   }
 
   Future<void> _pickTask() async {
@@ -240,13 +313,14 @@ class _FocusPageState extends ConsumerState<FocusPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                if (!_isPomodoro || _pomodoroLength.inMinutes != 25)
+                // Reset only makes sense once there is something to reset; the
+                // length stays adjustable before every Pomodoro, the default
+                // one included.
+                if (!_isRunning && _hasProgress)
                   TextButton(
-                    onPressed: _isRunning ? null : _reset,
+                    onPressed: _reset,
                     child: Text(l10n.focusReset),
                   ),
-                if (!_isPomodoro || _pomodoroLength.inMinutes != 25)
-                  const SizedBox(width: AppSpacing.sm),
                 if (_isPomodoro && !_isRunning)
                   TextButton(
                     onPressed: _pickDuration,
@@ -271,6 +345,12 @@ class _FocusPageState extends ConsumerState<FocusPage> {
       ),
     );
   }
+
+  /// Whether the session in progress already moved away from its starting
+  /// point, which is what makes the Reset button worth showing.
+  bool get _hasProgress => _isPomodoro
+      ? _remaining != _pomodoroLength
+      : _elapsed > Duration.zero;
 
   /// "Start" before the first run, "Resume" once the session has been started
   /// and paused, "Pause" while it runs.
@@ -358,6 +438,11 @@ class _ModeTabs extends StatelessWidget {
             ),
           ),
         const Spacer(),
+        IconButton(
+          onPressed: () => context.go(AppRoutes.focusStats),
+          icon: const Icon(Icons.donut_large),
+          tooltip: context.l10n.focusStats,
+        ),
         IconButton(
           onPressed: () => TaskFormSheet.show(context),
           icon: const Icon(Icons.add),

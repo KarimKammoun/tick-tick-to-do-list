@@ -419,4 +419,51 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+  @override
+  String get focusStats => 'Statistics';
+
+  @override
+  String get focusTodayPomos => 'Today\'s Pomos';
+
+  @override
+  String get focusTodayDuration => 'Today\'s focus duration';
+
+  @override
+  String get focusTotalPomos => 'Total Pomos';
+
+  @override
+  String get focusTotalDuration => 'Total focus duration';
+
+  @override
+  String get focusRecord => 'Focus record';
+
+  @override
+  String get focusRecordEmpty => 'No session recorded yet. Your first Pomodoro will show up here.';
+
+  @override
+  String get focusLast7Days => 'Last 7 days';
+
+  @override
+  String focusPomoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      cases: <String, String>{
+        '=1': '1 Pomodoro',
+        'other': '$count Pomodoros',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String focusDurationShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String focusDurationHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
 }
