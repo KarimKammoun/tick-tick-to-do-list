@@ -39,6 +39,12 @@ final StreamProvider<List<Task>> completedTasksProvider =
       (Ref ref) => ref.watch(taskRepositoryProvider).watchCompleted(),
     );
 
+/// Every task, open and done: the calendar, the matrix and the focus picker
+/// classify globally, not per list.
+final StreamProvider<List<Task>> allTasksProvider = StreamProvider<List<Task>>(
+  (Ref ref) => ref.watch(taskRepositoryProvider).watchAllWithStatus(),
+);
+
 /// Number of open tasks per list (`null` = Inbox), used by the sidebar badges.
 final StreamProvider<Map<String?, int>> openTaskCountsProvider =
     StreamProvider<Map<String?, int>>(

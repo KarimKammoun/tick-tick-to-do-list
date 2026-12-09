@@ -90,6 +90,9 @@ void main() {
         tasksByListProvider.overrideWith(
           (Ref ref, String? listId) => Stream<List<Task>>.value(const <Task>[]),
         ),
+        allTasksProvider.overrideWith(
+          (Ref ref) => Stream<List<Task>>.value(const <Task>[]),
+        ),
         listsProvider.overrideWith(
           (Ref ref) => Stream<List<TaskList>>.value(const <TaskList>[]),
         ),
