@@ -130,6 +130,22 @@ jobs:
               done
           exit 0
 
+      # Temporary: the analyzer block is not turned into annotations, so the
+      # diagnostics are posted on the pull request while a feature lands.
+      - name: Publish the analyzer output
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo '### Analyzer'
+            echo '```'
+            dart analyze 2>&1 | head -40
+            echo '```'
+          } > /tmp/report.md
+          gh pr comment "${{ github.event.number }}" --body-file /tmp/report.md \
+            || echo 'could not comment'
+
       - name: Test
         if: always()
         run: |
