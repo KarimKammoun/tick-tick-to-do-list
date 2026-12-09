@@ -369,5 +369,7 @@ String formatFocusDuration(BuildContext context, int seconds) {
   if (minutes < 60) {
     return l10n.focusDurationShort(minutes);
   }
-  return l10n.focusDurationHours(minutes ~/ 60, minutes % 60);
+  // `gen-l10n` orders the positional parameters alphabetically, whatever the
+  // order of the placeholders in the ARB: (minutes, hours).
+  return l10n.focusDurationHours(minutes % 60, minutes ~/ 60);
 }

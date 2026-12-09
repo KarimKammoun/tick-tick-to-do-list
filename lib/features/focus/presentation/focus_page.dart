@@ -35,14 +35,14 @@ class FocusPage extends ConsumerStatefulWidget {
   /// Default Pomodoro length, 25 minutes like the specification says.
   static const Duration defaultPomodoro = Duration(minutes: 25);
 
-  /// A shorter run is not recorded: it is a misclick, not a session.
-  static const int _minimumSessionSeconds = 60;
-
   @override
   ConsumerState<FocusPage> createState() => _FocusPageState();
 }
 
 class _FocusPageState extends ConsumerState<FocusPage> {
+  /// A shorter run is not recorded: it is a misclick, not a session.
+  static const int _minimumSessionSeconds = 60;
+
   FocusMode _mode = FocusMode.pomodoro;
   Duration _pomodoroLength = FocusPage.defaultPomodoro;
   Duration _remaining = FocusPage.defaultPomodoro;

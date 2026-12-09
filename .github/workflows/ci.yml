@@ -110,25 +110,6 @@ jobs:
             exit 1
           fi
 
-      # TEMPORARY diagnostic probe — remove once the failure is understood.
-      - name: Probe diagnostics
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          {
-            echo '### analyze'
-            dart analyze 2>&1 | grep -E ' - (error|warning|info) - ' | head -40
-            echo '### tests'
-            flutter test test/features/focus_page_test.dart \
-              test/features/focus_stats_page_test.dart 2>&1 \
-              | grep -E 'Error|error|Expected|Actual|\+[0-9]+ -[0-9]+' | head -60
-          } > /tmp/probe.txt 2>&1 || true
-          head -c 60000 /tmp/probe.txt > /tmp/probe-trunc.txt
-          gh api -X POST repos/${{ github.repository }}/issues/1/comments \
-            -f body="$(cat /tmp/probe-trunc.txt)" || true
-          cat /tmp/probe.txt | head -80
-
       - name: Analyze
         if: always()
         run: timeout 300 flutter analyze
