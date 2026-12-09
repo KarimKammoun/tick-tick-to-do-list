@@ -31,6 +31,26 @@ void main() {
       );
     });
 
+    test('creates the habit tables of step 6', () async {
+      final List<String> tables = await tableNames(database);
+
+      expect(tables, containsAll(<String>['habits', 'habit_logs']));
+      expect(
+        await columnsOf(database, 'habits'),
+        containsAll(<String>[
+          'name',
+          'color',
+          'weekdays',
+          'daily_goal',
+          'is_archived',
+        ]),
+      );
+      expect(
+        await columnsOf(database, 'habit_logs'),
+        containsAll(<String>['habit_id', 'day', 'count']),
+      );
+    });
+
     test('keeps the synchronisation columns on every table', () async {
       for (final String table in <String>[
         'folders',
@@ -38,6 +58,8 @@ void main() {
         'sections',
         'tasks',
         'tags',
+        'habits',
+        'habit_logs',
       ]) {
         final List<String> columns = await columnsOf(database, table);
         expect(columns, contains('id'), reason: '$table.id');

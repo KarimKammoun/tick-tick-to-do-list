@@ -472,5 +472,71 @@
   "viewBoard": "Board",
   "@viewBoard": {
     "description": "View switcher, Kanban mode."
+  },
+  "habitsTitle": "Habits",
+  "@habitsTitle": {
+    "description": "Title of the habit screen."
+  },
+  "habitsAdd": "Add a habit",
+  "@habitsAdd": {
+    "description": "Button that creates a habit."
+  },
+  "habitsEdit": "Edit habit",
+  "@habitsEdit": {
+    "description": "Title of the habit form when editing."
+  },
+  "habitsFreeDay": "You have a day off",
+  "@habitsFreeDay": {
+    "description": "Empty state title of Annexe B.4 when no habit is due today."
+  },
+  "habitsFreeDaySubtitle": "Every little bit counts",
+  "@habitsFreeDaySubtitle": {
+    "description": "Empty state subtitle of Annexe B.4."
+  },
+  "habitsNameLabel": "Habit name",
+  "@habitsNameLabel": {
+    "description": "Field of the habit form."
+  },
+  "habitsNameRequired": "A name is required.",
+  "@habitsNameRequired": {
+    "description": "Validation message of the habit form."
+  },
+  "habitsFrequency": "Repeat on",
+  "@habitsFrequency": {
+    "description": "Label of the weekday row of the habit form."
+  },
+  "habitsPresetEveryDay": "Every day",
+  "@habitsPresetEveryDay": {
+    "description": "Habit frequency preset."
+  },
+  "habitsPresetWeekdays": "Weekdays",
+  "@habitsPresetWeekdays": {
+    "description": "Habit frequency preset."
+  },
+  "habitsPresetWeekend": "Weekend",
+  "@habitsPresetWeekend": {
+    "description": "Habit frequency preset."
+  },
+  "habitsDailyGoal": "Daily goal",
+  "@habitsDailyGoal": {
+    "description": "Label of the daily goal stepper."
+  },
+  "habitsStreakDays": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "@habitsStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Current streak of a habit."
+  },
+  "habitsBestDays": "{count, plural, =1{best 1 day} other{best {count} days}}",
+  "@habitsBestDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Best streak of a habit."
   }
 }

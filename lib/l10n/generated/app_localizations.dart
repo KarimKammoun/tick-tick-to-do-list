@@ -724,6 +724,90 @@ abstract class AppLocalizations {
   /// **'{count} min'**
   String focusMinutes(int count);
 
+  /// Title of the habit screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// Button that creates a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a habit'**
+  String get habitsAdd;
+
+  /// Title of the habit form when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get habitsEdit;
+
+  /// Empty state title of Annexe B.4 when no habit is due today.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a day off'**
+  String get habitsFreeDay;
+
+  /// Empty state subtitle of Annexe B.4.
+  ///
+  /// In en, this message translates to:
+  /// **'Every little bit counts'**
+  String get habitsFreeDaySubtitle;
+
+  /// Field of the habit form.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitsNameLabel;
+
+  /// Validation message of the habit form.
+  ///
+  /// In en, this message translates to:
+  /// **'A name is required.'**
+  String get habitsNameRequired;
+
+  /// Label of the weekday row of the habit form.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat on'**
+  String get habitsFrequency;
+
+  /// Habit frequency preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get habitsPresetEveryDay;
+
+  /// Habit frequency preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get habitsPresetWeekdays;
+
+  /// Habit frequency preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get habitsPresetWeekend;
+
+  /// Label of the daily goal stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get habitsDailyGoal;
+
+  /// Current streak of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
+  String habitsStreakDays(int count);
+
+  /// Best streak of a habit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{best 1 day} other{best {count} days}}'**
+  String habitsBestDays(int count);
+
   /// Focus screen, message shown when the timer reaches zero.
   ///
   /// In en, this message translates to:

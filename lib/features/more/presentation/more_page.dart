@@ -12,8 +12,8 @@ import '../../../shared/presentation/widgets/page_scaffold.dart';
 enum MorePageTitle { more, profile }
 
 /// Secondary menu ("Plus") of the mobile bottom bar: entries that do not fit in
-/// the bar itself. The settings screen is already reachable here; habits,
-/// statistics and widgets arrive in steps 6 and 7.
+/// the bar itself. Settings and habits are reachable here; statistics and the
+/// widgets arrive in step 7.
 class MorePage extends StatelessWidget {
   const MorePage({this.titleKey = MorePageTitle.more, super.key});
 
@@ -46,6 +46,13 @@ class MorePage extends StatelessWidget {
                     title: Text(l10n.navSettings),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.go(AppRoutes.settings),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.repeat),
+                    title: Text(l10n.habitsTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go(AppRoutes.habits),
                   ),
                   const Divider(height: 1),
                   ListTile(

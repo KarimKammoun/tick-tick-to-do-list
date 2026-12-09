@@ -361,4 +361,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewBoard => 'Board';
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsAdd => 'Add a habit';
+
+  @override
+  String get habitsEdit => 'Edit habit';
+
+  @override
+  String get habitsFreeDay => 'You have a day off';
+
+  @override
+  String get habitsFreeDaySubtitle => 'Every little bit counts';
+
+  @override
+  String get habitsNameLabel => 'Habit name';
+
+  @override
+  String get habitsNameRequired => 'A name is required.';
+
+  @override
+  String get habitsFrequency => 'Repeat on';
+
+  @override
+  String get habitsPresetEveryDay => 'Every day';
+
+  @override
+  String get habitsPresetWeekdays => 'Weekdays';
+
+  @override
+  String get habitsPresetWeekend => 'Weekend';
+
+  @override
+  String get habitsDailyGoal => 'Daily goal';
+
+  @override
+  String habitsStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      cases: <String, String>{
+        '=1': '1 day in a row',
+        'other': '$count days in a row',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsBestDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      cases: <String, String>{
+        '=1': 'best 1 day',
+        'other': 'best $count days',
+      },
+    );
+    return '$_temp0';
+  }
 }

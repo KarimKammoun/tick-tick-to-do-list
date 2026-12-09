@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/calendar/presentation/calendar_page.dart';
 import '../features/focus/presentation/focus_page.dart';
+import '../features/habits/presentation/habits_page.dart';
 import '../features/matrix/presentation/matrix_page.dart';
 import '../features/more/presentation/more_page.dart';
 import '../features/settings/presentation/settings_page.dart';
@@ -23,6 +24,7 @@ abstract final class AppRoutes {
   static const String calendar = '/calendar';
   static const String matrix = '/matrix';
   static const String focus = '/focus';
+  static const String habits = '/habits';
   static const String more = '/more';
   static const String settings = '/settings';
   static const String profile = '/profile';
@@ -124,6 +126,15 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
                 path: AppRoutes.matrix,
                 builder: (BuildContext context, GoRouterState state) =>
                     const MatrixPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.habits,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const HabitsPage(),
               ),
             ],
           ),

@@ -361,4 +361,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get viewBoard => 'Tableau';
+  @override
+  String get habitsTitle => 'Habitudes';
+
+  @override
+  String get habitsAdd => 'Ajouter une habitude';
+
+  @override
+  String get habitsEdit => 'Modifier l\'habitude';
+
+  @override
+  String get habitsFreeDay => 'Vous avez une journée libre';
+
+  @override
+  String get habitsFreeDaySubtitle => 'Chaque petit effort compte';
+
+  @override
+  String get habitsNameLabel => 'Nom de l\'habitude';
+
+  @override
+  String get habitsNameRequired => 'Un nom est requis.';
+
+  @override
+  String get habitsFrequency => 'Répéter les';
+
+  @override
+  String get habitsPresetEveryDay => 'Tous les jours';
+
+  @override
+  String get habitsPresetWeekdays => 'En semaine';
+
+  @override
+  String get habitsPresetWeekend => 'Le week-end';
+
+  @override
+  String get habitsDailyGoal => 'Objectif quotidien';
+
+  @override
+  String habitsStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      cases: <String, String>{
+        '=1': '1 jour d’affilée',
+        'other': '$count jours d’affilée',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsBestDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      cases: <String, String>{
+        '=1': 'record 1 jour',
+        'other': 'record $count jours',
+      },
+    );
+    return '$_temp0';
+  }
 }

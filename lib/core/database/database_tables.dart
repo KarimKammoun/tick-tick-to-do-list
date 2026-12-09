@@ -167,3 +167,54 @@ class TaskTags extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{taskId, tagId};
 }
+
+/// A habit the user wants to keep (spec 5.10: name, icon, colour, frequency,
+/// daily goal, reminder).
+///
+/// The frequency is stored as a bit set of weekdays in [recurrenceRule] — the
+/// same "which days does this repeat on" question the tasks ask — so a habit due
+/// every day and one due twice a week go through the same code.
+@DataClassName('HabitRow')
+class Habits extends Table with SyncColumns {
+  TextColumn get userId => text().nullable()();
+  TextColumn get name => text().withLength(min: 1, max: 200)();
+
+  /// Icon name of the habit, kept as a string like the lists do.
+  TextColumn get icon => text().withDefault(const Constant<String>('check'))();
+
+  /// ARGB colour, like `lists.color`.
+  IntColumn get color => integer()();
+
+  /// Number of times the habit should be ticked on a day it is due.
+  IntColumn get dailyGoal => integer().withDefault(const Constant<int>(1))();
+
+  /// Bit set of the weekdays the habit is due, see [HabitSchedule].
+  IntColumn get weekdays => integer().withDefault(const Constant<int>(127))();
+
+  BoolColumn get isArchived =>
+      boolean().withDefault(const Constant<bool>(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// One day of one habit (`habit_logs`): how many times it was ticked, and
+/// whether that met the goal.
+///
+/// The day is stored as a plain ISO date (`yyyy-mm-dd`) rather than a timestamp:
+/// a habit is ticked per calendar day, and storing the day as a date keeps the
+/// local day from moving when the time zone changes.
+@DataClassName('HabitLogRow')
+class HabitLogs extends Table with SyncColumns {
+  TextColumn get habitId =>
+      text().references(Habits, #id, onDelete: KeyAction.cascade)();
+
+  /// Local calendar day, `yyyy-MM-dd`.
+  TextColumn get day => text().withLength(min: 10, max: 10)();
+
+  /// How many times the habit was ticked that day.
+  IntColumn get count => integer().withDefault(const Constant<int>(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
