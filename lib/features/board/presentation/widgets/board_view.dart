@@ -12,7 +12,6 @@ import '../../../../shared/presentation/widgets/page_scaffold.dart';
 import '../../../../shared/presentation/widgets/task_checkbox.dart';
 import '../../../sections/data/section_providers.dart';
 import '../../../sections/domain/task_section.dart';
-import '../../../tasks/data/task_providers.dart';
 import '../../../tasks/domain/task.dart';
 import '../../../tasks/domain/task_priority.dart';
 import '../../../tasks/domain/task_status.dart';
