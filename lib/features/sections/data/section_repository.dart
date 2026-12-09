@@ -40,8 +40,9 @@ class DriftSectionRepository implements SectionRepository {
         ($SectionsTable row) => OrderingTerm.asc(row.name),
       ]);
     return query.watch().map(
-      (List<SectionRow> rows) =>
-          rows.map(TaskSection.fromRow).toList(growable: false),
+      (List<SectionRow> rows) => <TaskSection>[
+        for (final SectionRow row in rows) TaskSection.fromRow(row),
+      ],
     );
   }
 
@@ -140,7 +141,7 @@ class DriftSectionRepository implements SectionRepository {
     // pointing at a column no board shows any more.
     await (_db.update(_db.tasks)
           ..where(($TasksTable row) => row.sectionId.equals(id)))
-        .write(const TasksCompanion(sectionId: Value<String?>(null)));
+        .write(TasksCompanion(sectionId: Value<String?>(null)));
     await (_db.update(
       _db.sections,
     )..where(($SectionsTable row) => row.id.equals(id))).write(

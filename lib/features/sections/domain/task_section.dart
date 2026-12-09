@@ -1,3 +1,5 @@
+import '../../../core/database/app_database.dart';
+
 /// Domain model of a Kanban column (spec section 4: `sections`).
 ///
 /// A section belongs to one list; every task can point at it through

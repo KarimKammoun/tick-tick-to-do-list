@@ -438,7 +438,7 @@ class _Header extends ConsumerWidget {
         ),
         if (canEdit)
           IconButton(
-            onPressed: () => _openMenu(context),
+            onPressed: () => _openMenu(context, ref),
             icon: Icon(
               Icons.more_horiz,
               size: AppSizes.iconSmall,
@@ -454,7 +454,7 @@ class _Header extends ConsumerWidget {
   /// Column menu as a bottom sheet rather than a popup: the sheet is its own
   /// route, so the actions it launches (rename, delete confirmation) still have
   /// a mounted context while the menu is closing.
-  Future<void> _openMenu(BuildContext context) async {
+  Future<void> _openMenu(BuildContext context, WidgetRef ref) async {
     final _SectionAction? action = await AppBottomSheet.show<_SectionAction>(
       context,
       builder: (BuildContext sheetContext) => SafeArea(
