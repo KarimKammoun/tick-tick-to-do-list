@@ -346,8 +346,10 @@ class _FocusPageState extends ConsumerState<FocusPage> {
   /// Whether the session in progress already moved away from its starting
   /// point, which is what makes the Reset button worth showing. A finished
   /// Pomodoro is back at rest, so it neither shows Reset nor says "Resume".
-  bool get _hasProgress =>
-      _isPomodoro ? _remaining != _pomodoroLength : _elapsed > Duration.zero;
+  bool get _hasProgress => _isPomodoro
+      // A finished Pomodoro sits at zero, which is rest, not progress.
+      ? _remaining != _pomodoroLength && _remaining > Duration.zero
+      : _elapsed > Duration.zero;
 
   /// "Start" before the first run, "Resume" once the session has been started
   /// and paused, "Pause" while it runs.

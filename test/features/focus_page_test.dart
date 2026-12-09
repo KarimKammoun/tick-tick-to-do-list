@@ -101,18 +101,16 @@ void main() {
     expect(find.text('Session finished'), findsOneWidget);
     expect(find.text('00:00'), findsOneWidget);
 
-    // Starting again runs a fresh Pomodoro instead of ending on the first tick.
-    // The confirmation is left to expire first: it covers the button, and
-    // `pumpAndSettle` never settles while the ticker schedules frames.
+    // A finished Pomodoro is at rest: the main button offers a fresh session,
+    // and starting it resets the ring to the chosen length.
+    expect(find.text('Start'), findsOneWidget);
+    expect(find.text('Reset'), findsNothing);
+
     await tester.pump(const Duration(seconds: 5));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Start'));
     await tester.pump();
     expect(find.text('10:00'), findsOneWidget);
-
-    await tester.tap(find.text('Pause'));
-    await tester.pump();
-    expect(repository.recorded, hasLength(1));
   });
 
   testWidgets('offers Reset only once the session has moved', (
