@@ -324,4 +324,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get focusCompleted => 'انتهت الجلسة';
+  @override
+  String get boardDefaultColumn => 'قائمة الانتظار';
+  @override
+  String get boardCompleted => 'مكتمل';
+
+  @override
+  String get boardAddSection => 'إضافة عمود';
+
+  @override
+  String get boardSectionName => 'اسم العمود';
+
+  @override
+  String get boardRenameSection => 'إعادة تسمية';
+
+  @override
+  String get boardMoveLeft => 'نقل إلى اليسار';
+
+  @override
+  String get boardMoveRight => 'نقل إلى اليمين';
+
+  @override
+  String get boardDeleteSection => 'حذف العمود';
+
+  @override
+  String get boardDeleteSectionBody => 'تعود مهام هذا العمود إلى العمود الأول.';
+
+  @override
+
+  String get boardEmpty => 'لا مهام في هذه اللوحة';
+
+  @override
+  String get viewList => 'قائمة';
+
+  @override
+  String get viewBoard => 'لوحة';
 }

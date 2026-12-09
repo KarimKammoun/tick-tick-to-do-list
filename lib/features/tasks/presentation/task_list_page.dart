@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/localization/localization_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme_extension.dart';
 import '../../../shared/presentation/widgets/add_task_button.dart';
 import '../../../shared/presentation/widgets/page_scaffold.dart';
 import '../../../shared/presentation/widgets/task_tile.dart';
+import '../../board/presentation/widgets/board_view.dart';
 import '../../lists/data/list_providers.dart';
 import '../../lists/domain/task_list.dart';
 import '../data/task_providers.dart';
@@ -24,7 +26,7 @@ import 'widgets/task_form_sheet.dart';
 ///
 /// The list of the current view is resolved first, then split in two groups:
 /// open tasks and completed ones, the latter collapsed under a small header.
-class TaskListPage extends ConsumerWidget {
+class TaskListPage extends ConsumerStatefulWidget {
   const TaskListPage({this.listId, this.smartView = SmartView.all, super.key});
 
   /// Identifier of the displayed list; `null` means the Inbox.
@@ -34,14 +36,38 @@ class TaskListPage extends ConsumerWidget {
   final SmartView smartView;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TaskListPage> createState() => _TaskListPageState();
+}
+
+class _TaskListPageState extends ConsumerState<TaskListPage> {
+  /// `null` until the user picks a view: the list's own default view (spec
+  /// 5.8) then decides, so a list created with a board default opens as a
+  /// board.
+  bool? _showBoard;
+
+  String? get listId => widget.listId;
+
+  SmartView get smartView => widget.smartView;
+
+  @override
+  Widget build(BuildContext context) {
     final AsyncValue<List<Task>> asyncTasks = _watchTasks(ref);
     final List<TaskList> lists =
         ref.watch(listsProvider).value ?? const <TaskList>[];
+    final TaskList? currentList = _currentList(lists);
+    final bool isBoard = _showBoard ?? _defaultsToBoard(currentList);
 
     return PageScaffold(
-      title: _title(context, ref, lists),
+      title: _title(context, lists),
       actions: <Widget>[
+        if (currentList != null)
+          IconButton(
+            onPressed: () => setState(() => _showBoard = !isBoard),
+            icon: Icon(
+              isBoard ? Icons.view_list_outlined : Icons.view_kanban_outlined,
+            ),
+            tooltip: isBoard ? context.l10n.viewList : context.l10n.viewBoard,
+          ),
         IconButton(
           onPressed: () => context.go(AppRoutes.settings),
           icon: const Icon(Icons.settings_outlined),
@@ -57,6 +83,13 @@ class TaskListPage extends ConsumerWidget {
         error: (Object error, StackTrace stack) =>
             EmptyStateView(message: context.l10n.errorGeneric),
         data: (List<Task> tasks) {
+          if (isBoard) {
+            return BoardView(
+              listId: listId,
+              tasks: tasks,
+              listColor: currentList?.color ?? context.colors.accentedColor,
+            );
+          }
           if (tasks.isEmpty) {
             return EmptyStateView(
               icon: Icons.playlist_add_check,
@@ -86,27 +119,33 @@ class TaskListPage extends ConsumerWidget {
     };
   }
 
-  String _title(BuildContext context, WidgetRef ref, List<TaskList> lists) {
-    return switch (smartView) {
-      SmartView.today => context.l10n.pageTodayTitle,
-      SmartView.next7Days => context.l10n.pageNext7DaysTitle,
-      SmartView.completed => context.l10n.pageCompletedTitle,
-      SmartView.inbox => context.l10n.pageInboxTitle,
-      SmartView.all => _listName(lists) ?? context.l10n.pageTasksTitle,
-    };
-  }
-
-  String? _listName(List<TaskList> lists) {
+  /// The list itself when the page shows one; the Inbox has no name of its own
+  /// and the smart views have their own titles.
+  TaskList? _currentList(List<TaskList> lists) {
     final String? wanted = listId;
     if (wanted == null) {
       return null;
     }
     for (final TaskList list in lists) {
       if (list.id == wanted) {
-        return list.name;
+        return list;
       }
     }
     return null;
+  }
+
+  static bool _defaultsToBoard(TaskList? list) {
+    return list != null && list.defaultView == ListDefaultView.kanban;
+  }
+
+  String _title(BuildContext context, List<TaskList> lists) {
+    return switch (smartView) {
+      SmartView.today => context.l10n.pageTodayTitle,
+      SmartView.next7Days => context.l10n.pageNext7DaysTitle,
+      SmartView.completed => context.l10n.pageCompletedTitle,
+      SmartView.inbox => context.l10n.pageInboxTitle,
+      SmartView.all => _currentList(lists)?.name ?? context.l10n.pageTasksTitle,
+    };
   }
 
   static Map<String, String> _namesById(List<TaskList> lists) {

@@ -324,4 +324,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusCompleted => 'Session finished';
+  @override
+  String get boardDefaultColumn => 'To do';
+  @override
+  String get boardCompleted => 'Completed';
+
+  @override
+  String get boardAddSection => 'Add a column';
+
+  @override
+  String get boardSectionName => 'Column name';
+
+  @override
+  String get boardRenameSection => 'Rename';
+
+  @override
+  String get boardMoveLeft => 'Move left';
+
+  @override
+  String get boardMoveRight => 'Move right';
+
+  @override
+  String get boardDeleteSection => 'Delete column';
+
+  @override
+  String get boardDeleteSectionBody => 'The tasks of this column move back to the first one.';
+
+  @override
+
+  String get boardEmpty => 'No task on this board';
+
+  @override
+  String get viewList => 'List';
+
+  @override
+  String get viewBoard => 'Board';
 }

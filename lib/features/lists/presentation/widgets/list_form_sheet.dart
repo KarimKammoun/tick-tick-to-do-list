@@ -7,12 +7,14 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
 import '../../data/list_providers.dart';
+import '../../data/list_repository.dart';
+import '../../domain/task_list.dart';
 
 /// Creates a list (Annexe A.4: the sidebar ends with a "new list" entry).
 ///
-/// Only the name and the colour are asked for; the icon keeps its default and
-/// the folders arrive with the folder screen, so asking for a parent folder
-/// here would be a dead control.
+/// Only the name, the colour and the default view are asked for; the icon keeps
+/// its default and the folders arrive with the folder screen, so asking for a
+/// parent folder here would be a dead control.
 class ListFormSheet extends ConsumerStatefulWidget {
   const ListFormSheet({super.key});
 
@@ -30,6 +32,7 @@ class ListFormSheet extends ConsumerStatefulWidget {
 class _ListFormSheetState extends ConsumerState<ListFormSheet> {
   final TextEditingController _name = TextEditingController();
   Color _color = AppColors.accentPalette.first;
+  ListDefaultView _view = ListDefaultView.list;
   bool _showError = false;
 
   @override
@@ -44,9 +47,15 @@ class _ListFormSheetState extends ConsumerState<ListFormSheet> {
       setState(() => _showError = true);
       return;
     }
-    await ref
-        .read(listRepositoryProvider)
-        .create(name: name, color: _color, icon: 'list');
+    final ListRepository repository = ref.read(listRepositoryProvider);
+    final TaskList created = await repository.create(
+      name: name,
+      color: _color,
+      icon: 'list',
+    );
+    if (_view != ListDefaultView.list) {
+      await repository.update(created.id, defaultView: _view);
+    }
     if (mounted) {
       Navigator.of(context).pop(true);
     }
@@ -113,6 +122,26 @@ class _ListFormSheetState extends ConsumerState<ListFormSheet> {
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          // The default view of a list (spec 5.8), so a board-first list opens
+          // as a board instead of needing a tap every time.
+          SegmentedButton<ListDefaultView>(
+            segments: <ButtonSegment<ListDefaultView>>[
+              ButtonSegment<ListDefaultView>(
+                value: ListDefaultView.list,
+                icon: const Icon(Icons.view_list_outlined),
+                label: Text(l10n.viewList),
+              ),
+              ButtonSegment<ListDefaultView>(
+                value: ListDefaultView.kanban,
+                icon: const Icon(Icons.view_kanban_outlined),
+                label: Text(l10n.viewBoard),
+              ),
+            ],
+            selected: <ListDefaultView>{_view},
+            onSelectionChanged: (Set<ListDefaultView> selection) =>
+                setState(() => _view = selection.first),
           ),
           const SizedBox(height: AppSpacing.lg),
           Row(
