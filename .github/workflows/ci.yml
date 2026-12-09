@@ -130,15 +130,15 @@ jobs:
               done
           exit 0
 
-      - name: Publish the analyzer output
+      - name: Publish the failing test output
         if: always() && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo '### Analyzer'
+            echo '### Test'
             echo '```'
-            dart analyze 2>&1 | grep -E 'error|warning' | head -40
+            flutter test test/features/habits_page_test.dart 2>&1 | tail -40
             echo '```'
           } > /tmp/report.md
           gh api "repos/${{ github.repository }}/issues/1/comments" \
