@@ -10,10 +10,7 @@ void main() {
   // A Wednesday, so the tests do not depend on the day they run.
   final DateTime today = DateTime(2026, 11, 25);
 
-  Habit habit({
-    int weekdays = HabitSchedule.all,
-    int dailyGoal = 1,
-  }) {
+  Habit habit({int weekdays = HabitSchedule.all, int dailyGoal = 1}) {
     return Habit(
       id: 'h1',
       name: 'Read',

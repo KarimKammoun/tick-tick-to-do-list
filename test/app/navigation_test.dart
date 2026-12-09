@@ -101,10 +101,9 @@ void main() {
           (Ref ref) => Stream<List<Habit>>.value(const <Habit>[]),
         ),
         habitCountsProvider.overrideWith(
-          (Ref ref) =>
-              Stream<Map<String, Map<String, int>>>.value(
-                const <String, Map<String, int>>{},
-              ),
+          (Ref ref) => Stream<Map<String, Map<String, int>>>.value(
+            const <String, Map<String, int>>{},
+          ),
         ),
         sectionsProvider.overrideWith(
           (Ref ref, String listId) =>

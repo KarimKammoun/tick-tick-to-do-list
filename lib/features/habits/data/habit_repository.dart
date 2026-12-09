@@ -59,9 +59,7 @@ class DriftHabitRepository implements HabitRepository {
     final Selectable<HabitRow> query = _db.select(_db.habits)
       ..where(($HabitsTable row) {
         final Expression<bool> alive = row.deletedAt.isNull();
-        return includeArchived
-            ? alive
-            : alive & row.isArchived.equals(false);
+        return includeArchived ? alive : alive & row.isArchived.equals(false);
       })
       ..orderBy(<OrderClauseGenerator<$HabitsTable>>[
         ($HabitsTable row) => OrderingTerm.asc(row.sortOrder),
@@ -147,9 +145,7 @@ class DriftHabitRepository implements HabitRepository {
       HabitsCompanion(
         name: name == null ? const Value<String>.absent() : Value<String>(name),
         icon: icon == null ? const Value<String>.absent() : Value<String>(icon),
-        color: color == null
-            ? const Value<int>.absent()
-            : Value<int>(color),
+        color: color == null ? const Value<int>.absent() : Value<int>(color),
         dailyGoal: dailyGoal == null
             ? const Value<int>.absent()
             : Value<int>(dailyGoal),
@@ -167,11 +163,12 @@ class DriftHabitRepository implements HabitRepository {
   @override
   Future<int> tick(String habitId, String day, {int delta = 1}) async {
     final DateTime now = DateTime.now().toUtc();
-    final HabitLogRow? existing = await (_db.select(_db.habitLogs)..where(
-          ($HabitLogsTable row) =>
-              row.habitId.equals(habitId) & row.day.equals(day),
-        ))
-        .getSingleOrNull();
+    final HabitLogRow? existing =
+        await (_db.select(_db.habitLogs)..where(
+              ($HabitLogsTable row) =>
+                  row.habitId.equals(habitId) & row.day.equals(day),
+            ))
+            .getSingleOrNull();
 
     if (existing == null) {
       final int count = delta > 0 ? delta : 0;
@@ -193,36 +190,36 @@ class DriftHabitRepository implements HabitRepository {
     }
 
     final int count = (existing.count + delta).clamp(0, 999);
-    await (_db.update(_db.habitLogs)
-          ..where(($HabitLogsTable row) => row.id.equals(existing.id)))
-        .write(
-          HabitLogsCompanion(
-            count: Value<int>(count),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
+    await (_db.update(
+      _db.habitLogs,
+    )..where(($HabitLogsTable row) => row.id.equals(existing.id))).write(
+      HabitLogsCompanion(
+        count: Value<int>(count),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
     return count;
   }
 
   @override
   Future<void> delete(String id) async {
     final DateTime now = DateTime.now().toUtc();
-    await (_db.update(_db.habitLogs)
-          ..where(($HabitLogsTable row) => row.habitId.equals(id)))
-        .write(
-          HabitLogsCompanion(
-            deletedAt: Value<DateTime>(now),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
-    await (_db.update(_db.habits)
-          ..where(($HabitsTable row) => row.id.equals(id)))
-        .write(
-          HabitsCompanion(
-            deletedAt: Value<DateTime>(now),
-            updatedAt: Value<DateTime>(now),
-          ),
-        );
+    await (_db.update(
+      _db.habitLogs,
+    )..where(($HabitLogsTable row) => row.habitId.equals(id))).write(
+      HabitLogsCompanion(
+        deletedAt: Value<DateTime>(now),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
+    await (_db.update(
+      _db.habits,
+    )..where(($HabitsTable row) => row.id.equals(id))).write(
+      HabitsCompanion(
+        deletedAt: Value<DateTime>(now),
+        updatedAt: Value<DateTime>(now),
+      ),
+    );
   }
 
   Future<int> _nextSortOrder() async {

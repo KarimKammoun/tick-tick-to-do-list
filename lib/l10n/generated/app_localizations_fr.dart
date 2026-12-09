@@ -361,6 +361,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get viewBoard => 'Tableau';
+
   @override
   String get habitsTitle => 'Habitudes';
 
@@ -402,10 +403,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': '1 jour d’affilée',
-        'other': '$count jours d’affilée',
-      },
+      other: '$count jours d’affilée',
+      one: '1 jour d’affilée',
     );
     return '$_temp0';
   }
@@ -415,10 +414,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': 'record 1 jour',
-        'other': 'record $count jours',
-      },
+      other: 'record $count jours',
+      one: 'record 1 jour',
     );
     return '$_temp0';
   }

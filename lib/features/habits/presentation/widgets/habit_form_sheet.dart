@@ -205,10 +205,7 @@ class _HabitFormSheetState extends ConsumerState<HabitFormSheet> {
                       : null,
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
-                Text(
-                  '$_goal',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text('$_goal', style: Theme.of(context).textTheme.titleMedium),
                 IconButton(
                   onPressed: _goal < 20
                       ? () => setState(() => _goal += 1)

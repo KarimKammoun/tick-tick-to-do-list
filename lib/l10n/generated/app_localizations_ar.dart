@@ -360,6 +360,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewBoard => 'لوحة';
+
   @override
   String get habitsTitle => 'العادات';
 
@@ -401,10 +402,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': 'يوم واحد متتابع',
-        'other': '$count أيام متتابعة',
-      },
+      other: '$count أيام متتابعة',
+      one: 'يوم واحد متتابع',
     );
     return '$_temp0';
   }
@@ -414,10 +413,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      cases: <String, String>{
-        '=1': 'أفضل يوم واحد',
-        'other': 'أفضل $count أيام',
-      },
+      other: 'أفضل $count أيام',
+      one: 'أفضل يوم واحد',
     );
     return '$_temp0';
   }

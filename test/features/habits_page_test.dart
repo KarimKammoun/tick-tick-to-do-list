@@ -33,8 +33,7 @@ void main() {
             (Ref ref) => Stream<List<Habit>>.value(habits),
           ),
           habitCountsProvider.overrideWith(
-            (Ref ref) =>
-                Stream<Map<String, Map<String, int>>>.value(counts),
+            (Ref ref) => Stream<Map<String, Map<String, int>>>.value(counts),
           ),
         ],
         child: MaterialApp(
