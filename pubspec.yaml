@@ -1,7 +1,7 @@
 name: taskflow
 description: TaskFlow - offline-first task manager for Android and Windows.
 publish_to: none
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   # Flutter 3.35 is the first stable release that exposes `AppBarThemeData` and

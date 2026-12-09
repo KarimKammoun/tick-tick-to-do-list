@@ -11,8 +11,8 @@
 | 2 | Sous-tâches, tags, vues Today / Next 7 Days / Inbox, ajout rapide, sélecteur de date | **Partiel** : sous-tâches, vues, ajout rapide et sélecteur faits ; tags et ajout en langage naturel à faire |
 | 3 | Rappels, notifications locales, récurrence | À faire |
 | 4 | Compte Supabase et synchronisation | À faire |
-| 5 | Calendrier, Kanban, Matrice d'Eisenhower | À faire |
-| 6 | Pomodoro, habitudes, statistiques | À faire |
+| 5 | Calendrier, Kanban, Matrice d'Eisenhower | **Partiel** : calendrier et matrice faits, Kanban à faire |
+| 6 | Pomodoro, habitudes, statistiques | **Partiel** : minuteur et chronomètre faits ; sessions enregistrées, habitudes et statistiques à faire |
 | 7 | Widgets Android, Premium, finitions, publication | À faire |
 
 ## Étape 0 — ce qui est fait
@@ -87,3 +87,20 @@
 ### Workflow
 
 La CI remonte désormais format, analyse et tests en **annotations de check-run**, et un **bot de formatage** optionnel (`[format]` dans le message de commit) applique `dart format` avec le SDK du runner et pousse le résultat. C'était le seul moyen fiable de satisfaire `Check formatting` sans SDK local.
+
+## Étape 5 et 6 (partielles) — calendrier, matrice, concentration
+
+Les trois écrans qui n'étaient qu'un `EmptyStateView` de 18 lignes.
+
+- **Calendrier** (annexe A.6) : bande de semaine **lundi → dimanche**, initiale grise + numéro, jour sélectionné en **pastille pleine accent**, **point** sous chaque jour qui contient des tâches, flèches semaine précédente / suivante. Carte du jour : titre « Aujourd'hui » ou la date longue, puis une ligne par tâche — **barre verticale colorée** au bord gauche (couleur de la liste, gris pour la boîte de réception), case cochable, titre sur une ligne, **heure en bleu à droite**. Tri : les tâches horodatées d'abord par heure, puis celles sans heure.
+- **Matrice** (annexe A.7) : 4 cartes, en-tête = **chiffre romain dans un disque coloré** (I rouge, II ambre, III bleu, IV vert) + libellé de la même couleur. Tâches actives puis **terminées grisées** avec leur date de réalisation, **« Voir plus »** au-delà de 5 lignes, FAB `+`. Classement automatique dans `lib/features/matrix/domain/eisenhower.dart` : **important** = porte une priorité, **urgent** = échéance dans les 2 jours ou en retard. Ce fichier ne contient aucun widget, donc la règle se teste sans monter d'écran.
+- **Concentration** (annexe A.8) : onglets **Pomo** (noir gras + soulignement accent) et **Chronomètre**, anneau fin de 260 px qui se remplit en couleur d'accent, temps restant en **gros chiffres fins**, bouton pilule **Début / Pause / Reprendre**, durée réglable de 10 à 60 min (25 par défaut), choix de la tâche de la session, réinitialisation, et **pas de FAB** sur cet écran comme sur la maquette.
+- **Données** : `watchAllWithStatus()` + `allTasksProvider`, le flux global que ces trois écrans classent (les vues existantes sont par liste ou par période).
+- **Piège** : un `Timer.periodic` de une seconde ne bloque pas `pumpAndSettle` (`pumpAndSettle` n'attend que les animations), mais il doit être annulé dans `dispose` — c'est le cas — et il ne faut toujours **aucun `CircularProgressIndicator` indéterminé** dans un écran monté par un test, d'où l'anneau piloté par une `value` explicite.
+- **Décision** : la grille semaine/année du calendrier et les statistiques de concentration sont vendues avec le Premium dans le cahier des charges ; les icônes de vue et l'icône statistiques de la maquette ne sont donc **pas** rendues (ni actives ni grisées) tant que l'offre Premium (étape 7) n'existe pas.
+
+### Reste à faire pour clore les étapes 5 et 6
+
+- Kanban (glisser-déposer entre colonnes de statut).
+- Enregistrement des sessions de concentration et écran de statistiques.
+- Habitudes (étape 6 du cahier des charges).
