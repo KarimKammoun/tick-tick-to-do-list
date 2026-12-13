@@ -226,7 +226,7 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
       return l10n.noneValue;
     }
     if (_reminders.length == 1) {
-      return ReminderSheet.description(context, _reminders.single);
+      return ReminderLabels.of(context, _reminders.single);
     }
     return l10n.reminderCount(_reminders.length);
   }

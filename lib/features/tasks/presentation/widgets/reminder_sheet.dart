@@ -63,7 +63,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
               onChanged: (_) => _toggle(offset),
               controlAffinity: ListTileControlAffinity.leading,
               contentPadding: EdgeInsets.zero,
-              title: Text(description(context, offset)),
+              title: Text(ReminderLabels.of(context, offset)),
             ),
           const SizedBox(height: AppSpacing.sm),
           Row(
@@ -91,17 +91,21 @@ class _ReminderSheetState extends State<ReminderSheet> {
     );
   }
 
-  /// Wording of an offset: « At the time », « 30 minutes before », ...
-  static String description(BuildContext context, Duration offset) {
+}
+
+/// Wording of a reminder offset, shared by the sheet and by the row of the date
+/// card: « At the time », « 30 minutes before », « 1 day before ».
+abstract final class ReminderLabels {
+  static String of(BuildContext context, Duration offset) {
     final AppLocalizations l10n = context.l10n;
     if (offset == Duration.zero) {
       return l10n.reminderAtTime;
     }
-    if (offset.inMinutes % 60 == 0 && offset.inMinutes < 24 * 60) {
-      return l10n.reminderHoursBefore(offset.inHours);
-    }
     if (offset.inMinutes >= 24 * 60) {
       return l10n.reminderDaysBefore(offset.inDays);
+    }
+    if (offset.inMinutes % 60 == 0) {
+      return l10n.reminderHoursBefore(offset.inHours);
     }
     return l10n.reminderMinutesBefore(offset.inMinutes);
   }
