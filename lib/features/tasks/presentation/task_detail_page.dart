@@ -16,6 +16,7 @@ import '../domain/task.dart';
 import '../domain/task_status.dart';
 import 'task_actions.dart';
 import 'task_dates.dart';
+import 'task_toggle_action.dart';
 import 'widgets/priority_selector.dart';
 import 'widgets/task_form_sheet.dart';
 
@@ -91,7 +92,7 @@ class _TaskDetail extends ConsumerWidget {
                 isChecked: task.status == TaskStatus.done,
                 priority: task.priority,
                 onChanged: (_) =>
-                    ref.read(taskActionsProvider.notifier).toggle(task),
+                    TaskToggleAction.run(context, ref, task),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -254,7 +255,7 @@ class _SubTasksSectionState extends ConsumerState<_SubTasksSection> {
                 isChecked: subTask.status == TaskStatus.done,
                 priority: subTask.priority,
                 onChanged: (_) =>
-                    ref.read(taskActionsProvider.notifier).toggle(subTask),
+                    TaskToggleAction.run(context, ref, subTask),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

@@ -951,6 +951,163 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h {minutes} min'**
   String focusDurationHours(int minutes, int hours);
+
+  /// Date sheet, third row: when the task should alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get fieldReminder;
+
+  /// Date sheet, fourth row: how often the task comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get fieldRecurrence;
+
+  /// Value of a row that is not set, e.g. "None >" for the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noneValue;
+
+  /// Reminder option: when the task is due.
+  ///
+  /// In en, this message translates to:
+  /// **'At the time'**
+  String get reminderAtTime;
+
+  /// Reminder option, N minutes before the due time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute before} other{{count} minutes before}}'**
+  String reminderMinutesBefore(int count);
+
+  /// Reminder option, N hours before the due time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour before} other{{count} hours before}}'**
+  String reminderHoursBefore(int count);
+
+  /// Reminder option, N days before the due time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day before} other{{count} days before}}'**
+  String reminderDaysBefore(int count);
+
+  /// How many reminders are set, on the row of the date sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reminder} other{{count} reminders}}'**
+  String reminderCount(int count);
+
+  /// Recurrence option: no repetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get recurrenceNever;
+
+  /// Recurrence option.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get recurrenceDaily;
+
+  /// Recurrence option.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get recurrenceWeekly;
+
+  /// Recurrence option.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get recurrenceMonthly;
+
+  /// Recurrence option.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get recurrenceYearly;
+
+  /// Label before the number of periods, e.g. "Every 2".
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get recurrenceEveryNumber;
+
+  /// Unit of a custom daily interval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String recurrenceUnitDays(int count);
+
+  /// Unit of a custom weekly interval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{week} other{weeks}}'**
+  String recurrenceUnitWeeks(int count);
+
+  /// Unit of a custom monthly interval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{month} other{months}}'**
+  String recurrenceUnitMonths(int count);
+
+  /// Unit of a custom yearly interval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{year} other{years}}'**
+  String recurrenceUnitYears(int count);
+
+  /// Recurrence option: a weekly repetition restricted to chosen weekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'On these days'**
+  String get recurrenceOnWeekdays;
+
+  /// Recurrence option: how the series ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get recurrenceEnds;
+
+  /// Recurrence end: endless series.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get recurrenceEndsNever;
+
+  /// Recurrence end: a number of occurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'After {count, plural, =1{1 time} other{{count} times}}'**
+  String recurrenceEndsAfter(int count);
+
+  /// Whether the next occurrence follows the planned date or the day the
+  /// task is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat mode'**
+  String get recurrenceMode;
+
+  /// Recurrence mode: the next occurrence follows the planned date.
+  ///
+  /// In en, this message translates to:
+  /// **'From the planned date'**
+  String get recurrenceFromDue;
+
+  /// Recurrence mode: the next occurrence follows the day the task is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'From the completion date'**
+  String get recurrenceFromCompletion;
+
+  /// Snack bar shown when ticking a repeated task creates its next occurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String taskNextOccurrence(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -16,8 +16,8 @@ import '../data/task_providers.dart';
 import '../domain/smart_view.dart';
 import '../domain/task.dart';
 import '../domain/task_status.dart';
-import 'task_actions.dart';
 import 'task_dates.dart';
+import 'task_toggle_action.dart';
 import 'widgets/task_form_sheet.dart';
 
 /// Task list page, both mobile and inside the desktop content column
@@ -246,7 +246,7 @@ class _TaskRow extends ConsumerWidget {
     return TaskTile(
       task: task,
       isOverdue: TaskDates.isOverdue(task.dueAt),
-      onToggle: () => ref.read(taskActionsProvider.notifier).toggle(task),
+      onToggle: () => TaskToggleAction.run(context, ref, task),
       onTap: () => context.go(AppRoutes.task(task.id)),
       subtitle: _Meta(task: task, listName: listName),
     );
@@ -254,7 +254,7 @@ class _TaskRow extends ConsumerWidget {
 }
 
 /// Meta line under the title: "25 Nov. · daily · 18:00", built from the theme
-/// colours only, in the order the mock-ups use (date, list, time).
+/// colours only, in the order the mock-ups use (repetition, date, list, time).
 class _Meta extends StatelessWidget {
   const _Meta({required this.task, this.listName});
 
@@ -264,6 +264,8 @@ class _Meta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> parts = <String>[
+      if (task.recurrenceRule != null)
+        TaskDates.recurrence(context, task.recurrenceRule!),
       if (task.dueAt != null) TaskDates.label(context, task.dueAt!),
       if (listName != null) listName!,
       if (task.dueAt != null && !task.isAllDay)

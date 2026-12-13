@@ -8,9 +8,10 @@ part 'app_database.g.dart';
 /// Local SQLite database of the application.
 ///
 /// Declares the schema of spec section 4 (`folders`, `lists`, `tasks` with
-/// `parent_id`, `tags`, `task_tags`, `sections`) plus the habit tables of step 6,
-/// together with the shared synchronisation columns (UUID, `updated_at`,
-/// `deleted_at`). Queries live in the repositories of each feature.
+/// `parent_id`, `tags`, `task_tags`, `sections`), then the habit tables and the
+/// focus sessions of step 6, together with the shared synchronisation columns
+/// (UUID, `updated_at`, `deleted_at`). Queries live in the repositories of each
+/// feature.
 ///
 /// `app_database.g.dart` is the output of `dart run build_runner build`
 /// (drift_dev) and is **not** committed: the workflows regenerate it before
@@ -45,9 +46,10 @@ class AppDatabase extends _$AppDatabase {
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 
-  /// Version 2 adds [Habits] and [HabitLogs], version 3 [FocusSessions].
+  /// Version 2 adds [Habits] and [HabitLogs], version 3 [FocusSessions],
+  /// version 4 the recurrence columns of the tasks.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -62,6 +64,12 @@ class AppDatabase extends _$AppDatabase {
       // Version 3 adds the focus sessions (step 6, statistics).
       if (from < 3) {
         await migrator.createTable(focusSessions);
+      }
+      // Version 4 adds the two columns the recurrence of step 3 needs on the
+      // existing tasks: the mode of the series and its occurrence count.
+      if (from < 4) {
+        await migrator.addColumn(tasks, tasks.recurrenceMode);
+        await migrator.addColumn(tasks, tasks.recurrenceCount);
       }
     },
     beforeOpen: (OpeningDetails details) async {

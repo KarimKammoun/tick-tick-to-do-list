@@ -18,6 +18,7 @@ import '../../../tasks/domain/task_status.dart';
 import '../../../tasks/presentation/task_actions.dart';
 import '../../../tasks/presentation/task_dates.dart';
 import '../../../tasks/presentation/widgets/task_form_sheet.dart';
+import '../../../tasks/presentation/task_toggle_action.dart';
 import '../board_columns.dart';
 import 'section_form_sheet.dart';
 
@@ -316,7 +317,7 @@ class _Card extends ConsumerWidget {
                       isChecked: done,
                       priority: task.priority,
                       onChanged: (_) =>
-                          ref.read(taskActionsProvider.notifier).toggle(task),
+                          TaskToggleAction.run(context, ref, task),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),

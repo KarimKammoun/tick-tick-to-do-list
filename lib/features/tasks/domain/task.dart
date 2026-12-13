@@ -1,4 +1,5 @@
 import '../../../core/database/app_database.dart';
+import 'recurrence_rule.dart';
 import 'task_priority.dart';
 import 'task_status.dart';
 
@@ -22,6 +23,8 @@ class Task {
     this.isAllDay = false,
     this.timeZone,
     this.recurrenceRule,
+    this.recurrenceMode = RecurrenceMode.due,
+    this.recurrenceCount = 1,
     this.reminders = const <Duration>[],
     this.sortOrder = 0,
     this.estimatedMinutes = 0,
@@ -47,6 +50,8 @@ class Task {
       isAllDay: row.isAllDay,
       timeZone: row.timeZone,
       recurrenceRule: row.recurrenceRule,
+      recurrenceMode: RecurrenceMode.fromName(row.recurrenceMode),
+      recurrenceCount: row.recurrenceCount,
       reminders: TaskReminders.decode(row.reminders),
       sortOrder: row.sortOrder,
       estimatedMinutes: row.estimatedMinutes,
@@ -71,11 +76,25 @@ class Task {
   final bool isAllDay;
   final String? timeZone;
 
-  /// iCalendar RRULE string; step 3 parses it.
+  /// iCalendar RRULE string, `null` when the task does not repeat. Read it
+  /// through [rule], which parses it once and never throws.
   final String? recurrenceRule;
 
-  /// Reminder offsets before [dueAt]; step 3 schedules them.
+  /// Whether the next occurrence is counted from the planned date or from the
+  /// day the task is ticked.
+  final RecurrenceMode recurrenceMode;
+
+  /// Occurrences the series has created, the first task included.
+  final int recurrenceCount;
+
+  /// Reminder offsets before [dueAt], scheduled by the reminder scheduler.
   final List<Duration> reminders;
+
+  /// The repetition of the task, or `null` when it does not repeat.
+  RecurrenceRule? get rule => RecurrenceRule.parse(recurrenceRule);
+
+  /// True when completing the task has to create its next occurrence.
+  bool get repeats => rule != null;
 
   final int sortOrder;
   final int estimatedMinutes;
@@ -110,6 +129,8 @@ class Task {
     bool? isAllDay,
     String? recurrenceRule,
     bool clearRecurrence = false,
+    RecurrenceMode? recurrenceMode,
+    int? recurrenceCount,
     List<Duration>? reminders,
     int? sortOrder,
     bool? isPinned,
@@ -132,6 +153,8 @@ class Task {
       recurrenceRule: clearRecurrence
           ? null
           : (recurrenceRule ?? this.recurrenceRule),
+      recurrenceMode: recurrenceMode ?? this.recurrenceMode,
+      recurrenceCount: recurrenceCount ?? this.recurrenceCount,
       reminders: reminders ?? this.reminders,
       sortOrder: sortOrder ?? this.sortOrder,
       estimatedMinutes: estimatedMinutes,

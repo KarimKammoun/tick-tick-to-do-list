@@ -600,5 +600,159 @@
       }
     },
     "description": "A duration of an hour or more, in the statistics cards."
+  },
+  "fieldReminder": "Reminder",
+  "@fieldReminder": {
+    "description": "Date sheet, third row: when the task should alert."
+  },
+  "fieldRecurrence": "Repeat",
+  "@fieldRecurrence": {
+    "description": "Date sheet, fourth row: how often the task comes back."
+  },
+  "noneValue": "None",
+  "@noneValue": {
+    "description": "Value of a row that is not set, e.g. \"None >\" for the reminder."
+  },
+  "reminderAtTime": "At the time",
+  "@reminderAtTime": {
+    "description": "Reminder option: when the task is due."
+  },
+  "reminderMinutesBefore": "{count, plural, =1{1 minute before} other{{count} minutes before}}",
+  "@reminderMinutesBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Reminder option, N minutes before the due time."
+  },
+  "reminderHoursBefore": "{count, plural, =1{1 hour before} other{{count} hours before}}",
+  "@reminderHoursBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Reminder option, N hours before the due time."
+  },
+  "reminderDaysBefore": "{count, plural, =1{1 day before} other{{count} days before}}",
+  "@reminderDaysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Reminder option, N days before the due time."
+  },
+  "reminderCount": "{count, plural, =1{1 reminder} other{{count} reminders}}",
+  "@reminderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "How many reminders are set, on the row of the date sheet."
+  },
+  "recurrenceNever": "Does not repeat",
+  "@recurrenceNever": {
+    "description": "Recurrence option: no repetition."
+  },
+  "recurrenceDaily": "Every day",
+  "@recurrenceDaily": {
+    "description": "Recurrence option."
+  },
+  "recurrenceWeekly": "Every week",
+  "@recurrenceWeekly": {
+    "description": "Recurrence option."
+  },
+  "recurrenceMonthly": "Every month",
+  "@recurrenceMonthly": {
+    "description": "Recurrence option."
+  },
+  "recurrenceYearly": "Every year",
+  "@recurrenceYearly": {
+    "description": "Recurrence option."
+  },
+  "recurrenceEveryNumber": "Every",
+  "@recurrenceEveryNumber": {
+    "description": "Label before the number of periods, e.g. \"Every 2\"."
+  },
+  "recurrenceUnitDays": "{count, plural, =1{day} other{days}}",
+  "@recurrenceUnitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Unit of a custom daily interval."
+  },
+  "recurrenceUnitWeeks": "{count, plural, =1{week} other{weeks}}",
+  "@recurrenceUnitWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Unit of a custom weekly interval."
+  },
+  "recurrenceUnitMonths": "{count, plural, =1{month} other{months}}",
+  "@recurrenceUnitMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Unit of a custom monthly interval."
+  },
+  "recurrenceUnitYears": "{count, plural, =1{year} other{years}}",
+  "@recurrenceUnitYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Unit of a custom yearly interval."
+  },
+  "recurrenceOnWeekdays": "On these days",
+  "@recurrenceOnWeekdays": {
+    "description": "Recurrence option: a weekly repetition restricted to chosen weekdays."
+  },
+  "recurrenceEnds": "Ends",
+  "@recurrenceEnds": {
+    "description": "Recurrence option: how the series ends."
+  },
+  "recurrenceEndsNever": "Never",
+  "@recurrenceEndsNever": {
+    "description": "Recurrence end: endless series."
+  },
+  "recurrenceEndsAfter": "After {count, plural, =1{1 time} other{{count} times}}",
+  "@recurrenceEndsAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "description": "Recurrence end: a number of occurrences."
+  },
+  "recurrenceMode": "Repeat mode",
+  "@recurrenceMode": {
+    "description": "Whether the next occurrence follows the planned date or the day the task is ticked."
+  },
+  "recurrenceFromDue": "From the planned date",
+  "@recurrenceFromDue": {
+    "description": "Recurrence mode: the next occurrence follows the planned date."
+  },
+  "recurrenceFromCompletion": "From the completion date",
+  "@recurrenceFromCompletion": {
+    "description": "Recurrence mode: the next occurrence follows the day the task is ticked."
+  },
+  "taskNextOccurrence": "Next: {date}",
+  "@taskNextOccurrence": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "description": "Snack bar shown when ticking a repeated task creates its next occurrence."
   }
 }

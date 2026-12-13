@@ -6,14 +6,27 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
+import '../../domain/recurrence_rule.dart';
+import '../../domain/reminder_schedule.dart';
+import 'recurrence_sheet.dart';
+import 'reminder_sheet.dart';
 
-/// What the date selector returns.
+/// What the date selector returns: the date, the reminders and the repetition
+/// of Annexe B.3, in one value object.
 ///
-/// A single value object: the caller cannot forget that clearing the date also
-/// has to drop the time, and `dueAt == null` is enough to mean "no date".
+/// A single value object because the three rows of the sheet belong to the
+/// same card of the mock-up, and « Effacer » drops all of them. A reminder
+/// without a date has nothing to attach to, so they travel together.
 @immutable
 class TaskDueDate {
-  const TaskDueDate({this.date, this.time, this.isAllDay = true});
+  const TaskDueDate({
+    this.date,
+    this.time,
+    this.isAllDay = true,
+    this.reminders = const <Duration>[],
+    this.rule,
+    this.recurrenceMode = RecurrenceMode.due,
+  });
 
   /// Day, normalised to local midnight.
   final DateTime? date;
@@ -23,7 +36,38 @@ class TaskDueDate {
 
   final bool isAllDay;
 
+  /// Reminder offsets before the due time, soonest last.
+  final List<Duration> reminders;
+
+  /// Repetition of the task, `null` when it does not repeat.
+  final RecurrenceRule? rule;
+
+  /// Whether the next occurrence follows the planned date or the completion.
+  final RecurrenceMode recurrenceMode;
+
   bool get isEmpty => date == null;
+
+  /// Serialised rule, ready for `tasks.recurrence_rule`.
+  String? get recurrenceRule => rule?.toRRule();
+
+  TaskDueDate copyWith({
+    DateTime? date,
+    TimeOfDay? time,
+    bool clearTime = false,
+    List<Duration>? reminders,
+    RecurrenceRule? rule,
+    bool clearRule = false,
+    RecurrenceMode? recurrenceMode,
+  }) {
+    return TaskDueDate(
+      date: date ?? this.date,
+      time: clearTime ? null : (time ?? this.time),
+      isAllDay: clearTime ? true : (time != null ? false : isAllDay),
+      reminders: reminders ?? this.reminders,
+      rule: clearRule ? null : (rule ?? this.rule),
+      recurrenceMode: recurrenceMode ?? this.recurrenceMode,
+    );
+  }
 
   /// Combined value stored in `tasks.due_at`.
   DateTime? get value {
@@ -38,16 +82,30 @@ class TaskDueDate {
     return DateTime(day.year, day.month, day.day, at.hour, at.minute);
   }
 
-  /// Reads back the value stored on a task.
-  static TaskDueDate of(DateTime? dueAt, {bool isAllDay = true}) {
+  /// Reads back what is stored on a task: its due date, its reminders and its
+  /// repetition.
+  static TaskDueDate of(
+    DateTime? dueAt, {
+    bool isAllDay = true,
+    List<Duration> reminders = const <Duration>[],
+    String? recurrenceRule,
+    RecurrenceMode recurrenceMode = RecurrenceMode.due,
+  }) {
     if (dueAt == null) {
-      return const TaskDueDate();
+      return TaskDueDate(
+        reminders: reminders,
+        rule: RecurrenceRule.parse(recurrenceRule),
+        recurrenceMode: recurrenceMode,
+      );
     }
     final DateTime local = dueAt.toLocal();
     return TaskDueDate(
       date: DateTime(local.year, local.month, local.day),
       time: isAllDay ? null : TimeOfDay(hour: local.hour, minute: local.minute),
       isAllDay: isAllDay,
+      reminders: reminders,
+      rule: RecurrenceRule.parse(recurrenceRule),
+      recurrenceMode: recurrenceMode,
     );
   }
 }
@@ -83,6 +141,9 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
   late DateTime _month;
   late DateTime? _selected;
   late TimeOfDay? _time;
+  late List<Duration> _reminders;
+  late RecurrenceRule? _rule;
+  late RecurrenceMode _mode;
 
   @override
   void initState() {
@@ -91,6 +152,9 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
     final DateTime? initial = widget.initial.date;
     _selected = initial;
     _time = widget.initial.time;
+    _reminders = List<Duration>.of(widget.initial.reminders);
+    _rule = widget.initial.rule;
+    _mode = widget.initial.recurrenceMode;
     final DateTime basis = initial ?? today;
     _month = DateTime(basis.year, basis.month);
   }
@@ -111,14 +175,68 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
     }
   }
 
+  /// « Effacer » of the mock-up: drops the date, the time, the reminders and
+  /// the repetition at once.
   void _clear() {
     Navigator.of(context).pop(const TaskDueDate());
   }
 
   void _confirm() {
-    Navigator.of(
+    Navigator.of(context).pop(
+      TaskDueDate(
+        date: _selected,
+        time: _time,
+        isAllDay: _time == null,
+        reminders: _reminders,
+        rule: _rule,
+        recurrenceMode: _mode,
+      ),
+    );
+  }
+
+  Future<void> _pickReminders() async {
+    final List<Duration>? picked = await ReminderSheet.show(
       context,
-    ).pop(TaskDueDate(date: _selected, time: _time, isAllDay: _time == null));
+      initial: _reminders,
+    );
+    if (picked != null && mounted) {
+      setState(() => _reminders = picked);
+    }
+  }
+
+  Future<void> _pickRecurrence() async {
+    final RecurrenceChoice? picked = await RecurrenceSheet.show(
+      context,
+      initial: _rule,
+      mode: _mode,
+      weekday: (_selected ?? DateTime.now()).weekday,
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _rule = picked.rule;
+        _mode = picked.mode;
+      });
+    }
+  }
+
+  /// Row value of the reminder: the offset itself, or how many are set.
+  String _reminderLabel(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    if (_reminders.isEmpty) {
+      return l10n.noneValue;
+    }
+    if (_reminders.length == 1) {
+      return ReminderSheet.description(context, _reminders.single);
+    }
+    return l10n.reminderCount(_reminders.length);
+  }
+
+  String _recurrenceLabel(BuildContext context) {
+    final RecurrenceRule? rule = _rule;
+    if (rule == null) {
+      return context.l10n.noneValue;
+    }
+    return RecurrenceLabels.of(context, rule);
   }
 
   @override
@@ -179,26 +297,32 @@ class _DatePickerSheetState extends State<DatePickerSheet> {
           onSelect: (DateTime day) => setState(() => _selected = day),
         ),
         const SizedBox(height: AppSpacing.sm),
+        // « Options de la date » of the mock-up: one card, three rows.
         Material(
           color: colors.surface,
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.card),
           clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            leading: const Icon(Icons.schedule, size: AppSizes.icon),
-            title: Text(l10n.fieldTime),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  _time?.format(context) ?? l10n.priorityNone,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
-                ),
-                const Icon(Icons.chevron_right, size: AppSizes.iconSmall),
-              ],
-            ),
-            onTap: _selected == null ? null : _pickTime,
+          child: Column(
+            children: <Widget>[
+              _OptionRow(
+                icon: Icons.schedule,
+                label: l10n.fieldTime,
+                value: _time?.format(context) ?? l10n.noneValue,
+                onTap: _selected == null ? null : _pickTime,
+              ),
+              _OptionRow(
+                icon: Icons.alarm,
+                label: l10n.fieldReminder,
+                value: _reminderLabel(context),
+                onTap: _selected == null ? null : _pickReminders,
+              ),
+              _OptionRow(
+                icon: Icons.autorenew,
+                label: l10n.fieldRecurrence,
+                value: _recurrenceLabel(context),
+                onTap: _selected == null ? null : _pickRecurrence,
+              ),
+            ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -335,5 +459,62 @@ class _DayCell extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// One row of the « Options de la date » card: icon, label, current value and
+/// a chevron, greyed out until a date is picked.
+class _OptionRow extends StatelessWidget {
+  const _OptionRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final bool enabled = onTap != null;
+    return ListTile(
+      enabled: enabled,
+      leading: Icon(icon, size: AppSizes.icon),
+      title: Text(label),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(
+            value,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
+          ),
+          const Icon(Icons.chevron_right, size: AppSizes.iconSmall),
+        ],
+      ),
+      onTap: onTap,
+    );
+  }
+}
+
+/// Value of the « Récurrence » row: « Every day », « Every 2 weeks »…
+abstract final class RecurrenceLabels {
+  static String of(BuildContext context, RecurrenceRule rule) {
+    final AppLocalizations l10n = context.l10n;
+    final String base = switch (rule.frequency) {
+      RecurrenceFrequency.daily => l10n.recurrenceDaily,
+      RecurrenceFrequency.weekly => l10n.recurrenceWeekly,
+      RecurrenceFrequency.monthly => l10n.recurrenceMonthly,
+      RecurrenceFrequency.yearly => l10n.recurrenceYearly,
+    };
+    if (rule.interval == 1) {
+      return base;
+    }
+    return '${l10n.recurrenceEveryNumber} ${rule.interval} $base';
   }
 }

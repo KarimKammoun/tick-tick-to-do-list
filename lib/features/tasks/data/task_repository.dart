@@ -2,7 +2,10 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/ids/id_generator.dart';
+import '../domain/recurrence_rule.dart';
+import '../domain/recurrence_schedule.dart';
 import '../domain/task.dart';
+import '../domain/task_completion.dart';
 import '../domain/task_priority.dart';
 import '../domain/task_status.dart';
 
@@ -51,6 +54,8 @@ abstract interface class TaskRepository {
     DateTime? dueAt,
     bool isAllDay = false,
     String? recurrenceRule,
+    RecurrenceMode recurrenceMode = RecurrenceMode.due,
+    int recurrenceCount = 1,
     List<Duration> reminders = const <Duration>[],
     int? estimatedMinutes,
     int? estimatedPomodoros,
@@ -71,11 +76,20 @@ abstract interface class TaskRepository {
     List<Duration>? reminders,
     String? recurrenceRule,
     bool clearRecurrence = false,
+    RecurrenceMode? recurrenceMode,
+    int? recurrenceCount,
     int? sortOrder,
   });
 
   /// Moves a task between statuses and keeps `completed_at` consistent.
   Future<void> setStatus(String id, TaskStatus status);
+
+  /// Ticks a task and, when it repeats, creates its next occurrence in the
+  /// same transaction so a crash cannot lose the series or duplicate it.
+  ///
+  /// Returns the task that was ticked and the next occurrence, `null` when the
+  /// task does not repeat or its rule ran out of occurrences.
+  Future<TaskCompletion> complete(Task task, {DateTime? now});
 
   /// Puts the task in a Kanban column; `null` sends it back to the default
   /// column. `updated_at` follows so the board reflects the move.
@@ -260,6 +274,8 @@ class DriftTaskRepository implements TaskRepository {
     DateTime? dueAt,
     bool isAllDay = false,
     String? recurrenceRule,
+    RecurrenceMode recurrenceMode = RecurrenceMode.due,
+    int recurrenceCount = 1,
     List<Duration> reminders = const <Duration>[],
     int? estimatedMinutes,
     int? estimatedPomodoros,
@@ -283,6 +299,8 @@ class DriftTaskRepository implements TaskRepository {
             dueAt: Value<DateTime?>(dueAt?.toUtc()),
             isAllDay: Value<bool>(isAllDay),
             recurrenceRule: Value<String?>(recurrenceRule),
+            recurrenceMode: Value<String>(recurrenceMode.name),
+            recurrenceCount: Value<int>(recurrenceCount),
             reminders: Value<String>(TaskReminders.encode(reminders)),
             sortOrder: Value<int>(nextOrder),
             estimatedMinutes: Value<int>(estimatedMinutes ?? 0),
@@ -302,6 +320,8 @@ class DriftTaskRepository implements TaskRepository {
       dueAt: dueAt?.toUtc(),
       isAllDay: isAllDay,
       recurrenceRule: recurrenceRule,
+      recurrenceMode: recurrenceMode,
+      recurrenceCount: recurrenceCount,
       reminders: reminders,
       sortOrder: nextOrder,
       estimatedMinutes: estimatedMinutes ?? 0,
@@ -326,6 +346,8 @@ class DriftTaskRepository implements TaskRepository {
     List<Duration>? reminders,
     String? recurrenceRule,
     bool clearRecurrence = false,
+    RecurrenceMode? recurrenceMode,
+    int? recurrenceCount,
     int? sortOrder,
   }) async {
     await (_db.update(
@@ -368,6 +390,12 @@ class DriftTaskRepository implements TaskRepository {
             : (recurrenceRule == null
                   ? const Value<String?>.absent()
                   : Value<String?>(recurrenceRule)),
+        recurrenceMode: recurrenceMode == null
+            ? const Value<String>.absent()
+            : Value<String>(recurrenceMode.name),
+        recurrenceCount: recurrenceCount == null
+            ? const Value<int>.absent()
+            : Value<int>(recurrenceCount),
         sortOrder: sortOrder == null
             ? const Value<int>.absent()
             : Value<int>(sortOrder),
@@ -378,7 +406,101 @@ class DriftTaskRepository implements TaskRepository {
 
   @override
   Future<void> setStatus(String id, TaskStatus status) async {
-    final DateTime now = DateTime.now().toUtc();
+    await _writeStatus(id, status, DateTime.now().toUtc());
+  }
+
+  @override
+  Future<TaskCompletion> complete(Task task, {DateTime? now}) async {
+    final DateTime completedAt = (now ?? DateTime.now()).toUtc();
+    return _db.transaction(() async {
+      await _writeStatus(task.id, TaskStatus.done, completedAt);
+      final Task done = task.copyWith(
+        status: TaskStatus.done,
+        completedAt: completedAt,
+      );
+
+      final RecurrenceRule? rule = task.rule;
+      final DateTime? due = task.dueAt;
+      if (rule == null || due == null) {
+        return TaskCompletion(task: done);
+      }
+
+      final DateTime basis = task.recurrenceMode == RecurrenceMode.completion
+          ? completedAt.toLocal()
+          : due.toLocal();
+      // A row written before the column existed counts as the first
+      // occurrence, so a series always has at least one.
+      final int occurrences = task.recurrenceCount < 1
+          ? 1
+          : task.recurrenceCount;
+      final DateTime? nextDue = RecurrenceSchedule.nextAfter(
+        basis,
+        rule,
+        occurrencesSoFar: occurrences,
+      );
+      if (nextDue == null) {
+        return TaskCompletion(task: done);
+      }
+
+      final String nextId = _ids.next();
+      final int nextOrder = await _nextSortOrder(task.listId);
+      await _db
+          .into(_db.tasks)
+          .insert(
+            TasksCompanion.insert(
+              id: nextId,
+              title: task.title,
+              listId: Value<String?>(task.listId),
+              parentId: Value<String?>(task.parentId),
+              description: Value<String>(task.description),
+              priority: Value<int>(task.priority.value),
+              dueAt: Value<DateTime?>(nextDue.toUtc()),
+              isAllDay: Value<bool>(task.isAllDay),
+              timeZone: Value<String?>(task.timeZone),
+              recurrenceRule: Value<String?>(task.recurrenceRule),
+              recurrenceMode: Value<String>(task.recurrenceMode.name),
+              recurrenceCount: Value<int>(occurrences + 1),
+              reminders: Value<String>(TaskReminders.encode(task.reminders)),
+              sortOrder: Value<int>(nextOrder),
+              estimatedMinutes: Value<int>(task.estimatedMinutes),
+              estimatedPomodoros: Value<int>(task.estimatedPomodoros),
+              updatedAt: Value<DateTime>(completedAt),
+            ),
+          );
+
+      return TaskCompletion(
+        task: done,
+        next: Task(
+          id: nextId,
+          listId: task.listId,
+          parentId: task.parentId,
+          sectionId: task.sectionId,
+          title: task.title,
+          description: task.description,
+          priority: task.priority,
+          dueAt: nextDue.toUtc(),
+          isAllDay: task.isAllDay,
+          timeZone: task.timeZone,
+          recurrenceRule: task.recurrenceRule,
+          recurrenceMode: task.recurrenceMode,
+          recurrenceCount: occurrences + 1,
+          reminders: task.reminders,
+          sortOrder: nextOrder,
+          estimatedMinutes: task.estimatedMinutes,
+          estimatedPomodoros: task.estimatedPomodoros,
+          updatedAt: completedAt,
+        ),
+      );
+    });
+  }
+
+  /// Single write of the status columns, shared by [setStatus] and [complete]
+  /// so that `completed_at` is stamped the same way in both paths.
+  Future<void> _writeStatus(
+    String id,
+    TaskStatus status,
+    DateTime now,
+  ) async {
     await (_db.update(
       _db.tasks,
     )..where(($TasksTable row) => row.id.equals(id))).write(

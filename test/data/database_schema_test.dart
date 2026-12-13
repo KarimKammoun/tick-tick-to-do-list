@@ -67,6 +67,14 @@ void main() {
       );
     });
 
+    test('adds the recurrence columns of step 3 to the tasks', () async {
+      final List<String> columns = await columnsOf(database, 'tasks');
+
+      expect(columns, contains('recurrence_rule'));
+      expect(columns, contains('recurrence_mode'));
+      expect(columns, contains('recurrence_count'));
+    });
+
     test('keeps the synchronisation columns on every table', () async {
       for (final String table in <String>[
         'folders',

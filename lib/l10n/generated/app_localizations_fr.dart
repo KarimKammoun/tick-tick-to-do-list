@@ -403,8 +403,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count jours d’affilée',
       one: '1 jour d’affilée',
+      other: '$count jours d’affilée',
     );
     return '$_temp0';
   }
@@ -414,8 +414,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'record $count jours',
       one: 'record 1 jour',
+      other: 'record $count jours',
     );
     return '$_temp0';
   }
@@ -450,8 +450,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pomodoros',
       one: '1 pomodoro',
+      other: '$count pomodoros',
     );
     return '$_temp0';
   }
@@ -464,5 +464,157 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String focusDurationHours(int minutes, int hours) {
     return '$hours h $minutes min';
+  }
+
+  @override
+  String get fieldReminder => 'Rappel';
+
+  @override
+  String get fieldRecurrence => 'Récurrence';
+
+  @override
+  String get noneValue => 'Aucun';
+
+  @override
+  String get reminderAtTime => 'À l’heure';
+
+  @override
+  String reminderMinutesBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: '1 minute avant',
+      other: '$count minutes avant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHoursBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: '1 heure avant',
+      other: '$count heures avant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: '1 jour avant',
+      other: '$count jours avant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: '1 rappel',
+      other: '$count rappels',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceNever => 'Ne se répète pas';
+
+  @override
+  String get recurrenceDaily => 'Tous les jours';
+
+  @override
+  String get recurrenceWeekly => 'Toutes les semaines';
+
+  @override
+  String get recurrenceMonthly => 'Tous les mois';
+
+  @override
+  String get recurrenceYearly => 'Tous les ans';
+
+  @override
+  String get recurrenceEveryNumber => 'Tous les';
+
+  @override
+  String recurrenceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: 'jour',
+      other: 'jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: 'semaine',
+      other: 'semaines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: 'mois',
+      other: 'mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: 'an',
+      other: 'ans',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceOnWeekdays => 'Ces jours-là';
+
+  @override
+  String get recurrenceEnds => 'Se termine';
+
+  @override
+  String get recurrenceEndsNever => 'Jamais';
+
+  @override
+  String recurrenceEndsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: '1 fois',
+      other: '$count fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceMode => 'Mode de répétition';
+
+  @override
+  String get recurrenceFromDue => 'À partir de la date prévue';
+
+  @override
+  String get recurrenceFromCompletion => 'À partir de la date de réalisation';
+
+  @override
+  String taskNextOccurrence(String date) {
+    return 'Suivante : $date';
   }
 }
