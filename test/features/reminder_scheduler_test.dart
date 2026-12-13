@@ -71,7 +71,10 @@ void main() {
   });
 
   test('the default adapter accepts reminders and does nothing', () async {
-    final ReminderScheduler port = container.read(reminderSchedulerProvider);
+    // A container of its own: the one above replaces the port by a double.
+    final ProviderContainer plain = ProviderContainer();
+    addTearDown(plain.dispose);
+    final ReminderScheduler port = plain.read(reminderSchedulerProvider);
 
     expect(port, isA<NoopReminderScheduler>());
     await port.schedule(const <ScheduledReminder>[]);
