@@ -169,20 +169,24 @@ class _RecurrenceSheetState extends State<RecurrenceSheet> {
                 style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: AppSpacing.xs),
-              SegmentedButton<RecurrenceMode>(
-                segments: <ButtonSegment<RecurrenceMode>>[
-                  ButtonSegment<RecurrenceMode>(
-                    value: RecurrenceMode.due,
-                    label: Text(l10n.recurrenceFromDue),
-                  ),
-                  ButtonSegment<RecurrenceMode>(
-                    value: RecurrenceMode.completion,
-                    label: Text(l10n.recurrenceFromCompletion),
-                  ),
+              // Two chips rather than a `SegmentedButton`: the labels are
+              // sentences, and a segmented button refuses to wrap them, which
+              // overflows a phone in French.
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: <Widget>[
+                  for (final RecurrenceMode mode in RecurrenceMode.values)
+                    ChoiceChip(
+                      label: Text(
+                        mode == RecurrenceMode.due
+                            ? l10n.recurrenceFromDue
+                            : l10n.recurrenceFromCompletion,
+                      ),
+                      selected: _mode == mode,
+                      onSelected: (_) => setState(() => _mode = mode),
+                    ),
                 ],
-                selected: <RecurrenceMode>{_mode},
-                onSelectionChanged: (Set<RecurrenceMode> selection) =>
-                    setState(() => _mode = selection.first),
               ),
             ],
             const SizedBox(height: AppSpacing.md),
@@ -223,7 +227,7 @@ class _RecurrenceSheetState extends State<RecurrenceSheet> {
   }
 }
 
-/// « Every [- 2 +] weeks ».
+/// « Every [- 2 +] weeks », the unit agreeing with the number.
 class _IntervalRow extends StatelessWidget {
   const _IntervalRow({
     required this.interval,
@@ -237,30 +241,32 @@ class _IntervalRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final TextTheme text = Theme.of(context).textTheme;
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
       children: <Widget>[
-        Text(
-          context.l10n.recurrenceEveryNumber,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        Text(context.l10n.recurrenceEveryNumber, style: text.bodyMedium),
         IconButton(
           onPressed: interval > 1 ? () => onChanged(interval - 1) : null,
           icon: const Icon(Icons.remove_circle_outline),
         ),
-        Text('$interval', style: Theme.of(context).textTheme.titleMedium),
+        Text('$interval', style: text.titleMedium),
         IconButton(
           onPressed: interval < 99 ? () => onChanged(interval + 1) : null,
           icon: const Icon(Icons.add_circle_outline),
         ),
-        Expanded(
-          child: Text(unit, style: Theme.of(context).textTheme.bodyMedium),
-        ),
+        Text(unit, style: text.bodyMedium),
       ],
     );
   }
 }
 
 /// « Ends: never / after N times ».
+///
+/// A column and not a row: three controls plus two sentences overflow a phone
+/// as soon as the language is not English.
 class _EndRow extends StatelessWidget {
   const _EndRow({required this.count, required this.onChanged});
 
@@ -271,39 +277,37 @@ class _EndRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final int value = count ?? 2;
-    return Row(
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Expanded(
-          child: Text(
-            l10n.recurrenceEnds,
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-        ),
-        TextButton(
-          onPressed: () => onChanged(null),
-          child: Text(
-            l10n.recurrenceEndsNever,
-            style: TextStyle(
-              fontWeight: count == null ? FontWeight.w700 : FontWeight.w400,
+        Text(l10n.recurrenceEnds, style: text.labelLarge),
+        const SizedBox(height: AppSpacing.xs),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: <Widget>[
+            ChoiceChip(
+              label: Text(l10n.recurrenceEndsNever),
+              selected: count == null,
+              onSelected: (_) => onChanged(null),
             ),
-          ),
-        ),
-        IconButton(
-          onPressed: () => onChanged(value > 2 ? value - 1 : 2),
-          icon: const Icon(Icons.remove_circle_outline),
-        ),
-        TextButton(
-          onPressed: () => onChanged(value),
-          child: Text(
-            l10n.recurrenceEndsAfter(value),
-            style: TextStyle(
-              fontWeight: count != null ? FontWeight.w700 : FontWeight.w400,
+            IconButton(
+              onPressed: () => onChanged(value > 2 ? value - 1 : 2),
+              icon: const Icon(Icons.remove_circle_outline),
             ),
-          ),
-        ),
-        IconButton(
-          onPressed: () => onChanged(value < 99 ? value + 1 : 99),
-          icon: const Icon(Icons.add_circle_outline),
+            ChoiceChip(
+              label: Text(l10n.recurrenceEndsAfter(value)),
+              selected: count != null,
+              onSelected: (_) => onChanged(value),
+            ),
+            IconButton(
+              onPressed: () => onChanged(value < 99 ? value + 1 : 99),
+              icon: const Icon(Icons.add_circle_outline),
+            ),
+          ],
         ),
       ],
     );

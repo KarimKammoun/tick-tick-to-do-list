@@ -8,9 +8,9 @@ import '../../domain/reminder_schedule.dart';
 
 /// Reminder picker of Annexe B.3, the « Rappel » row of the date card.
 ///
-/// The five presets of spec 5.4 are listed as one row of checkboxes rather
-/// than a menu: several reminders per task are the point of the section, and
-/// the row shows both the choice and the fact that it is a choice.
+/// The five presets of spec 5.4 are one list of checkboxes rather than a menu:
+/// several reminders per task are the point of the section, and the list shows
+/// both the choice and the fact that it is a choice.
 class ReminderSheet extends StatefulWidget {
   const ReminderSheet({required this.initial, super.key});
 
