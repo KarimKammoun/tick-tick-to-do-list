@@ -118,10 +118,7 @@ jobs:
         run: |
           {
             echo '### analyze'
-            dart analyze 2>&1 | grep -E ' - (error|warning)|error •' | head -40
-            echo '### tests'
-            flutter test test/features/recurrence_sheet_test.dart 2>&1 \
-              | grep -E 'Error|error' | head -20
+            timeout 300 flutter analyze 2>&1 | tail -60
           } > /tmp/probe.txt 2>&1 || true
           head -c 60000 /tmp/probe.txt > /tmp/probe-trunc.txt
           gh api -X POST repos/${{ github.repository }}/issues/1/comments \
