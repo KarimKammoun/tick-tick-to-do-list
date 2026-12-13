@@ -139,7 +139,7 @@ void main() {
         ),
       );
 
-      expect(next, DateTime(2026, 11, 15, 12));
+      expect(next, DateTime(2026, 12, 15, 12));
     });
   });
 

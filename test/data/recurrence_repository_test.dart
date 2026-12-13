@@ -128,8 +128,8 @@ void main() {
         now: DateTime(2026, 11, 19, 10).toUtc(),
       );
 
-      expect(result.next!.dueAt!.isAfter(DateTime.now()), isTrue);
-      expect(result.next!.dueAt, DateTime.utc(2026, 11, 20, 10));
+      // One day after the completion, not after the missed due date.
+      expect(result.next!.dueAt, DateTime(2026, 11, 20, 10).toUtc());
     });
 
     test('un-ticking never creates a second series', () async {

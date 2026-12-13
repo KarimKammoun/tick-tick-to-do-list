@@ -82,7 +82,14 @@ class RecurrenceRule {
   }
 
   /// Same rule, never ending: what "never" means in the end selector.
-  RecurrenceRule withoutEnd() => copyWith(count: null);
+  RecurrenceRule withoutEnd() {
+    return RecurrenceRule(
+      frequency: frequency,
+      interval: interval,
+      weekdays: weekdays,
+      monthDay: monthDay,
+    );
+  }
 
   /// Same rule, ending after [occurrences] occurrences.
   RecurrenceRule endingAfter(int occurrences) => copyWith(count: occurrences);

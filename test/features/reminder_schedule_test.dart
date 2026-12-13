@@ -33,8 +33,8 @@ void main() {
           dueAt: due,
           reminders: const <Duration>[
             Duration.zero,
-            Duration(minutes: 30),
-            Duration(days: 1),
+            const Duration(minutes: 30),
+            const Duration(days: 1),
           ],
         ),
         now,
@@ -43,7 +43,7 @@ void main() {
       // Soonest first; the day-before one is already in the past.
       expect(
         upcoming.map((ScheduledReminder value) => value.at),
-        <DateTime>[due, DateTime(2026, 11, 25, 17, 30)],
+        <DateTime>[DateTime(2026, 11, 25, 17, 30), due],
       );
     });
 
