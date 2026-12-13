@@ -90,7 +90,6 @@ class _ReminderSheetState extends State<ReminderSheet> {
       ),
     );
   }
-
 }
 
 /// Wording of a reminder offset, shared by the sheet and by the row of the date

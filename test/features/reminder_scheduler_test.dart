@@ -42,16 +42,13 @@ void main() {
   test('hands the upcoming reminders over to the port', () async {
     final List<ScheduledReminder> scheduled = await container
         .read(reminderScheduleSyncProvider)
-        .refresh(
-          <Task>[
-            task(
-              dueAt: DateTime(2026, 11, 25, 18),
-              reminders: const <Duration>[Duration(minutes: 30)],
-            ),
-            task(id: 'done', status: TaskStatus.done, dueAt: now),
-          ],
-          now: now,
-        );
+        .refresh(<Task>[
+          task(
+            dueAt: DateTime(2026, 11, 25, 18),
+            reminders: const <Duration>[Duration(minutes: 30)],
+          ),
+          task(id: 'done', status: TaskStatus.done, dueAt: now),
+        ], now: now);
 
     expect(scheduled, hasLength(1));
     expect(scheduler.scheduled, <List<ScheduledReminder>>[scheduled]);
@@ -59,21 +56,15 @@ void main() {
   });
 
   test('sends an empty list rather than keeping stale reminders', () async {
+    await container.read(reminderScheduleSyncProvider).refresh(<Task>[
+      task(
+        dueAt: DateTime(2026, 11, 25, 18),
+        reminders: const <Duration>[Duration(minutes: 30)],
+      ),
+    ], now: now);
     await container
         .read(reminderScheduleSyncProvider)
-        .refresh(
-          <Task>[
-            task(
-              dueAt: DateTime(2026, 11, 25, 18),
-              reminders: const <Duration>[Duration(minutes: 30)],
-            ),
-          ],
-          now: now,
-        );
-    await container.read(reminderScheduleSyncProvider).refresh(
-      const <Task>[],
-      now: now,
-    );
+        .refresh(const <Task>[], now: now);
 
     expect(scheduler.scheduled, hasLength(2));
     expect(scheduler.scheduled.last, isEmpty);
