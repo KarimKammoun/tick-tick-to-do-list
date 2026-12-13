@@ -41,10 +41,10 @@ void main() {
       );
 
       // Soonest first; the day-before one is already in the past.
-      expect(
-        upcoming.map((ScheduledReminder value) => value.at),
-        <DateTime>[DateTime(2026, 11, 25, 17, 30), due],
-      );
+      expect(upcoming.map((ScheduledReminder value) => value.at), <DateTime>[
+        DateTime(2026, 11, 25, 17, 30),
+        due,
+      ]);
     });
 
     test('drops a reminder that is already behind us', () {
@@ -107,10 +107,10 @@ void main() {
         now,
       );
 
-      expect(
-        upcoming.map((ScheduledReminder value) => value.task.id),
-        <String>['early', 'late'],
-      );
+      expect(upcoming.map((ScheduledReminder value) => value.task.id), <String>[
+        'early',
+        'late',
+      ]);
     });
 
     test('honours the limit', () {

@@ -34,13 +34,7 @@ abstract final class RecurrenceSchedule {
       RecurrenceFrequency.monthly => _nextMonthly(day, rule),
       RecurrenceFrequency.yearly => _nextYearly(day, rule),
     };
-    return DateTime(
-      next.year,
-      next.month,
-      next.day,
-      from.hour,
-      from.minute,
-    );
+    return DateTime(next.year, next.month, next.day, from.hour, from.minute);
   }
 
   /// Next occurrence for the "from the completion date" mode of 5.5: the count
@@ -51,11 +45,7 @@ abstract final class RecurrenceSchedule {
     RecurrenceRule rule, {
     int occurrencesSoFar = 1,
   }) {
-    return nextAfter(
-      completedAt,
-      rule,
-      occurrencesSoFar: occurrencesSoFar,
-    );
+    return nextAfter(completedAt, rule, occurrencesSoFar: occurrencesSoFar);
   }
 
   /// Every [interval] days, or the next of [RecurrenceRule.weekdays] when the

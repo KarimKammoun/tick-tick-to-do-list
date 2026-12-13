@@ -402,8 +402,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'يوم واحد متتابع',
       other: '$count أيام متتابعة',
+      one: 'يوم واحد متتابع',
     );
     return '$_temp0';
   }
@@ -413,8 +413,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'أفضل يوم واحد',
       other: 'أفضل $count أيام',
+      one: 'أفضل يوم واحد',
     );
     return '$_temp0';
   }
@@ -448,8 +448,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'بومودورو واحد',
       other: '$count بومودورو',
+      one: 'بومودورو واحد',
     );
     return '$_temp0';
   }
@@ -481,8 +481,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'دقيقة قبل',
       other: '$count دقيقة قبل',
+      one: 'دقيقة قبل',
     );
     return '$_temp0';
   }
@@ -492,8 +492,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'ساعة قبل',
       other: '$count ساعات قبل',
+      one: 'ساعة قبل',
     );
     return '$_temp0';
   }
@@ -503,8 +503,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'يوم قبل',
       other: '$count أيام قبل',
+      one: 'يوم قبل',
     );
     return '$_temp0';
   }
@@ -514,8 +514,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'تذكير واحد',
       other: '$count تذكيرات',
+      one: 'تذكير واحد',
     );
     return '$_temp0';
   }
@@ -543,8 +543,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'يوم',
       other: 'أيام',
+      one: 'يوم',
     );
     return '$_temp0';
   }
@@ -554,8 +554,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'أسبوع',
       other: 'أسابيع',
+      one: 'أسبوع',
     );
     return '$_temp0';
   }
@@ -565,8 +565,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'شهر',
       other: 'أشهر',
+      one: 'شهر',
     );
     return '$_temp0';
   }
@@ -576,8 +576,8 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'سنة',
       other: 'سنوات',
+      one: 'سنة',
     );
     return '$_temp0';
   }
@@ -596,10 +596,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'مرة واحدة',
       other: '$count مرات',
+      one: 'مرة واحدة',
     );
-    return '$_temp0';
+    return 'بعد $_temp0';
   }
 
   @override

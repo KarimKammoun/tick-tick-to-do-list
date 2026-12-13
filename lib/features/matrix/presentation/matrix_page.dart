@@ -220,8 +220,7 @@ class _QuadrantTask extends ConsumerWidget {
             child: TaskCheckbox(
               isChecked: done,
               priority: task.priority,
-              onChanged: (_) =>
-                  TaskToggleAction.run(context, ref, task),
+              onChanged: (_) => TaskToggleAction.run(context, ref, task),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),

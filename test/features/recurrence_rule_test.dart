@@ -18,10 +18,7 @@ void main() {
         count: 10,
       );
 
-      expect(
-        rule.toRRule(),
-        'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE,FR;COUNT=10',
-      );
+      expect(rule.toRRule(), 'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE,FR;COUNT=10');
     });
 
     test('omits an interval of one rather than writing INTERVAL=1', () {

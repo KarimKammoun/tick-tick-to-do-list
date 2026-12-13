@@ -403,8 +403,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 day in a row',
       other: '$count days in a row',
+      one: '1 day in a row',
     );
     return '$_temp0';
   }
@@ -414,8 +414,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'best 1 day',
       other: 'best $count days',
+      one: 'best 1 day',
     );
     return '$_temp0';
   }
@@ -450,8 +450,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 Pomodoro',
       other: '$count Pomodoros',
+      one: '1 Pomodoro',
     );
     return '$_temp0';
   }
@@ -483,8 +483,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 minute before',
       other: '$count minutes before',
+      one: '1 minute before',
     );
     return '$_temp0';
   }
@@ -494,8 +494,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 hour before',
       other: '$count hours before',
+      one: '1 hour before',
     );
     return '$_temp0';
   }
@@ -505,8 +505,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 day before',
       other: '$count days before',
+      one: '1 day before',
     );
     return '$_temp0';
   }
@@ -516,8 +516,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 reminder',
       other: '$count reminders',
+      one: '1 reminder',
     );
     return '$_temp0';
   }
@@ -545,8 +545,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'day',
       other: 'days',
+      one: 'day',
     );
     return '$_temp0';
   }
@@ -556,8 +556,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'week',
       other: 'weeks',
+      one: 'week',
     );
     return '$_temp0';
   }
@@ -567,8 +567,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'month',
       other: 'months',
+      one: 'month',
     );
     return '$_temp0';
   }
@@ -578,8 +578,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: 'year',
       other: 'years',
+      one: 'year',
     );
     return '$_temp0';
   }
@@ -598,10 +598,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      one: '1 time',
       other: '$count times',
+      one: '1 time',
     );
-    return '$_temp0';
+    return 'After $_temp0';
   }
 
   @override

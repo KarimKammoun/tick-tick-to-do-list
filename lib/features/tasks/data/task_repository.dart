@@ -496,11 +496,7 @@ class DriftTaskRepository implements TaskRepository {
 
   /// Single write of the status columns, shared by [setStatus] and [complete]
   /// so that `completed_at` is stamped the same way in both paths.
-  Future<void> _writeStatus(
-    String id,
-    TaskStatus status,
-    DateTime now,
-  ) async {
+  Future<void> _writeStatus(String id, TaskStatus status, DateTime now) async {
     await (_db.update(
       _db.tasks,
     )..where(($TasksTable row) => row.id.equals(id))).write(

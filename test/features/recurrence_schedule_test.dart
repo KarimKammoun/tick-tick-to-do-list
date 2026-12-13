@@ -21,10 +21,7 @@ void main() {
     test('every three days skips two', () {
       final DateTime? next = RecurrenceSchedule.nextAfter(
         monday,
-        const RecurrenceRule(
-          frequency: RecurrenceFrequency.daily,
-          interval: 3,
-        ),
+        const RecurrenceRule(frequency: RecurrenceFrequency.daily, interval: 3),
       );
 
       expect(next, DateTime(2026, 11, 19, 18));
@@ -33,11 +30,7 @@ void main() {
     test('restricted to weekdays takes the next one', () {
       const RecurrenceRule weekdaysOnly = RecurrenceRule(
         frequency: RecurrenceFrequency.daily,
-        weekdays: <int>{
-          DateTime.monday,
-          DateTime.wednesday,
-          DateTime.friday,
-        },
+        weekdays: <int>{DateTime.monday, DateTime.wednesday, DateTime.friday},
       );
 
       // Monday gives Wednesday, not Tuesday.

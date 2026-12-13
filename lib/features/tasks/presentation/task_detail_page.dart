@@ -91,8 +91,7 @@ class _TaskDetail extends ConsumerWidget {
               child: TaskCheckbox(
                 isChecked: task.status == TaskStatus.done,
                 priority: task.priority,
-                onChanged: (_) =>
-                    TaskToggleAction.run(context, ref, task),
+                onChanged: (_) => TaskToggleAction.run(context, ref, task),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -254,8 +253,7 @@ class _SubTasksSectionState extends ConsumerState<_SubTasksSection> {
               TaskCheckbox(
                 isChecked: subTask.status == TaskStatus.done,
                 priority: subTask.priority,
-                onChanged: (_) =>
-                    TaskToggleAction.run(context, ref, subTask),
+                onChanged: (_) => TaskToggleAction.run(context, ref, subTask),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

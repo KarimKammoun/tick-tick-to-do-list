@@ -75,11 +75,12 @@ abstract final class ReminderSchedule {
     DateTime now, {
     int limit = 20,
   }) {
-    final List<ScheduledReminder> all = <ScheduledReminder>[
-      for (final Task task in tasks) ...upcoming(task, now),
-    ]..sort((ScheduledReminder a, ScheduledReminder b) {
-        return a.at.compareTo(b.at);
-      });
+    final List<ScheduledReminder> all =
+        <ScheduledReminder>[
+          for (final Task task in tasks) ...upcoming(task, now),
+        ]..sort((ScheduledReminder a, ScheduledReminder b) {
+          return a.at.compareTo(b.at);
+        });
     if (all.length <= limit) {
       return all;
     }

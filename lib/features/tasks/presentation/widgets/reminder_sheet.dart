@@ -23,8 +23,7 @@ class ReminderSheet extends StatefulWidget {
   }) {
     return AppBottomSheet.show<List<Duration>>(
       context,
-      builder: (BuildContext sheetContext) =>
-          ReminderSheet(initial: initial),
+      builder: (BuildContext sheetContext) => ReminderSheet(initial: initial),
     );
   }
 

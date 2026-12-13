@@ -1084,8 +1084,7 @@ abstract class AppLocalizations {
   /// **'After {count, plural, =1{1 time} other{{count} times}}'**
   String recurrenceEndsAfter(int count);
 
-  /// Whether the next occurrence follows the planned date or the day the
-  /// task is ticked.
+  /// Whether the next occurrence follows the planned date or the day the task is ticked.
   ///
   /// In en, this message translates to:
   /// **'Repeat mode'**

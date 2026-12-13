@@ -40,11 +40,8 @@ class RecurrenceSheet extends StatefulWidget {
   }) {
     return AppBottomSheet.show<RecurrenceChoice>(
       context,
-      builder: (BuildContext sheetContext) => RecurrenceSheet(
-        initial: initial,
-        mode: mode,
-        weekday: weekday,
-      ),
+      builder: (BuildContext sheetContext) =>
+          RecurrenceSheet(initial: initial, mode: mode, weekday: weekday),
     );
   }
 
@@ -199,9 +196,9 @@ class _RecurrenceSheetState extends State<RecurrenceSheet> {
                 ),
                 const Spacer(),
                 FilledButton(
-                  onPressed: () => Navigator.of(context).pop(
-                    RecurrenceChoice(rule: _rule, mode: _mode),
-                  ),
+                  onPressed: () => Navigator.of(
+                    context,
+                  ).pop(RecurrenceChoice(rule: _rule, mode: _mode)),
                   child: Text(l10n.commonSave),
                 ),
               ],

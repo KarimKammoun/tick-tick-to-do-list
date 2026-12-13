@@ -169,10 +169,7 @@ void main() {
       final Task created = await repeating();
 
       await tasks.update(created.id, recurrenceRule: 'FREQ=WEEKLY');
-      expect(
-        (await tasks.findById(created.id))!.recurrenceRule,
-        'FREQ=WEEKLY',
-      );
+      expect((await tasks.findById(created.id))!.recurrenceRule, 'FREQ=WEEKLY');
 
       await tasks.update(created.id, clearRecurrence: true);
       final Task cleared = (await tasks.findById(created.id))!;
