@@ -7,7 +7,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
 import '../../domain/recurrence_rule.dart';
-import '../../domain/reminder_schedule.dart';
 import 'recurrence_sheet.dart';
 import 'reminder_sheet.dart';
 

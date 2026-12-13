@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/reminder_schedule.dart';
 import '../domain/reminder_scheduler.dart';
 import '../domain/task.dart';
-import 'task_providers.dart';
 
 /// The reminder port, overridden by tests and by a real notification adapter
 /// once one is allowed.

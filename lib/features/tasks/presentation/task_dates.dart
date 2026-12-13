@@ -35,8 +35,13 @@ abstract final class TaskDates {
   }
 
   /// Full date used by the detail page, e.g. "Wednesday 25 November 2026".
+  static String fullFor(String localeName, DateTime value) {
+    return DateFormat.yMMMMEEEEd(localeName).format(value.toLocal());
+  }
+
+  /// Same, from a `BuildContext` that is at hand.
   static String full(BuildContext context, DateTime value) {
-    return DateFormat.yMMMMEEEEd(_localeName(context)).format(value.toLocal());
+    return fullFor(_localeName(context), value);
   }
 
   /// True when the task is late: a due date in the past and not completed.

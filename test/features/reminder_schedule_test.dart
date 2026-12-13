@@ -33,8 +33,8 @@ void main() {
           dueAt: due,
           reminders: const <Duration>[
             Duration.zero,
-            const Duration(minutes: 30),
-            const Duration(days: 1),
+            Duration(minutes: 30),
+            Duration(days: 1),
           ],
         ),
         now,

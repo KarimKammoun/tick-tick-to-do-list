@@ -21,6 +21,9 @@ abstract final class TaskToggleAction {
         .toggle(task);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final AppLocalizations l10n = context.l10n;
+    // Read before the await: the widget may be gone by the time the database
+    // answers, and only the messenger and the strings are needed afterwards.
+    final String locale = Localizations.localeOf(context).toLanguageTag();
     unawaited(
       completion.then((TaskCompletion result) {
         final DateTime? nextDue = result.next?.dueAt;
@@ -30,7 +33,7 @@ abstract final class TaskToggleAction {
         messenger.showSnackBar(
           SnackBar(
             content: Text(
-              l10n.taskNextOccurrence(TaskDates.full(context, nextDue)),
+              l10n.taskNextOccurrence(TaskDates.fullFor(locale, nextDue)),
             ),
           ),
         );
