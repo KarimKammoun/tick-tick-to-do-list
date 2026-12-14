@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/localization/localization_providers.dart';
+import '../domain/recurrence_rule.dart';
+import 'widgets/date_picker_sheet.dart';
 
 /// Date wording of the task views (Annexe A.5): a relative day when the date is
 /// close, a short day-month otherwise.
@@ -33,8 +35,13 @@ abstract final class TaskDates {
   }
 
   /// Full date used by the detail page, e.g. "Wednesday 25 November 2026".
+  static String fullFor(String localeName, DateTime value) {
+    return DateFormat.yMMMMEEEEd(localeName).format(value.toLocal());
+  }
+
+  /// Same, from a `BuildContext` that is at hand.
   static String full(BuildContext context, DateTime value) {
-    return DateFormat.yMMMMEEEEd(_localeName(context)).format(value.toLocal());
+    return fullFor(_localeName(context), value);
   }
 
   /// True when the task is late: a due date in the past and not completed.
@@ -45,6 +52,15 @@ abstract final class TaskDates {
     final DateTime local = dueAt.toLocal();
     final DateTime now = DateTime.now();
     return local.isBefore(DateTime(now.year, now.month, now.day));
+  }
+
+  /// Short label of a repetition, used by the row of a repeated task.
+  static String recurrence(BuildContext context, String rule) {
+    final RecurrenceRule? parsed = RecurrenceRule.parse(rule);
+    if (parsed == null) {
+      return '';
+    }
+    return RecurrenceLabels.of(context, parsed);
   }
 
   /// Calendar days between two dates, ignoring the time of day.

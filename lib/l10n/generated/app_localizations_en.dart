@@ -465,4 +465,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String focusDurationHours(int minutes, int hours) {
     return '$hours h $minutes min';
   }
+
+  @override
+  String get fieldReminder => 'Reminder';
+
+  @override
+  String get fieldRecurrence => 'Repeat';
+
+  @override
+  String get noneValue => 'None';
+
+  @override
+  String get reminderAtTime => 'At the time';
+
+  @override
+  String reminderMinutesBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHoursBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours before',
+      one: '1 hour before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders',
+      one: '1 reminder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceNever => 'Does not repeat';
+
+  @override
+  String get recurrenceDaily => 'Every day';
+
+  @override
+  String get recurrenceWeekly => 'Every week';
+
+  @override
+  String get recurrenceMonthly => 'Every month';
+
+  @override
+  String get recurrenceYearly => 'Every year';
+
+  @override
+  String get recurrenceEveryNumber => 'Every';
+
+  @override
+  String recurrenceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'weeks',
+      one: 'week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'months',
+      one: 'month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'years',
+      one: 'year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceOnWeekdays => 'On these days';
+
+  @override
+  String get recurrenceEnds => 'Ends';
+
+  @override
+  String get recurrenceEndsNever => 'Never';
+
+  @override
+  String recurrenceEndsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'After $_temp0';
+  }
+
+  @override
+  String get recurrenceMode => 'Repeat mode';
+
+  @override
+  String get recurrenceFromDue => 'From the planned date';
+
+  @override
+  String get recurrenceFromCompletion => 'From the completion date';
+
+  @override
+  String taskNextOccurrence(String date) {
+    return 'Next: $date';
+  }
 }

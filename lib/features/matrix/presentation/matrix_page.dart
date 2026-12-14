@@ -13,9 +13,9 @@ import '../../../shared/presentation/widgets/task_checkbox.dart';
 import '../../tasks/data/task_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/domain/task_status.dart';
-import '../../tasks/presentation/task_actions.dart';
 import '../../tasks/presentation/task_dates.dart';
 import '../../tasks/presentation/widgets/task_form_sheet.dart';
+import '../../tasks/presentation/task_toggle_action.dart';
 import '../domain/eisenhower.dart';
 
 /// Eisenhower matrix of Annexe A.7: four cards, a coloured Roman numeral in
@@ -220,8 +220,7 @@ class _QuadrantTask extends ConsumerWidget {
             child: TaskCheckbox(
               isChecked: done,
               priority: task.priority,
-              onChanged: (_) =>
-                  ref.read(taskActionsProvider.notifier).toggle(task),
+              onChanged: (_) => TaskToggleAction.run(context, ref, task),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),

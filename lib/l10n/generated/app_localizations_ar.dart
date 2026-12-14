@@ -463,4 +463,156 @@ class AppLocalizationsAr extends AppLocalizations {
   String focusDurationHours(int minutes, int hours) {
     return '$hours س $minutes د';
   }
+
+  @override
+  String get fieldReminder => 'تذكير';
+
+  @override
+  String get fieldRecurrence => 'تكرار';
+
+  @override
+  String get noneValue => 'بدون';
+
+  @override
+  String get reminderAtTime => 'في الموعد';
+
+  @override
+  String reminderMinutesBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة قبل',
+      one: 'دقيقة قبل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderHoursBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ساعات قبل',
+      one: 'ساعة قبل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderDaysBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أيام قبل',
+      one: 'يوم قبل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تذكيرات',
+      one: 'تذكير واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceNever => 'لا يتكرر';
+
+  @override
+  String get recurrenceDaily => 'كل يوم';
+
+  @override
+  String get recurrenceWeekly => 'كل أسبوع';
+
+  @override
+  String get recurrenceMonthly => 'كل شهر';
+
+  @override
+  String get recurrenceYearly => 'كل سنة';
+
+  @override
+  String get recurrenceEveryNumber => 'كل';
+
+  @override
+  String recurrenceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أيام',
+      one: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أسابيع',
+      one: 'أسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أشهر',
+      one: 'شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurrenceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سنوات',
+      one: 'سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurrenceOnWeekdays => 'في هذه الأيام';
+
+  @override
+  String get recurrenceEnds => 'ينتهي';
+
+  @override
+  String get recurrenceEndsNever => 'أبدًا';
+
+  @override
+  String recurrenceEndsAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرات',
+      one: 'مرة واحدة',
+    );
+    return 'بعد $_temp0';
+  }
+
+  @override
+  String get recurrenceMode => 'نمط التكرار';
+
+  @override
+  String get recurrenceFromDue => 'من التاريخ المخطط';
+
+  @override
+  String get recurrenceFromCompletion => 'من تاريخ الإنجاز';
+
+  @override
+  String taskNextOccurrence(String date) {
+    return 'التالية: $date';
+  }
 }

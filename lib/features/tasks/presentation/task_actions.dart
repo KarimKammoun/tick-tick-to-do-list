@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/task_providers.dart';
 import '../data/task_repository.dart';
+import '../domain/recurrence_rule.dart';
 import '../domain/task.dart';
+import '../domain/task_completion.dart';
 import '../domain/task_priority.dart';
 import '../domain/task_status.dart';
 
@@ -25,6 +27,8 @@ class TaskActions extends Notifier<void> {
     DateTime? dueAt,
     bool isAllDay = false,
     String? parentId,
+    String? recurrenceRule,
+    RecurrenceMode recurrenceMode = RecurrenceMode.due,
   }) {
     return _repository.create(
       title: title,
@@ -34,6 +38,8 @@ class TaskActions extends Notifier<void> {
       priority: priority,
       dueAt: dueAt,
       isAllDay: isAllDay,
+      recurrenceRule: recurrenceRule,
+      recurrenceMode: recurrenceMode,
     );
   }
 
@@ -47,6 +53,10 @@ class TaskActions extends Notifier<void> {
     bool? isAllDay,
     String? listId,
     bool clearList = false,
+    String? recurrenceRule,
+    bool clearRecurrence = false,
+    RecurrenceMode? recurrenceMode,
+    List<Duration>? reminders,
   }) {
     return _repository.update(
       id,
@@ -58,16 +68,27 @@ class TaskActions extends Notifier<void> {
       isAllDay: isAllDay,
       listId: listId,
       clearList: clearList,
+      recurrenceRule: recurrenceRule,
+      clearRecurrence: clearRecurrence,
+      recurrenceMode: recurrenceMode,
+      reminders: reminders,
     );
   }
 
-  /// Ticks a task, or un-ticks it. `setStatus` keeps `completed_at` in sync, so
-  /// the view does not have to.
-  Future<void> toggle(Task task) {
-    return _repository.setStatus(
-      task.id,
-      task.status == TaskStatus.done ? TaskStatus.todo : TaskStatus.done,
-    );
+  /// Ticks a task, or un-ticks it.
+  ///
+  /// Ticking a repeated task also creates its next occurrence, in the same
+  /// transaction: the views get both rows so they can say so, and un-ticking
+  /// never spawns a second series.
+  Future<TaskCompletion> toggle(Task task) async {
+    if (task.status == TaskStatus.done || !task.repeats) {
+      await _repository.setStatus(
+        task.id,
+        task.status == TaskStatus.done ? TaskStatus.todo : TaskStatus.done,
+      );
+      return TaskCompletion(task: task);
+    }
+    return _repository.complete(task);
   }
 
   Future<void> delete(String id) => _repository.delete(id);

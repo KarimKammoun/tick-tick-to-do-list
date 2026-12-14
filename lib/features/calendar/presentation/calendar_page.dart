@@ -16,9 +16,9 @@ import '../../lists/domain/task_list.dart';
 import '../../tasks/data/task_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/domain/task_status.dart';
-import '../../tasks/presentation/task_actions.dart';
 import '../../tasks/presentation/task_dates.dart';
 import '../../tasks/presentation/widgets/task_form_sheet.dart';
+import '../../tasks/presentation/task_toggle_action.dart';
 
 /// Calendar of Annexe A.6: a Monday-first week strip with a dot under every day
 /// that has tasks, and the tasks of the selected day in a card.
@@ -335,7 +335,7 @@ class _CalendarRow extends ConsumerWidget {
                       isChecked: done,
                       priority: task.priority,
                       onChanged: (_) =>
-                          ref.read(taskActionsProvider.notifier).toggle(task),
+                          TaskToggleAction.run(context, ref, task),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(

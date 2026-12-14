@@ -124,6 +124,16 @@ class Tasks extends Table with SyncColumns {
   TextColumn get reminders =>
       text().withDefault(const Constant<String>('[]'))();
 
+  /// `due` or `completion`: whether the next occurrence of a repeated task is
+  /// counted from the planned date or from the day it was ticked (spec 5.5).
+  TextColumn get recurrenceMode =>
+      text().withDefault(const Constant<String>('due'))();
+
+  /// How many occurrences the series has created, the first task included.
+  /// Bounded by `COUNT` when the rule has one.
+  IntColumn get recurrenceCount =>
+      integer().withDefault(const Constant<int>(1))();
+
   IntColumn get estimatedMinutes =>
       integer().withDefault(const Constant<int>(0))();
   IntColumn get estimatedPomodoros =>

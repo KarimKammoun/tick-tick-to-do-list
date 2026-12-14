@@ -8,6 +8,7 @@ import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../shared/presentation/widgets/app_bottom_sheet.dart';
 import '../../../lists/data/list_providers.dart';
 import '../../../lists/domain/task_list.dart';
+import '../../domain/recurrence_rule.dart';
 import '../../domain/task.dart';
 import '../../domain/task_priority.dart';
 import '../task_actions.dart';
@@ -63,7 +64,13 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
     _title = TextEditingController(text: task?.title ?? '');
     _notes = TextEditingController(text: task?.description ?? '');
     _priority = task?.priority ?? TaskPriority.none;
-    _due = TaskDueDate.of(task?.dueAt, isAllDay: task?.isAllDay ?? true);
+    _due = TaskDueDate.of(
+      task?.dueAt,
+      isAllDay: task?.isAllDay ?? true,
+      reminders: task?.reminders ?? const <Duration>[],
+      recurrenceRule: task?.recurrenceRule,
+      recurrenceMode: task?.recurrenceMode ?? RecurrenceMode.due,
+    );
     _listId = task?.listId ?? widget.initialListId;
   }
 
@@ -104,6 +111,10 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
         isAllDay: _due.isAllDay,
         listId: _listId,
         clearList: _listId == null,
+        recurrenceRule: _due.recurrenceRule,
+        clearRecurrence: _due.rule == null,
+        recurrenceMode: _due.rule == null ? null : _due.recurrenceMode,
+        reminders: dueAt == null ? const <Duration>[] : _due.reminders,
       );
     } else {
       await actions.create(
@@ -113,6 +124,8 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
         priority: _priority,
         dueAt: dueAt,
         isAllDay: _due.isAllDay,
+        recurrenceRule: _due.recurrenceRule,
+        recurrenceMode: _due.recurrenceMode,
       );
     }
     if (mounted) {
@@ -188,6 +201,21 @@ class _TaskFormSheetState extends ConsumerState<TaskFormSheet> {
                   onChanged: (TaskPriority value) =>
                       setState(() => _priority = value),
                 ),
+                // The rule is edited in the date sheet, but stays visible
+                // here so a repeated task is recognisable at a glance.
+                if (_due.rule != null)
+                  Tooltip(
+                    message: RecurrenceLabels.of(context, _due.rule!),
+                    child: Chip(
+                      avatar: const Icon(Icons.autorenew, size: AppSizes.icon),
+                      label: Text(
+                        RecurrenceLabels.of(context, _due.rule!),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      onDeleted: () =>
+                          setState(() => _due = _due.copyWith(clearRule: true)),
+                    ),
+                  ),
                 _FieldChip(
                   icon: Icons.calendar_today_outlined,
                   label: _dueLabel(context),
